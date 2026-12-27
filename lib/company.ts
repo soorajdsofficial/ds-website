@@ -6,7 +6,7 @@ export const COMPANY_LINE =
   'in India, the UAE, the USA, Ireland and across Europe.';
 
 export const STAGES_LINE =
-  'For new and growing businesses, one team covers every stage: feasibility reports, business analytics, ' +
+  'For new and growing businesses, one team covers every stage: feasibility reports in Kerala, business analytics, ' +
   'websites, business software, mobile apps, digital marketing and social media.';
 
 export const MARKETS_LINE = 'For businesses in India, the UAE, the USA, Ireland and across Europe.';

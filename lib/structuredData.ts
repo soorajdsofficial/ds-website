@@ -18,6 +18,9 @@ export const AREAS_SERVED = [
   { '@type': 'Place', name: 'Europe' },
 ];
 
+/** Feasibility reports are offered for Kerala only. */
+export const KERALA_ONLY = AREAS_SERVED.slice(0, 2);
+
 /** Topics the site has a page for, in the words people search with. */
 const KNOWS_ABOUT = [
   'Business feasibility studies', 'Business analytics', 'Website development', 'Custom software development',

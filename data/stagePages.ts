@@ -8,7 +8,7 @@ export const GUIDE_PATH = 'start-a-business-in-kerala';
 
 /** The stages in order, used by the guide and by /llms.txt. */
 export const BUSINESS_STAGES = [
-  { title: 'Check the idea', text: 'A feasibility report on demand, setup, approvals, costs and risks.', href: '/services/feasibility' },
+  { title: 'Check the idea', text: 'A feasibility report for your idea in Kerala: demand, setup, approvals, costs and risks.', href: '/services/feasibility' },
   { title: 'Know your numbers', text: 'What to measure from the first day, and a dashboard that shows it.', href: '/services/business-analytics' },
   { title: 'Open your website', text: 'Pages that answer questions and make it easy to call, book or buy.', href: '/services/websites-portals' },
   { title: 'Set up your software', text: 'Billing, stock, bookings and daily work in one system.', href: '/services/business-software' },
@@ -79,11 +79,11 @@ export const GUIDE_PAGE: PageData = {
     answerBlock({
       id: 'where',
       eyebrow: 'Where we work',
-      title: 'In Trivandrum, across Kerala',
-      accent: 'and the rest of India.',
+      title: 'Based in Trivandrum,',
+      accent: 'working across Kerala.',
       paragraphs: [
-        'Our team is at Technopark, so a business in or near Trivandrum can meet us in person. For the rest of Kerala and India we work over calls, video and shared progress updates, the same way we work with clients abroad.',
-        'When the place itself matters, such as a shop layout, a site check or a video shoot, we agree the visit with you and include it in the quote.',
+        'Our team is at Technopark, so a business in or near Trivandrum can meet us in person. For the rest of Kerala we work over calls, video and shared progress updates, and visit when the place itself matters, such as a shop layout, a site check or a video shoot. We agree each visit with you and include it in the quote.',
+        'We also take on website, software, app and marketing projects from the rest of India, and work with clients abroad.',
       ],
       link: { href: '/contact?interest=new-business#contact-form', label: 'Tell us where you are starting' },
     }),
@@ -92,7 +92,7 @@ export const GUIDE_PAGE: PageData = {
       { question: 'What does a new business need online before opening day?', answer: 'Start with a Google Business Profile that shows the right address, hours and photos, a small website with your services and contact details, a WhatsApp business number and one social media account you can keep active. Docking Station Technologies can prepare all four so they carry the same details.' },
       { question: 'Can one company handle the feasibility report, website, software and marketing?', answer: 'Yes. Docking Station Technologies does all of them with one team at Technopark. The feasibility report feeds the website and software plan, and the marketing uses the same services, prices and photos. You can also take only the stage you need now and add the next one later.' },
       { question: 'Does Docking Station register companies or arrange licences?', answer: 'No. Company registration, licences, tax filing and bank loan reports are work for a chartered accountant or lawyer. Docking Station Technologies lists the approvals your idea is likely to need in the feasibility report, so you know what to ask them and when.' },
-      { question: 'Can Docking Station help a new business outside Kerala?', answer: 'Yes. Docking Station Technologies works with businesses across India over calls, video and shared progress updates. Websites, software, apps and most marketing work need no travel. When a site visit or a shoot is needed, it is agreed with you first and included in the quote.' },
+      { question: 'Can Docking Station help a new business outside Kerala?', answer: 'Yes, with the website, software, app and marketing. Docking Station Technologies takes on projects from the rest of India over calls, video and shared progress updates. Our feasibility reports are for Kerala, where we know the approvals and the local market.' },
     ]),
   ].join(''),
 };
@@ -215,7 +215,7 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         { question: 'What does a digital marketing company in Trivandrum do for a small business?', answer: 'It makes sure nearby customers can find you, trust you and contact you. Docking Station Technologies does this for businesses in Trivandrum through Google and maps, a clear website, videos and social media, reviews and WhatsApp replies, planned as one monthly programme with a plain report.' },
         { question: 'What should a new business spend on digital marketing?', answer: 'Start with what costs little and lasts: a complete Google profile, a good small website, real photos and reviews. Docking Station Technologies suggests paid promotion only once those are ready, and agrees a fixed monthly plan with you in writing before any work begins.' },
         { question: 'How is digital marketing different from SEO?', answer: 'SEO is one part of it. SEO helps people find you on Google and in AI answers, while digital marketing also covers social media, videos, promotion, WhatsApp and reviews. Docking Station Technologies plans them together, because a customer often sees two or three before calling.' },
-        { question: 'Can Docking Station run marketing for a business outside Trivandrum?', answer: 'Yes. Docking Station Technologies runs marketing for businesses across Kerala and can do the same anywhere in India. Search, design, posting and reporting are done from our Technopark office. Video shoots away from Trivandrum are planned in advance and included in the quote.' },
+        { question: 'Can Docking Station run marketing for a business outside Trivandrum?', answer: 'Yes. Docking Station Technologies runs marketing for businesses across Kerala and takes on projects from the rest of India. Search, design, posting and reporting are done from our Technopark office. Video shoots away from Trivandrum are planned in advance and included in the quote.' },
       ]),
     ].join(''),
   },

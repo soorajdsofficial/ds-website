@@ -5,7 +5,7 @@ import { VISIBLE_PAGES } from '@/data/pages';
 import { GUIDE_PATH } from '@/data/stagePages';
 import { imagePath } from './htmlPaths';
 import { absoluteUrl, SITE_URL } from './site';
-import { AREAS_SERVED, ORG_ID, plainText, WEBSITE_ID } from './structuredData';
+import { AREAS_SERVED, KERALA_ONLY, ORG_ID, plainText, WEBSITE_ID } from './structuredData';
 
 type Node = Record<string, unknown>;
 
@@ -92,7 +92,7 @@ function mainEntity(slug: string, page: PageData, url: string): Node | null {
       description,
       url,
       provider: { '@id': ORG_ID },
-      areaServed: AREAS_SERVED,
+      areaServed: slug === 'services/feasibility' ? KERALA_ONLY : AREAS_SERVED,
       hasOfferCatalog: offerings(name, body),
     };
   }
