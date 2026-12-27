@@ -11,10 +11,10 @@ const LIVE_PRODUCTS = Object.keys(PRODUCT_PAGES).filter(isLive).length;
 const ALL_PRODUCTS_LIVE = LIVE_PRODUCTS === Object.keys(PRODUCT_PAGES).length;
 
 const HERO = `<section class="hero-banner" aria-labelledby="hero-title"><div class="hb-inner"><div class="hb-copy">
-<p class="hb-eyebrow">Your business growth partner</p>
+<p class="hb-eyebrow">Software and IT solutions company, Technopark</p>
 <h1 id="hero-title" class="hb-title" tabindex="-1">We help you <span class="hb-blue">start</span>, run and <span class="hb-green">grow</span> your business.</h1>
-<p class="hb-lead">We check a new idea first, with a feasibility report for Kerala. Then the same team builds your website, software or mobile app and runs your digital marketing. Already open? Start with a free look at how customers find you.</p>
-<div class="hb-actions"><a class="hb-cta" href="/audit#audit-form">Get your free Digital Audit</a><a class="hb-work" href="/products"><span>See our products</span><span class="hb-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.65 12h18.7M16 6.65l5.35 5.35-5.35 5.35"/></svg></span></a></div>
+<p class="hb-lead">Have a new idea? We check it first with a feasibility report. Then one team builds your website, software or app and runs your digital marketing. Already running a business? Start with a free look at how customers find you.</p>
+<div class="hb-actions"><a class="hb-cta" href="/audit#audit-form">Get your free Digital Audit</a><a class="hb-work" href="/services"><span>See our services</span><span class="hb-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.65 12h18.7M16 6.65l5.35 5.35-5.35 5.35"/></svg></span></a></div>
 </div>
 <div class="hb-visual"><span class="hb-bar hb-bar-blue" aria-hidden="true"></span><span class="hb-bar hb-bar-green" aria-hidden="true"></span><div class="hb-photo"><img src="/images/hero-banner-office.webp" alt="Bright office meeting room with the Docking Station logo on a glass wall panel" width="1315" height="1197" fetchpriority="high" decoding="async"></div></div>
 </div></section>`;
