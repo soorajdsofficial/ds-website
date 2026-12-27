@@ -22,7 +22,7 @@ const SECTIONS: NavSection[] = [
     tagline: 'One team, from first search to daily operations.',
     all: 'All Services',
     links: [
-      { path: 'start-a-business-in-kerala', label: 'Starting a Business? Read This' },
+      { path: 'start-a-business-in-kerala', label: 'Starting a Business in Kerala' },
       { path: 'services/feasibility', label: 'Feasibility and Business Planning' },
       { path: 'services/business-analytics', label: 'Business Analytics and Dashboards' },
       { path: 'services/websites-portals', label: 'Websites and Portals' },

@@ -3738,6 +3738,11 @@ html body header.site-header .mega-links>a{position:relative;display:block;align
 html body header.site-header .mega-links>a::before{content:"";position:absolute;left:0;top:calc(50% - 4.3px);width:6px;height:6px;border-radius:50%;background:linear-gradient(180deg,#0dafdf,#94ca4c);transition:transform .2s ease}
 html body header.site-header .mega-links>a::after{content:"";position:absolute;left:4px;right:0;bottom:-.5px;height:1px;background:rgba(0,0,0,.14)}
 html body header.site-header .mega-links:not(:has(>a:nth-child(5)))>a:nth-child(2n)::after,html body header.site-header .mega-links:has(>a:nth-child(5))>a:nth-child(3n)::after{content:none}
+/* long lists (Services): two even columns with every name on one line */
+html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(10)){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,46px);grid-auto-rows:46px;column-gap:clamp(24px,2.4vw,46px)}
+html body header.site-header .mega-links:has(>a:nth-child(10))>a{height:46px;font-size:16px!important}
+html body header.site-header .mega-links:has(>a:nth-child(10))>a:nth-child(3n)::after{content:""}
+html body header.site-header .mega-links:has(>a:nth-child(10))>a:is(:nth-child(7n),:last-child)::after{content:none}
 html body header.site-header .mega-links>a:hover{color:#0b7ea3!important}
 html body header.site-header .mega-links>a:hover::before{transform:scale(1.5)}
 html body header.site-header .mega-links>a:focus-visible{outline:2px solid #0dafdf;outline-offset:2px;border-radius:4px!important}
@@ -4328,7 +4333,8 @@ html body main .ss-table a:focus-visible{outline:2px solid #0b6f8f;outline-offse
 html body main .ss-table-note{max-width:76ch;margin:0!important;font-size:clamp(14px,.97vw,16px)!important;line-height:1.6!important;color:#566b7c!important}
 html body main ol.ss-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.11vw,20px);margin:0;padding:0;list-style:none;counter-reset:stage}
 html body main .ss-stage{margin:0;counter-increment:stage}
-html body main a.ss-stage-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(16px,1.53vw,26px);align-items:center;height:100%;box-sizing:border-box;padding:clamp(18px,1.53vw,28px);border:1px solid #dbe5ec;border-radius:clamp(16px,1.39vw,24px);background:#fff;text-decoration:none;color:#102e43;transition:border-color .2s ease,box-shadow .2s ease}
+@media(min-width:901px){html body main .ss-stage:last-child:nth-child(odd){grid-column:1/-1}}
+html body main a.ss-stage-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(16px,1.53vw,26px);align-items:center;align-content:center;height:100%;box-sizing:border-box;padding:clamp(18px,1.53vw,28px);border:1px solid #dbe5ec;border-radius:clamp(16px,1.39vw,24px);background:#fff;text-decoration:none;color:#102e43;transition:border-color .2s ease,box-shadow .2s ease}
 html body main a.ss-stage-link::before{content:counter(stage);grid-row:1/3;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#e4f4fa;font-size:18px;font-weight:700;color:#00678a}
 html body main a.ss-stage-link .sp-arrow{grid-column:3;grid-row:1/3}
 html body main a.ss-stage-link h3{grid-column:2;margin:0!important;font-family:var(--body),Inter,sans-serif!important;font-size:clamp(17px,1.32vw,22px)!important;font-weight:600!important;line-height:1.3!important;letter-spacing:0!important;color:#102e43!important}
