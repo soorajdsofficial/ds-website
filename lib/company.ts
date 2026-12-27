@@ -1,9 +1,13 @@
 // Company facts used across the site: footer, forms, structured data and llms.txt.
 
 export const COMPANY_LINE =
-  'Docking Station Technologies is a software and digital growth company in Technopark, Thiruvananthapuram. ' +
+  'Docking Station Technologies is a software and digital growth company in Technopark, Thiruvananthapuram (Trivandrum), Kerala. ' +
   'Founded in 2013, we have spent around 14 years building websites, business software and products for clients ' +
   'in India, the UAE, the USA, Ireland and across Europe.';
+
+export const STAGES_LINE =
+  'For new and growing businesses, one team covers every stage: feasibility reports in Kerala, business analytics, ' +
+  'websites, business software, mobile apps, digital marketing and social media.';
 
 export const MARKETS_LINE = 'For businesses in India, the UAE, the USA, Ireland and across Europe.';
 

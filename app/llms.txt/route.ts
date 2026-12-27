@@ -1,7 +1,8 @@
 // /llms.txt: a plain-language map of the site for AI assistants and answer
 // engines (https://llmstxt.org). Built from the same page data as the site.
 import { PAGES } from '@/data/pages';
-import { COMPANY_LINE, MARKETS_LINE } from '@/lib/company';
+import { BUSINESS_STAGES, GUIDE_PATH } from '@/data/stagePages';
+import { COMPANY_LINE, MARKETS_LINE, STAGES_LINE } from '@/lib/company';
 import { NAV_SECTIONS } from '@/lib/navigation';
 import { absoluteUrl } from '@/lib/site';
 
@@ -31,12 +32,15 @@ export function GET() {
     return `## ${heading}\n\n${items.map(line).join('\n')}`;
   });
 
-  const services = NAV_SECTIONS.find(({ id }) => id === 'services')?.links.map(({ label }) => label) ?? [];
+  const services = NAV_SECTIONS.find(({ id }) => id === 'services')?.links
+    .filter(({ path }) => path !== GUIDE_PATH).map(({ label }) => label) ?? [];
   const products = NAV_SECTIONS.find(({ id }) => id === 'products')?.links.map(({ label }) => label.replace(' · ', ' (').replace(/( \(.*)$/, '$1)').replace(/^Nexus /, 'Nexus by Docking Station ')) ?? [];
 
   const body = `# Docking Station Technologies
 
 > ${COMPANY_LINE}
+
+${STAGES_LINE}
 
 ${MARKETS_LINE} Services: ${services.join('; ')}. Products: ${products.join(', ')}.
 
@@ -46,6 +50,12 @@ ${MARKETS_LINE} Services: ${services.join('; ')}. Products: ${products.join(', '
 - Email: info@dockingstation.co.in
 - Free Digital Audit: ${absoluteUrl('/audit')}
 - Full site text: ${absoluteUrl('/llms-full.txt')}
+
+## Help for a new business, by stage
+
+Guide: [How to start a business in Trivandrum, Kerala](${absoluteUrl(`/${GUIDE_PATH}`)})
+
+${BUSINESS_STAGES.map(({ title, text, href }, index) => `${index + 1}. [${title}](${absoluteUrl(href)}): ${text}`).join('\n')}
 
 ${sections.join('\n\n')}
 `;

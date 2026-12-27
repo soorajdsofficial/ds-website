@@ -9,13 +9,17 @@ export interface SearchResult {
 }
 
 const keywords: Record<string, string> = {
-  'services/search-ai-visibility': 'digital presence growth aeo geo chatgpt seo search engine optimisation optimization google maps listings local seo digital marketing',
-  'services/brand-video-content': 'logo branding brand kit video shoot reels instagram facebook youtube social media posts graphic design malayalam',
+  'start-a-business-in-kerala': 'new business startup start up registration licence udyam gst kswift entrepreneur idea',
+  'services/business-analytics': 'business analytics dashboard reports kpi profit margin data mis',
+  'services/digital-marketing': 'digital marketing agency ads advertising promotion leads instagram facebook google',
+  'services/social-media': 'social media handling management instagram facebook youtube linkedin posts reels',
+  'services/search-ai-visibility': 'digital presence growth aeo geo chatgpt seo search engine optimisation optimization google maps listings local seo',
+  'services/brand-video-content': 'logo branding brand kit video shoot reels graphic design poster flyer malayalam',
   'services/websites-portals': 'web design website development web development web portal landing page',
   'services/booking-ecommerce': 'ecommerce online shop shopping cart online store reservations appointments',
   'services/customer-engagement': 'crm customer retention loyalty marketing whatsapp follow up',
   'services/business-software': 'workflow automation custom software erp inventory management',
-  'services/feasibility': 'feasibility study business plan technical review roadmap licences approvals',
+  'services/feasibility': 'feasibility study feasibility report business plan market study technical review roadmap licences approvals',
   'products/laboratory-management': 'lab software lims diagnostic pathology reports',
   'products/billing-software': 'gst invoice point of sale pos accounting',
   'products/print-shop-management': 'printing press signage wedding cards',

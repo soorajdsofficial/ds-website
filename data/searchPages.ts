@@ -96,7 +96,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
       heroBlock({
         image: { src: '/images/ds-about-hero.webp', alt: 'Office reception with a stone desk, wood-slat wall and plants' },
         title: 'A software company in Technopark, Thiruvananthapuram.',
-        lead: 'Docking Station Technologies builds websites, business software and its own products from the Gayatri Building, Technopark. Since 2013, we have been working with clients in India, the UAE, the USA, Ireland and across Europe.',
+        lead: 'Docking Station Technologies builds websites, business software and its own products from the Gayatri Building, Technopark. Founded in 2013, we have spent around 14 years working with clients in India, the UAE, the USA, Ireland and across Europe.',
         actions: ctaButtons({ label: 'Talk to us', href: '/contact' }),
       }),
       featureGrid({
@@ -107,7 +107,9 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         items: [
           { title: 'Business Software', text: 'Dashboards, service management, document systems and workflow automation.', icon: 3, link: { href: '/services/business-software', label: 'Explore', name: 'Explore business software' } },
           { title: 'Websites and Portals', text: 'Company sites, multi-branch sites and customer portals.', icon: 18, link: { href: '/services/websites-portals', label: 'Explore', name: 'Explore websites and portals' } },
-          { title: 'Search and AI Visibility', text: 'Be found on Google, on maps and in AI answers.', icon: 1, link: { href: '/services/search-ai-visibility', label: 'Explore', name: 'Explore search and AI visibility' } },
+          { title: 'Mobile Apps', text: 'Android, iPhone and installable web apps for customers and staff.', icon: 17, link: { href: '/services/mobile-apps', label: 'Explore', name: 'Explore mobile apps' } },
+          { title: 'Digital Marketing', text: 'Google, maps, AI answers, videos and social media in one plan.', icon: 1, link: { href: '/services/digital-marketing', label: 'Explore', name: 'Explore digital marketing' } },
+          { title: 'Feasibility Reports', text: 'Check a new business, branch or product before you invest.', icon: 9, link: { href: '/services/feasibility', label: 'Explore', name: 'Explore feasibility reports' } },
           { title: 'Our Own Products', text: 'Nexus by Docking Station for clinics, PharmaSense for pharmacies and a store management system.', icon: 7, link: { href: '/products', label: 'Explore', name: 'Explore our products' } },
         ],
       }),

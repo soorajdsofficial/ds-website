@@ -2,11 +2,18 @@
 // already visible on each page, so the markup and the copy cannot drift apart.
 import type { PageData } from '@/data/pages';
 import { VISIBLE_PAGES } from '@/data/pages';
+import { GUIDE_PATH } from '@/data/stagePages';
 import { imagePath } from './htmlPaths';
 import { absoluteUrl, SITE_URL } from './site';
-import { AREAS_SERVED, ORG_ID, plainText, WEBSITE_ID } from './structuredData';
+import { AREAS_SERVED, KERALA_ONLY, ORG_ID, plainText, WEBSITE_ID } from './structuredData';
 
 type Node = Record<string, unknown>;
+
+const SEARCH_PAGE_ENTITY: Record<string, string> = {
+  'clinic-management-software-thiruvananthapuram': '/products/nexus',
+  'pharmacy-billing-software-kerala': '/products/pharmasense',
+  'software-company-technopark': '',
+};
 
 const PAGE_TYPES: Record<string, string> = {
   about: 'AboutPage',
@@ -85,7 +92,7 @@ function mainEntity(slug: string, page: PageData, url: string): Node | null {
       description,
       url,
       provider: { '@id': ORG_ID },
-      areaServed: AREAS_SERVED,
+      areaServed: slug === 'services/feasibility' ? KERALA_ONLY : AREAS_SERVED,
       hasOfferCatalog: offerings(name, body),
     };
   }
@@ -120,6 +127,28 @@ function mainEntity(slug: string, page: PageData, url: string): Node | null {
       ...(facts.Sector && { genre: plainText(facts.Sector) }),
       ...(delivered.length && { keywords: delivered }),
     };
+  }
+
+  if (slug === GUIDE_PATH) {
+    return {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: plainText(body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? page.title),
+      description,
+      url,
+      image: pageImages(body)[0]?.contentUrl,
+      datePublished: '2026-12-27',
+      dateModified: '2026-12-27',
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      about: ['Starting a business in Kerala', 'Business registration in Kerala', 'Feasibility study'],
+    };
+  }
+
+  // Search pages describe a product or the company that already has its own page.
+  if (slug in SEARCH_PAGE_ENTITY) {
+    const path = SEARCH_PAGE_ENTITY[slug];
+    return path ? { '@id': `${absoluteUrl(path)}#software` } : { '@id': ORG_ID };
   }
 
   if (slug === 'about') {

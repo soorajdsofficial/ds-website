@@ -49,7 +49,7 @@ export function serviceCards(items: Array<{
   image: { src: string; alt: string; width: number; height: number };
 }>) {
   return items.map(({ path, title, text, image }, index) =>
-    `<article class="sp-card"><div class="sp-card-media sp-tint-${(index % 5) + 1}"><img src="${image.src}" alt="${escape(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></div><div class="sp-card-body"><span class="sp-num">0${index + 1}</span><h3>${escape(title)}</h3><p>${escape(text)}</p><a class="sp-explore" href="/${path}" aria-label="Explore ${escape(title)}">Explore${arrow}</a></div></article>`).join('');
+    `<article class="sp-card"><div class="sp-card-media sp-tint-${(index % 5) + 1}"><img src="${image.src}" alt="${escape(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></div><div class="sp-card-body"><span class="sp-num">${String(index + 1).padStart(2, '0')}</span><h3>${escape(title)}</h3><p>${escape(text)}</p><a class="sp-explore" href="/${path}" aria-label="Explore ${escape(title)}">Explore${arrow}</a></div></article>`).join('');
 }
 
 export interface Feature {
@@ -214,4 +214,52 @@ export function homeProductTiles(products: Array<{ path: string; title: string; 
   const tiles = products.map(({ path, title, text, icon: iconIndex }) =>
     `<li class="pr-tile"><span class="pr-tile-icon">${icon(iconIndex)}</span><div class="pr-tile-copy"><h3 class="pr-tile-name">${escape(title)}</h3><p class="pr-tile-text">${escape(text)}</p></div><div class="pr-actions"><a class="pr-btn" href="/contact?interest=${path.split('/')[1]}#contact-form" aria-label="Book a demo: ${escape(title)}">Book a demo</a><a class="pr-more" href="/${path}" ><span>Explore ${escape(title)}</span><span class="pr-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.65 12h18.7M16 6.65l5.35 5.35-5.35 5.35"/></svg></span></a></div></li>`).join('');
   return `<ul class="pr-tiles${products.length === 1 ? ' pr-tiles-1' : ''}">${tiles}</ul>`;
+}
+
+/** A heading beside a plain written answer. Use it for the questions a page has to settle in words. */
+export function answerBlock({ paragraphs, points, link, grey, ...heading }: Heading & {
+  paragraphs: string[];
+  points?: string[];
+  link?: { href: string; label: string };
+  grey?: boolean;
+}) {
+  const list = points ? `<ul class="ss-points">${points.map((point) => `<li>${escape(point)}</li>`).join('')}</ul>` : '';
+  const more = link ? `<a class="ss-all" href="${link.href}">${escape(link.label)}${arrow}</a>` : '';
+  return `<section class="sp-what ss-answer${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack"><div class="ss-split ss-careers">${head(heading)}<div class="ss-split-copy">${paragraphs.map((text) => `<p class="ss-lead">${escape(text)}</p>`).join('')}${list}${more}</div></div></div></section>`;
+}
+
+export interface TableCell {
+  text: string;
+  /** Page on this site, or an official website. */
+  href?: string;
+}
+
+/** Comparison table. On phones each row becomes a card, with the column names beside the values. */
+export function tableBlock({ columns, rows, note, grey, ...heading }: Heading & {
+  columns: string[];
+  rows: Array<Array<string | TableCell>>;
+  note?: string;
+  grey?: boolean;
+}) {
+  const content = (cell: string | TableCell) => {
+    if (typeof cell === 'string') return escape(cell);
+    if (!cell.href) return escape(cell.text);
+    const outside = /^https:/.test(cell.href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<a href="${cell.href}"${outside}>${escape(cell.text)}</a>`;
+  };
+  const body = rows.map((row) => `<tr>${row.map((cell, index) =>
+    index === 0 ? `<th scope="row">${content(cell)}</th>` : `<td data-label="${escape(columns[index])}">${content(cell)}</td>`).join('')}</tr>`).join('');
+  return `<section class="sp-what ss-table-sec${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-table-wrap"><table class="ss-table"><thead><tr>${columns.map((column) => `<th scope="col">${escape(column)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>${note ? `<p class="ss-table-note">${escape(note)}</p>` : ''}</div></section>`;
+}
+
+/** Numbered stages, each linking to the page that covers it. */
+export function stageList(heading: Heading, stages: Array<{ title: string; text: string; href: string }>) {
+  const items = stages.map(({ title, text, href }) =>
+    `<li class="ss-stage"><a class="ss-stage-link" href="${href}"><h3>${escape(title)}</h3><p>${escape(text)}</p>${arrow}</a></li>`).join('');
+  return `<section class="sp-what ss-stages-sec ss-grey" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<ol class="ss-stages">${items}</ol></div></section>`;
+}
+
+/** Short band with one button, for pointing to a related page. */
+export function linkBand({ text, button, ...heading }: Heading & { text: string; button: { label: string; href: string } }) {
+  return `<section class="sp-cta ss-start" aria-labelledby="${heading.id}"><div class="sp-wrap sp-cta-inner"><div class="sp-cta-copy"><h2 id="${heading.id}" class="sp-title">${escape(heading.title)} <span class="sp-c-leaf">${escape(heading.accent ?? '')}</span></h2><p>${escape(text)}</p></div><div class="ds-cta-row"><a class="sp-cta-btn" href="${button.href}">${escape(button.label)}</a></div></div></section>`;
 }

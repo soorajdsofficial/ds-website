@@ -9,6 +9,8 @@ export const ORG_ID = `${absoluteUrl('/')}#organization`;
 export const WEBSITE_ID = `${absoluteUrl('/')}#website`;
 
 export const AREAS_SERVED = [
+  { '@type': 'City', name: 'Thiruvananthapuram', alternateName: 'Trivandrum' },
+  { '@type': 'State', name: 'Kerala' },
   { '@type': 'Country', name: 'India' },
   { '@type': 'Country', name: 'United Arab Emirates' },
   { '@type': 'Country', name: 'United States' },
@@ -16,20 +18,33 @@ export const AREAS_SERVED = [
   { '@type': 'Place', name: 'Europe' },
 ];
 
+/** Feasibility reports are offered for Kerala only. */
+export const KERALA_ONLY = AREAS_SERVED.slice(0, 2);
+
+/** Topics the site has a page for, in the words people search with. */
+const KNOWS_ABOUT = [
+  'Business feasibility studies', 'Business analytics', 'Website development', 'Custom software development',
+  'Mobile app development', 'Digital marketing', 'Search engine optimisation', 'AI search visibility',
+  'Social media management', 'Clinic management software', 'Pharmacy management software',
+];
+
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Organization', 'LocalBusiness'],
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: 'Docking Station Technologies',
+    legalName: 'Docking Station Technologies Private Limited',
     alternateName: 'Docking Station',
     url: absoluteUrl('/'),
     logo: new URL(imagePath('media-ecca5827a4c30d.webp'), SITE_URL).href,
     image: new URL(imagePath('office-entrance.webp'), SITE_URL).href,
     description: COMPANY_LINE,
     foundingDate: '2013',
+    numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 40 },
+    knowsAbout: KNOWS_ABOUT,
     email: 'info@dockingstation.co.in',
     telephone: '+91-94964-68961',
     address: {
@@ -53,14 +68,14 @@ export function organizationSchema() {
         contactType: 'sales',
         telephone: '+91-94964-68961',
         email: 'info@dockingstation.co.in',
-        availableLanguage: ['en'],
+        availableLanguage: ['en', 'ml'],
         areaServed: ['IN', 'AE', 'US', 'IE', 'EU'],
       },
       {
         '@type': 'ContactPoint',
         contactType: 'customer support',
         telephone: '+91-94964-68961',
-        availableLanguage: ['en'],
+        availableLanguage: ['en', 'ml'],
         hoursAvailable: {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: [...WEEKDAYS, 'Saturday', 'Sunday'],
