@@ -3982,7 +3982,7 @@ main[data-page="index"],header.site-header .header-cta{--read-blue:#0dafdf;--rea
 html body header.site-header a.header-cta.header-cta.header-cta,html body main .hero-banner .hb-cta,html body #industries.in-block .in-btn,html body #products.pr-block .pr-btn{background:var(--read-blue)!important;color:#fff!important}
 html body header.site-header a.header-cta.header-cta.header-cta:hover,html body main .hero-banner .hb-cta:hover,html body #industries.in-block .in-btn:hover,html body #products.pr-block .pr-btn:hover{background:var(--read-blue-hover)!important}
 html body #industries.in-block .in-tab[aria-selected=true]{background:var(--read-blue)!important}
-html body #industries.in-block .in-label,html body header.site-header .mega-intro .eyebrow{color:var(--read-blue)!important}
+html body #industries.in-block .in-label,html body header.site-header .mega-intro .eyebrow{color:#0079a2!important}
 html body main .hero-banner .hb-blue,html body #why.why-block .wd-stat-countries .wd-num{color:var(--head-blue)}
 html body main .hero-banner .hb-green,html body #why.why-block .wd-stat-products .wd-num{color:var(--head-green)}
 html body :is(#why .wd-accent,#services .sv-accent,#industries .in-accent,#work .cw-accent,#testimonials .ts-accent,#products .pr-accent,#process .hw-accent,#faq .fq-accent){background-image:linear-gradient(90deg,var(--head-blue),var(--head-green))!important}
