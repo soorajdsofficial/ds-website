@@ -3738,11 +3738,6 @@ html body header.site-header .mega-links>a{position:relative;display:block;align
 html body header.site-header .mega-links>a::before{content:"";position:absolute;left:0;top:calc(50% - 4.3px);width:6px;height:6px;border-radius:50%;background:linear-gradient(180deg,#0dafdf,#94ca4c);transition:transform .2s ease}
 html body header.site-header .mega-links>a::after{content:"";position:absolute;left:4px;right:0;bottom:-.5px;height:1px;background:rgba(0,0,0,.14)}
 html body header.site-header .mega-links:not(:has(>a:nth-child(5)))>a:nth-child(2n)::after,html body header.site-header .mega-links:has(>a:nth-child(5))>a:nth-child(3n)::after{content:none}
-/* long lists (Services): two even columns with every name on one line */
-html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(10)){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,46px);grid-auto-rows:46px;column-gap:clamp(24px,2.4vw,46px)}
-html body header.site-header .mega-links:has(>a:nth-child(10))>a{height:46px;font-size:16px!important}
-html body header.site-header .mega-links:has(>a:nth-child(10))>a:nth-child(3n)::after{content:""}
-html body header.site-header .mega-links:has(>a:nth-child(10))>a:is(:nth-child(7n),:last-child)::after{content:none}
 html body header.site-header .mega-links>a:hover{color:#0b7ea3!important}
 html body header.site-header .mega-links>a:hover::before{transform:scale(1.5)}
 html body header.site-header .mega-links>a:focus-visible{outline:2px solid #0dafdf;outline-offset:2px;border-radius:4px!important}
@@ -4025,6 +4020,11 @@ html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(7)){g
 html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(9)){grid-template-rows:repeat(5,62px)}
 html body header.site-header .mega-links:has(>a:nth-child(7))>a:nth-child(3n)::after{content:""}
 html body header.site-header .mega-links:has(>a:nth-child(7)):not(:has(>a:nth-child(9)))>a:nth-child(4n)::after,html body header.site-header .mega-links:has(>a:nth-child(9))>a:nth-child(5n)::after{content:none}
+/* long lists (Services): two even columns with every name on one line */
+html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(10)){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,46px);grid-auto-rows:46px;column-gap:clamp(24px,2.4vw,46px)}
+html body header.site-header .mega-links:has(>a:nth-child(10))>a{height:46px;font-size:16px!important}
+html body header.site-header .mega-links:has(>a:nth-child(10))>a:nth-child(n)::after{content:""}
+html body header.site-header .mega-links:has(>a:nth-child(10))>a:is(:nth-child(7n),:last-child)::after{content:none}
 }
 footer.ft-block .ft-links li{padding-block:.5em;line-height:1.4}
 footer.ft-block .ft-links li::before{top:1.2em}
