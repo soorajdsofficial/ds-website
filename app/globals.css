@@ -3151,7 +3151,7 @@ main .hero-banner::after{content:"";position:absolute;inset:0;z-index:-1;pointer
 main .hero-banner .hb-inner{display:grid;grid-template-columns:minmax(0,667fr) minmax(0,663fr);gap:clamp(40px,5.241vw,100px);align-items:center;max-width:1478px;margin:0 auto;padding-inline:24px}
 main .hero-banner .hb-copy{min-width:0;margin-top:clamp(0px,.987vw,18.8px)}
 main .hero-banner .hb-eyebrow{margin:0 0 28px;font-size:clamp(14px,1.26vw,18px);font-weight:700;line-height:1.2;letter-spacing:0;text-transform:uppercase;color:#1c667c}
-main .hero-banner .hb-title{margin:0;max-width:667px;font-family:inherit!important;font-size:clamp(36px,4.25vw,64px)!important;font-weight:600!important;line-height:1.156!important;letter-spacing:0!important;text-transform:uppercase;text-wrap:balance;color:#000}
+main .hero-banner .hb-title{margin:0;max-width:667px;font-family:inherit!important;font-size:clamp(36px,4.1vw,62px)!important;font-weight:600!important;line-height:1.156!important;letter-spacing:0!important;text-transform:uppercase;text-wrap:balance;color:#000}
 main .hero-banner .hb-title:focus{outline:none}
 main .hero-banner .hb-blue{color:var(--hb-blue)}
 main .hero-banner .hb-green{color:var(--hb-green)}
