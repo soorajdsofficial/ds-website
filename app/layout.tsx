@@ -21,7 +21,7 @@ const interItalic = Inter({ subsets: ['latin'], style: 'italic', variable: '--fo
 const pageGroups = Object.fromEntries(Object.entries(PAGES).map(([slug, page]) => [slug, page.group]));
 
 const description =
-  'Software, website and digital marketing company in Technopark, Trivandrum. From feasibility report to website, software, app and social media, one team.';
+  'We help you start, run and grow your business: feasibility reports in Kerala, websites, software, apps and digital marketing. Based in Technopark, Trivandrum.';
 const title = 'Software and Website Company in Trivandrum | Docking Station';
 
 export const metadata: Metadata = {
