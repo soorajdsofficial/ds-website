@@ -21,11 +21,12 @@ const interItalic = Inter({ subsets: ['latin'], style: 'italic', variable: '--fo
 const pageGroups = Object.fromEntries(Object.entries(PAGES).map(([slug, page]) => [slug, page.group]));
 
 const description =
-  'Docking Station builds websites, business software and digital growth systems for businesses in India, the UAE, the USA, Ireland and across Europe.';
+  'Software, website and digital marketing company in Technopark, Trivandrum. From feasibility report to website, software, app and social media, one team.';
+const title = 'Software and Website Company in Trivandrum | Docking Station';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Software, websites and digital growth | Docking Station',
+  title,
   description,
   alternates: {
     canonical: absoluteUrl('/'),
@@ -35,13 +36,13 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: absoluteUrl('/'),
     siteName: 'Docking Station Technologies',
-    title: 'Software, websites and digital growth | Docking Station',
+    title,
     description,
     images: [socialPreview],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Software, websites and digital growth | Docking Station',
+    title,
     description,
     images: [socialPreview.url],
   },

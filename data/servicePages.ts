@@ -1,7 +1,8 @@
 // Service pages (content plan, version 2, phase 3). Every page uses the same layout:
 // hero, six tiles, how we start, projects like this and its own FAQ.
 import type { PageData } from './pages';
-import { faqBlock, featureGrid, heroBlock, howWeStart, projectsLikeThis } from '@/lib/blocks';
+import { answerBlock, faqBlock, featureGrid, heroBlock, howWeStart, projectsLikeThis, tableBlock } from '@/lib/blocks';
+import { guideBand, STAGE_SERVICE_PAGES } from './stagePages';
 
 const TILES = { id: 'capabilities', eyebrow: 'What we can help with', title: 'A scope built', accent: 'around your business.' };
 
@@ -48,7 +49,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
   },
   'services/brand-video-content': {
     title: 'Brand, Video and Social Content',
-    metaTitle: 'Brand, Video and Social Media Content | Docking Station',
+    metaTitle: 'Branding and Video Production in Kerala | Docking Station',
     description: 'Logos, brand kits, real and AI-made videos, reels and monthly social media posts for businesses in Kerala and abroad, from one team in Technopark.',
     group: 'services',
     body: [
@@ -90,8 +91,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
   },
   'services/websites-portals': {
     title: 'Websites and Portals',
-    metaTitle: 'Website and Portal Development | Docking Station',
-    description: 'Company, multi-location and multilingual websites, plus customer and partner portals, planned and built by Docking Station in Technopark, Kerala.',
+    metaTitle: 'Website Development in Trivandrum, Kerala | Docking Station',
+    description: 'Website development in Trivandrum for new and growing businesses: company, multi-branch and Malayalam-English sites, and customer portals.',
     group: 'services',
     body: [
       heroBlock({
@@ -110,6 +111,22 @@ export const SERVICE_PAGES: Record<string, PageData> = {
           { title: 'Fast, Mobile-First and AI-Ready', text: 'Pages that load quickly on a phone and are clear enough for search engines and AI assistants to read and quote.', icon: 23 },
         ],
       }),
+      tableBlock({
+        id: 'which-website',
+        eyebrow: 'For a new business',
+        title: 'What kind of website',
+        accent: 'do you need first?',
+        grey: true,
+        columns: ['Your business', 'Start with', 'Add later'],
+        rows: [
+          ['Clinic, salon or service', 'Services, timings, team and a booking form', 'Online slots linked to your software'],
+          ['Shop or showroom', 'Catalogue, location, and enquiries on WhatsApp', 'Online ordering and payment'],
+          ['Café, stay or resort', 'Photos, menu or rooms, map and direct contact', 'Table or room booking'],
+          ['Builder, architect or consultant', 'Completed work, services and a quote form', 'Project pages in more detail'],
+          ['Company with branches', 'One site with a page for each branch', 'A portal for dealers or customers'],
+        ],
+        note: 'Every site we build in Trivandrum starts with phone visitors in mind, because that is how most people will first see it.',
+      }),
       howWeStart([
         { title: 'Map What Customers Ask', text: 'The questions they have before they call you.' },
         { title: 'Design the Key Pages', text: 'You see and approve the layout before we build.' },
@@ -120,6 +137,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Gold Loan Company, Kerala', text: 'The day’s gold rate, a loan calculator and a branch finder.', icon: 1, href: '/work/klp-finance' },
         { title: 'Serviced Apartments and Homestay, Thiruvananthapuram', text: 'Separate pages for each stay, with enquiries by form, phone or WhatsApp.', icon: 15, href: '/work/klp-residency' },
       ]),
+      guideBand,
       faqBlock([
         { question: 'Can Docking Station build our website in Malayalam and English?', answer: 'Yes. Docking Station Technologies builds bilingual websites in Malayalam and English, and in other languages where needed. Each language gets properly written pages rather than a rough translation, and visitors can switch with one tap. Our hardware and driving school clients both use bilingual sites.' },
         { question: 'What is a customer or partner portal?', answer: 'A portal is a private area of your website where customers, dealers or partners sign in to see their own orders, documents, bookings or status updates. Docking Station Technologies builds portals that connect to your business software, so the information is always current without your staff sending it by hand.' },
@@ -131,10 +149,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
   },
   'services/mobile-apps': {
     title: 'Mobile Apps',
-    metaTitle: 'Mobile App Development in Kerala | Docking Station',
-    description: 'Android and iPhone apps for customers and staff, connected to your website and business software, built by Docking Station in Technopark.',
+    metaTitle: 'Mobile App Development in Trivandrum | Docking Station',
+    description: 'Mobile app development in Trivandrum, Kerala: Android and iPhone apps for customers and staff, connected to your website and business software.',
     group: 'services',
-    draft: 'one finished overseas app, described by country and sector',
     body: [
       heroBlock({
         image: { src: '/images/hero-tech-mobile.webp', alt: 'Two phones showing an online store and an appointment booking calendar' },
@@ -153,10 +170,27 @@ export const SERVICE_PAGES: Record<string, PageData> = {
           { title: 'Store Launch and Updates', text: 'We publish the app and keep it updated as phones and stores change.', icon: 3 },
         ],
       }),
+      answerBlock({
+        id: 'need-an-app',
+        eyebrow: 'For a new business',
+        title: 'Do you need an app,',
+        accent: 'or a good website?',
+        grey: true,
+        paragraphs: [
+          'Start with a website if most customers will visit once or twice. Choose an app when the same people come back every week, when your staff work away from the counter, or when you need the phone’s camera, location or notifications.',
+          'If you are not sure, an installable web app is a sensible middle step. It opens from the home screen like an app and can become a store app later.',
+        ],
+      }),
+      howWeStart([
+        { title: 'Agree What It Must Do', text: 'The two or three things people will open it for.' },
+        { title: 'Try the Screens', text: 'You tap through the design on your own phone before we build.' },
+        { title: 'Build, Test and Publish', text: 'Then keep it updated as phones change.' },
+      ]),
       projectsLikeThis([
         { title: 'Home Care Doctors, Thiruvananthapuram', text: 'A phone app the visiting doctor installs from the browser to see the visit, record care and bill on the spot.', icon: 7 },
         { title: 'Healthcare Group, Kerala', text: 'A patient app connected to the clinic’s own system for bookings and records (in build).', icon: 5 },
       ]),
+      guideBand,
       faqBlock([
         { question: 'Does Docking Station build Android and iPhone apps?', answer: 'Yes. Docking Station Technologies builds apps for Android and iPhone, for customers and for staff. Our apps connect to the same database as your website and business software, so bookings, orders and records stay in one place. We help you decide whether a store app or an installable web app suits you better.' },
         { question: 'What is an installable web app, and when is it enough?', answer: 'An installable web app opens from a phone’s home screen like an app, but runs from your website, so there is no app store approval or download. Docking Station Technologies recommends one for staff tools and early versions, and a store app when customers need it in their app store.' },
@@ -241,8 +275,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
   },
   'services/business-software': {
     title: 'Business Software and Automation',
-    metaTitle: 'Custom Business Software and Automation | Docking Station',
-    description: 'Dashboards, service and AMC management, billing, document systems and workflow automation, built around the way your team works by Docking Station.',
+    metaTitle: 'Custom Software Development in Trivandrum | Docking Station',
+    description: 'Custom software development in Trivandrum, Kerala: billing, stock, service and AMC management, dashboards and automation, built around your team.',
     group: 'services',
     body: [
       heroBlock({
@@ -261,6 +295,25 @@ export const SERVICE_PAGES: Record<string, PageData> = {
           { title: 'System Integrations', text: 'Connect your website, forms and internal tools so data flows cleanly between teams.', icon: 20 },
         ],
       }),
+      answerBlock({
+        id: 'first-software',
+        eyebrow: 'For a new business',
+        title: 'What software do you need',
+        accent: 'on opening day?',
+        grey: true,
+        paragraphs: [
+          'Less than most people expect. A new business usually needs billing, a stock or service list, and one place where customer details are kept. Everything else can follow once the daily routine is clear.',
+          'Docking Station Technologies is a custom software development company in Technopark, Trivandrum. We begin with a ready product where one fits, and build only the parts that make your business different.',
+        ],
+        points: [
+          'Clinics and hospitals: Nexus by Docking Station',
+          'Pharmacies: PharmaSense',
+          'Shops and showrooms: our store management system',
+          'Service companies: AMC visits, quotations and invoices',
+          'Everyone else: a small custom system that grows with you',
+        ],
+        link: { href: '/products', label: 'See our products' },
+      }),
       howWeStart([
         { title: 'Sit With Your Team for a Day', text: 'See the real work, not just the org chart.' },
         { title: 'Fix the Costliest Step First', text: 'One working module before the next.' },
@@ -270,6 +323,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Multi-Specialty Clinic, Thiruvananthapuram', text: 'Nexus runs OP, pharmacy, laboratory and home care, with daily figures for the directors.', icon: 7, href: '/work/doctorverse' },
         { title: 'Print and Signage Studio, Attingal', text: 'Billing with stock that reduces against the product master.', icon: 10, href: '/work/drona' },
       ]),
+      guideBand,
       faqBlock([
         { question: 'When does a business need custom software?', answer: 'When your team copies the same details between notebooks, spreadsheets and apps, when mistakes cost money, or when the owner can’t see today’s numbers today. Docking Station Technologies builds software around how your business already works, so those steps disappear instead of moving to a new screen.' },
         { question: 'Should we choose custom software or a ready-made product?', answer: 'If one of our products already fits, such as Nexus by Docking Station, PharmaSense or our store management system, start there: it is quicker and proven. Docking Station Technologies builds custom software when your work is different enough that a ready-made system would force your team to work around it.' },
@@ -279,9 +333,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     ].join(''),
   },
   'services/feasibility': {
-    title: 'Product Feasibility and Planning',
-    metaTitle: 'Product Feasibility Studies and Planning | Docking Station',
-    description: 'Check a new product, branch or venture before you invest: market, setup, approvals, numbers and the software it needs, in a plain report.',
+    title: 'Feasibility and Business Planning',
+    metaTitle: 'Business Feasibility Study in Kerala | Docking Station',
+    description: 'Business feasibility study for a new venture, branch or product in Trivandrum, Kerala: demand, setup, approvals, costs and risks in a plain report.',
     group: 'services',
     body: [
       heroBlock({
@@ -301,36 +355,77 @@ export const SERVICE_PAGES: Record<string, PageData> = {
           { title: 'Product Roadmaps', text: 'What to build first, what can wait, and in what order.', icon: 19 },
         ],
       }),
+      answerBlock({
+        id: 'when',
+        eyebrow: 'Before you invest',
+        title: 'When is a feasibility study',
+        accent: 'worth doing?',
+        grey: true,
+        paragraphs: [
+          'Before the first large payment: a lease, equipment, stock or a build. A business feasibility study tells you whether the idea can work in that place, at that size and at that cost, while it is still easy to change.',
+          'It is also useful when you are choosing between two locations, two product lines or two quotes, because each option is checked against the same questions.',
+        ],
+      }),
+      tableBlock({
+        id: 'inside-the-report',
+        eyebrow: 'What you receive',
+        title: 'What is in a',
+        accent: 'feasibility report?',
+        columns: ['Section', 'The question it answers'],
+        rows: [
+          ['Demand and customers', 'Who will buy, how often, and what do they do today?'],
+          ['Competitors nearby', 'Who already serves them, and what is missing?'],
+          ['Place and layout', 'Does the space suit the work, the parking and the busy hours?'],
+          ['Approvals and licences', 'What must be in place before you open?'],
+          ['Costs and income', 'What does it take to start, to run each month, and to cover its costs?'],
+          ['Software and equipment', 'What will the team need from the first day?'],
+          ['Risks and next step', 'What could slow it down, and what should you do first?'],
+        ],
+        note: 'This report helps you decide. A bank may also ask for a detailed project report with its own format, which your chartered accountant prepares.',
+      }),
+      howWeStart([
+        { title: 'Tell Us the Idea', text: 'The place, the budget you have in mind and what you already know.' },
+        { title: 'We Check It', text: 'Demand, competitors, approvals, costs and the systems it needs.' },
+        { title: 'You Get the Report', text: 'We go through it with you and agree the first step.' },
+      ]),
       projectsLikeThis([
         { title: 'Vehicle Care and Leisure Centre, Near Attingal', text: 'A feasibility report covering bays, parking, approvals and the software the site would need, from number-plate entry onwards.', icon: 15 },
         { title: 'Young Software Company, UAE', text: 'A review of its website and tools with a clear, prioritised list of fixes.', icon: 11 },
       ]),
+      guideBand,
       faqBlock([
-        { question: 'What is a product feasibility study?', answer: 'A product feasibility study checks whether a new product, branch or business is worth building before you spend on it. Docking Station Technologies looks at demand, competitors, the physical setup, approvals, running costs and the software needed, then gives you a plain report with a clear recommendation.' },
+        { question: 'What is a business feasibility study?', answer: 'A business feasibility study checks whether a new product, branch or business is worth building before you spend on it. Docking Station Technologies looks at demand, competitors, the physical setup, approvals, running costs and the software needed, then gives you a plain report with a clear recommendation.' },
         { question: 'What does a Docking Station feasibility report include?', answer: 'A Docking Station Technologies feasibility report covers the idea, the market and competitors, the layout and daily operations, licences and approvals to plan for, the software and hardware needed, the main risks, and a recommended first step. It is written in plain English for owners and investors.' },
         { question: 'Who is a feasibility study for?', answer: 'It suits owners planning a new venture, a second branch or a new product line, and anyone weighing several proposals. Docking Station Technologies is independent of builders and suppliers, so the report focuses only on whether the idea works and what it will really take.' },
+        { question: 'Can Docking Station do a feasibility study outside Trivandrum?', answer: 'Yes. Docking Station Technologies can prepare a feasibility report for an idea anywhere in Kerala or the rest of India. Research, costs, approvals and the software plan are done from our office with you on calls. If the location needs a visit, we agree it with you first.' },
         { question: 'Can Docking Station review our existing website or software?', answer: 'Yes. Docking Station Technologies runs technical reviews of existing websites and software, covering speed, security basics, structure and how easily customers and AI assistants can find you. You get a prioritised fix list in plain English, whether we do the fixes or your own team does.' },
       ]),
     ].join(''),
   },
+  ...STAGE_SERVICE_PAGES,
 };
 
-/** Service cards for the hub. A card shows once its page is no longer a draft. */
+/** Service cards for the hub and Home, in the order a new business needs them. A card shows once its page is no longer a draft. */
 export const SERVICE_CARDS = [
   {
-    path: 'services/search-ai-visibility',
-    text: 'Be found on Google, on maps and in AI answers, starting with a free Digital Audit.',
-    image: { src: '/images/service-icon-presence.webp', alt: 'Map pin, magnifying glass and rising bar chart illustration', width: 193, height: 256 },
+    path: 'services/feasibility',
+    text: 'Check an idea before you invest: demand, setup, approvals, costs and risks.',
+    image: { src: '/images/service-icon-feasibility.webp', alt: 'Checklist, chart and magnifying glass illustration', width: 512, height: 452 },
   },
   {
-    path: 'services/brand-video-content',
-    text: 'Logos, real and AI-made videos, reels and monthly posts that keep you in front of customers.',
-    image: { src: '/images/service-icon-brand.webp', alt: 'Video player, like button and pencil illustration', width: 512, height: 477 },
+    path: 'services/business-analytics',
+    text: 'Daily figures for owners: sales, margins, stock and where customers come from.',
+    image: { src: '/images/service-icon-analytics.webp', alt: 'Dashboard with bars, a pie chart and a rising arrow illustration', width: 512, height: 460 },
   },
   {
     path: 'services/websites-portals',
     text: 'Company, branch and bilingual websites, plus secure portals for customers and partners.',
     image: { src: '/images/service-icon-websites.webp', alt: 'Website and portal windows illustration', width: 512, height: 380 },
+  },
+  {
+    path: 'services/business-software',
+    text: 'Billing, stock, dashboards and workflows built around how your team works.',
+    image: { src: '/images/service-icon-automation.webp', alt: 'Gears and business dashboard illustration', width: 512, height: 486 },
   },
   {
     path: 'services/mobile-apps',
@@ -343,19 +438,29 @@ export const SERVICE_CARDS = [
     image: { src: '/images/service-icon-commerce.webp', alt: 'Booking calendar and shopping bag illustration', width: 421, height: 512 },
   },
   {
+    path: 'services/digital-marketing',
+    text: 'One monthly plan for Google, maps, social media, promotion and WhatsApp.',
+    image: { src: '/images/service-icon-marketing.webp', alt: 'Megaphone and rising chart illustration', width: 512, height: 460 },
+  },
+  {
+    path: 'services/search-ai-visibility',
+    text: 'Be found on Google, on maps and in AI answers, starting with a free Digital Audit.',
+    image: { src: '/images/service-icon-presence.webp', alt: 'Map pin, magnifying glass and rising bar chart illustration', width: 193, height: 256 },
+  },
+  {
+    path: 'services/social-media',
+    text: 'Accounts planned, designed, posted and reported for you every month.',
+    image: { src: '/images/service-icon-social.webp', alt: 'Phone showing a post, with like and comment bubbles illustration', width: 512, height: 480 },
+  },
+  {
+    path: 'services/brand-video-content',
+    text: 'Logos, brand kits, shoots, AI-made videos and print design that match everywhere.',
+    image: { src: '/images/service-icon-brand.webp', alt: 'Video player, like button and pencil illustration', width: 512, height: 477 },
+  },
+  {
     path: 'services/customer-engagement',
     text: 'Confirmations, reminders, follow-ups and review requests on WhatsApp.',
     image: { src: '/images/service-icon-engagement.webp', alt: 'Customer chat bubbles and handshake illustration', width: 512, height: 437 },
-  },
-  {
-    path: 'services/business-software',
-    text: 'Billing, stock, dashboards and workflows built around how your team works.',
-    image: { src: '/images/service-icon-automation.webp', alt: 'Gears and business dashboard illustration', width: 512, height: 486 },
-  },
-  {
-    path: 'services/feasibility',
-    text: 'Check an idea before you invest: the market, the setup, the numbers and the software it needs.',
-    image: { src: '/images/service-icon-feasibility.webp', alt: 'Checklist, chart and magnifying glass illustration', width: 512, height: 452 },
   },
 ].filter(({ path }) => !SERVICE_PAGES[path].draft)
   .map((card) => ({ ...card, title: SERVICE_PAGES[card.path].title }));

@@ -1,7 +1,7 @@
 // Product pages (content plan, version 2, phase 4). Only Nexus and PharmaSense have brand names.
 // No product shows a price; every product leads to a demo.
 import type { PageData } from './pages';
-import { ctaButtons, demoChecklist, faqBlock, featureGrid, heroBlock, productCards, productIntro, proofBand } from '@/lib/blocks';
+import { ctaButtons, demoChecklist, faqBlock, featureGrid, heroBlock, productCards, productIntro, proofBand, linkBand } from '@/lib/blocks';
 
 const demo = (interest: string) => ({ label: 'Book a demo', href: `/contact?interest=${interest}#contact-form` });
 
@@ -58,6 +58,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         href: '/work/doctorverse',
       }),
       demoChecklist({ id: 'demo', title: 'What to bring', accent: 'to the demo.' }, DEMO_STEPS),
+      linkBand({ id: 'local', title: 'Running a clinic in', accent: 'Trivandrum?', text: 'See how Nexus by Docking Station fits a clinic in Thiruvananthapuram, and three things to ask before you choose any system.', button: { label: 'Clinic software in Thiruvananthapuram', href: '/clinic-management-software-thiruvananthapuram' } }),
       faqBlock([
         { question: 'What is Nexus clinic and hospital management software?', answer: 'Nexus is a clinic and hospital management system built by Docking Station Technologies in Kerala. It runs registration, consultations, prescriptions, pharmacy billing and stock, laboratory results and home care in one system, and shows owners the day’s revenue and department performance as it happens.' },
         { question: 'Is Nexus suitable for hospitals as well as clinics?', answer: 'Yes. Nexus by Docking Station Technologies is built for clinics, polyclinics and hospitals with several departments, a pharmacy and a lab. Each role gets its own screens, departments are tracked separately, and new modules are added as a hospital grows.' },
@@ -103,6 +104,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         ],
       }),
       demoChecklist({ id: 'demo', title: 'What to bring', accent: 'to the demo.' }, DEMO_STEPS),
+      linkBand({ id: 'local', title: 'Running a pharmacy in', accent: 'Kerala?', text: 'See what PharmaSense covers for a Kerala pharmacy, from GST bills to expiry, and three things to ask before you choose any system.', button: { label: 'Pharmacy billing in Kerala', href: '/pharmacy-billing-software-kerala' } }),
       faqBlock([
         { question: 'What is PharmaSense pharmacy management software?', answer: 'PharmaSense is a pharmacy management system built by Docking Station Technologies. It handles GST billing, stock, batches, expiry, purchases and supplier records for retail pharmacies, and gives owners clear reports on sales, slow-moving stock and money tied up in medicines.' },
         { question: 'Does PharmaSense handle GST, HSN codes and tax slabs?', answer: 'Yes. PharmaSense stores the HSN code and GST slab for each item, applies the right tax on every bill, and checks purchase entries against the supplier’s bill. Docking Station Technologies built these checks after seeing how often wrong HSN and tax entries cause trouble at audit time.' },
