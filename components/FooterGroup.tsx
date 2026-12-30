@@ -1,33 +1,32 @@
-'use client';
+import type { ReactNode } from 'react';
+import Link from 'next/link';
 
-import { useState, useSyncExternalStore, type ReactNode } from 'react';
+export interface FooterLink {
+  path: string;
+  label: string;
+}
 
-const noSubscribe = () => () => {};
-
-/** One titled list of footer links. On phones the title opens and closes the list; on wider screens it is always open.
- * The list only folds once scripts run (is-ready), so every link still shows without them. */
-export default function FooterGroup({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const ready = useSyncExternalStore(noSubscribe, () => true, () => false);
-  const listId = `ft-links-${id}`;
-
+/** One titled list of footer links. `icon` holds the shapes of a 24×24 outline icon. */
+export default function FooterGroup({ title, icon, links }: { title: string; icon: ReactNode; links: FooterLink[] }) {
   return (
-    <nav className={`ft-col${ready ? ' is-ready' : ''}${open ? ' is-open' : ''}`} aria-label={title}>
-      <h3 className="ft-heading">{title}</h3>
-      <button
-        type="button"
-        className="ft-toggle"
-        aria-expanded={open}
-        aria-controls={listId}
-        aria-label={`${title} links`}
-        onClick={() => setOpen(!open)}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m6 9 6 6 6-6" />
+    <nav className="ft-col" aria-label={title}>
+      <h3 className="ft-heading">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {icon}
         </svg>
-      </button>
-      <ul className="ft-links" id={listId}>
-        {children}
+        {title}
+      </h3>
+      <ul className="ft-links">
+        {links.map(({ path, label }) => (
+          <li key={path}>
+            <Link href={`/${path}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+              {label}
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   );
