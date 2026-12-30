@@ -392,8 +392,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'You Get the Report', text: 'We go through it with you and agree the first step.' },
       ]),
       projectsLikeThis([
-        { title: 'Vehicle Care and Leisure Centre, Near Attingal', text: 'A feasibility report covering bays, parking, approvals and the software the site would need, from number-plate entry onwards.', icon: 15 },
-        { title: 'Young Software Company, UAE', text: 'A review of its website and tools with a clear, prioritised list of fixes.', icon: 11 },
+        { title: 'Vehicle Care and Leisure Centre, Near Attingal', text: 'A feasibility report covering bays, parking, approvals and the software the site would need, from number-plate entry onwards.', icon: 15, art: 'vehicleCentre' },
+        { title: 'Young Software Company, UAE', text: 'A review of its website and tools with a clear, prioritised list of fixes.', icon: 11, art: 'softwareReview' },
       ]),
       guideBand,
       faqBlock([

@@ -90,6 +90,14 @@ export function howWeStart(steps: Array<{ title: string; text?: string }>, headi
 /** Case studies whose client has agreed to be named. Add an address here to switch on its links. */
 const LINKED_CASE_STUDIES = new Set(['/work/doctorverse', '/work/klp-residency', '/work/medayil']);
 
+/** Wide drawings for project cards. They share the feature card colours and motion (fa-*).
+ * pa-* colours and the pl-* story loop (one 9 second timeline per drawing) are in globals.css.
+ * Letters are drawn as lines, not text, so they stay out of site search and llms-full.txt. */
+const PROJECT_ART = {
+  vehicleCentre: '<path class="fa-line" d="M10 158h500"/><rect class="fa-paper" x="26" y="58" width="188" height="100" rx="4"/><rect class="fa-soft" x="38" y="80" width="78" height="78" rx="4"/><rect class="fa-soft" x="126" y="80" width="78" height="78" rx="4"/><rect class="fa-blue" x="16" y="42" width="208" height="22" rx="7"/><rect class="fa-green" x="30" y="50" width="46" height="6" rx="3"/><path class="fa-line" d="M52 80v7h50v-7"/><path class="fa-flow pl-water" d="M58 93v17M68 93v14M77 93v13M87 93v14M96 93v17"/><path class="fa-paper" d="m57 126 5-13a5 5 0 0 1 5-3h20a5 5 0 0 1 5 3l5 13a5 5 0 0 1 3 5v17H54v-17a5 5 0 0 1 3-5z"/><path class="fa-line" d="M57 126h40M58 148v7M96 148v7M71 139h12"/><circle class="fa-green" cx="62" cy="136" r="3.5"/><circle class="fa-green" cx="92" cy="136" r="3.5"/><path class="fa-line" d="M165 134v24"/><g class="fa-move fa-lift"><rect class="fa-blue" x="146" y="94" width="38" height="42" rx="9"/><path class="pa-white" d="M159 126v-22h8a7 7 0 0 1 0 14h-8"/></g><path class="fa-line" d="M244 158V66"/><rect class="fa-paper" x="235" y="118" width="18" height="40" rx="4"/><path class="pa-arm pl-gate" d="M244 126h66"/><path class="fa-glass" d="M236 52h26a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-26z"/><g class="pl-beam"><path class="fa-flow pl-water" d="M274 68l58 60"/></g><g class="fa-move pa-roll"><g class="pl-car"><path class="fa-paper" d="M322 148v-14a9 9 0 0 1 8-9l17-3 14-17a9 9 0 0 1 7-3h29a10 10 0 0 1 8 4l12 16 7 3a8 8 0 0 1 5 7v16z"/><path class="fa-soft" d="m355 122 11-12h13v12zM386 122v-12h11l9 12z"/><path class="fa-line" d="M383 127v14M389 131h7"/><g class="pl-wheel"><circle class="fa-stop" cx="347" cy="148" r="10"/><path class="pa-spoke" d="M347 143v10M342 148h10"/></g><g class="pl-wheel"><circle class="fa-stop" cx="405" cy="148" r="10"/><path class="pa-spoke" d="M405 143v10M400 148h10"/></g><path class="fa-green-line" d="M324 134h6"/></g></g><g class="fa-move fa-lift"><g class="pl-plate"><rect class="fa-paper" x="306" y="36" width="104" height="36" rx="8"/><path class="pa-ink" d="M325 47v14M334 47l-8 7 8 7M341 47v14h8M361 50l4-3v14M381 47c-6 2-8 6-8 10a4.5 4.5 0 1 0 4.5-4.5"/><g class="pl-ok"><circle class="fa-green fa-ring" cx="408" cy="38" r="13"/><path class="fa-tick" d="m402 38 4 4 8-8"/></g></g></g><path class="fa-line" d="M474 158V88M460 136h28"/><g class="pl-sway"><path class="fa-green" d="M440 96a34 30 0 0 1 68 0z"/><path class="fa-paper" d="M463 96c0-12 4-22 11-30 7 8 11 18 11 30z"/></g><path class="fa-line" d="M452 158v-12h-8v-10M496 158v-12h8v-10"/>',
+  softwareReview: '<path class="fa-soft" d="M20 158V92h26v66zM52 158V60l14-12 14 12v98zM86 158V80h30v78zM404 158V74h28v84zM438 158V64h6V46h5V22h3v24h5v18h6v94zM470 158v-58h30v58z"/><path class="fa-line" d="M10 158h500"/><path class="fa-line" d="M206 136v20M178 158h56"/><rect class="fa-paper" x="104" y="26" width="204" height="112" rx="9"/><path class="fa-soft" d="M113 26h186a9 9 0 0 1 9 9v11H104V35a9 9 0 0 1 9-9z"/><path class="fa-line" d="M104 46h204M116 36h.1M126 36h.1M136 36h.1"/><rect class="fa-blue" x="118" y="58" width="74" height="34" rx="5"/><path class="pa-white" d="m144 68-7 7 7 7M166 68l7 7-7 7M158 65l-6 20"/><path class="fa-line" d="M204 62h88"/><path class="fa-rule" d="M204 75h64M204 88h76"/><rect class="fa-soft" x="118" y="102" width="34" height="24" rx="5"/><rect class="fa-soft" x="160" y="102" width="34" height="24" rx="5"/><rect class="fa-soft" x="202" y="102" width="34" height="24" rx="5"/><path class="fa-line pl-bar" d="M128 119v-7"/><path class="fa-line pl-bar pl-2" d="M135 119v-11"/><path class="fa-line pl-bar pl-3" d="M142 119v-9"/><path class="fa-line pl-turn" d="M168 114h18M177 105v18"/><path class="fa-green-line" d="m212 114 5 5 9-10"/><g class="pl-scan"><rect class="pa-glow" x="82" y="48" width="24" height="88"/><path class="fa-green-line" d="M106 49v86"/></g><g class="fa-move fa-slide"><g class="pl-list"><rect class="fa-paper" x="258" y="60" width="146" height="98" rx="9"/><g class="pl-row"><circle class="fa-green" cx="279" cy="82" r="9"/><path class="pa-num" d="m277 79 2.5-2v10"/><path class="pa-bar pa-bar-g" d="M299 82h64"/><rect class="fa-box" x="377" y="75" width="14" height="14" rx="3"/></g><path class="fa-green-line pl-tick" pathLength="1" d="m379 81 5 5 9-11"/><g class="pl-row pl-2"><circle class="fa-blue" cx="279" cy="109" r="9"/><path class="pa-num" d="M276 106a3 3 0 0 1 6 0c0 2-6 5-6 7h6"/><path class="pa-bar pa-bar-b" d="M299 109h46"/><rect class="fa-box" x="377" y="102" width="14" height="14" rx="3"/></g><path class="fa-green-line pl-tick pl-2" pathLength="1" d="m379 108 5 5 9-11"/><g class="pl-row pl-3"><circle class="pa-mid" cx="279" cy="136" r="9"/><path class="pa-num" d="M276 131h6l-3.5 4a3 3 0 1 1-2.5 5"/><path class="pa-bar" d="M299 136h28"/><rect class="fa-box" x="377" y="129" width="14" height="14" rx="3"/></g><path class="fa-green-line pl-tick pl-3" pathLength="1" d="m379 135 5 5 9-11"/></g></g><g class="pl-done"><circle class="fa-green fa-ring" cx="104" cy="28" r="14"/><path class="fa-tick" d="m97 28 5 5 9-10"/></g>',
+};
+
 export interface Project {
   /** Sector and place, never the client name. */
   title: string;
@@ -98,19 +106,22 @@ export interface Project {
   href?: string;
   /** Icon number, shown in a tinted panel above the text. */
   icon?: number;
+  /** Optional drawing shown instead of the icon. */
+  art?: keyof typeof PROJECT_ART;
   photo?: { src: string; alt: string; width: number; height: number };
 }
 
 /** "Projects like this": described by sector and place, linking to the case study when there is one. */
 export function projectsLikeThis(projects: Project[], heading: Heading = { id: 'projects-like-this', title: 'Projects', accent: 'like this.' }) {
-  const cards = projects.map(({ title, text, href, icon: iconIndex, photo }, index) => {
+  const cards = projects.map(({ title, text, href, icon: iconIndex, art, photo }, index) => {
     const figure = photo
       ? `<figure class="ss-work-photo"><img src="${photo.src}" alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></figure>`
+      : art ? `<div class="ss-feature-media"><svg class="ss-feature-art" viewBox="0 0 520 176" fill="none" aria-hidden="true">${PROJECT_ART[art]}</svg></div>`
       : iconIndex === undefined ? ''
         : `<div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(iconIndex)}</span></div>`;
     const link = href && LINKED_CASE_STUDIES.has(href)
       ? `<a class="sp-explore ss-work-link" href="${href}" aria-label="Read the case study: ${escape(title)}">Read the case study${arrow}</a>` : '';
-    return `<article class="ss-work-card">${figure}<div class="ss-work-body"><h3>${escape(title)}</h3><p class="ss-work-text">${escape(text)}</p>${link}</div></article>`;
+    return `<article class="ss-work-card${art && !photo ? ' ss-work-drawn' : ''}">${figure}<div class="ss-work-body"><h3>${escape(title)}</h3><p class="ss-work-text">${escape(text)}</p>${link}</div></article>`;
   });
   return `<section class="sp-approach ss-work" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-work-grid ss-work-grid-${cards.length}">${cards.join('')}</div></div></section>`;
 }

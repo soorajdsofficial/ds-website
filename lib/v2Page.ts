@@ -225,6 +225,7 @@ export function mountV2Page(main: HTMLElement) {
     node.replaceWith(...parts);
   }
 
+  const drawnCards = '.ss-features .ss-feature, .ss-work-drawn';
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -235,18 +236,18 @@ export function mountV2Page(main: HTMLElement) {
   main.querySelectorAll('section:not(.hero) h2, .section-head, .card, .service-card, .case-card, article, figure:not(.hero-photo-frame), details, form, .product-feature').forEach(element => {
     if (reduced.matches || element.closest('.hero, .ds-rv') || element.getBoundingClientRect().top < innerHeight * .9) return;
     element.classList.add('ds-rv');
-    // Feature cards wait until they are on screen, so their staggered entrance is seen (see cardWatch)
-    if (!element.matches('.ss-features .ss-feature')) reveal.observe(element);
+    // Feature cards and drawn project cards wait until they are on screen, so their staggered entrance is seen (see cardWatch)
+    if (!element.matches(drawnCards)) reveal.observe(element);
   });
 
-  // Feature cards: enter once, and run the drawing's motion only while the card is on screen
+  // Feature cards and drawn project cards: enter once, and run the drawing's motion only while the card is on screen
   const cardWatch = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting) target.classList.add('ds-on');
       target.classList.toggle('fa-play', isIntersecting);
     }
   }, { threshold: 0.12 });
-  main.querySelectorAll('.ss-features .ss-feature').forEach(card => cardWatch.observe(card));
+  main.querySelectorAll(drawnCards).forEach(card => cardWatch.observe(card));
 
   main.addEventListener('focusin', event => {
     const element = (event.target as Element).closest('.ds-rv');
