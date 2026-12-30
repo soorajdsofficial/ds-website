@@ -3,6 +3,7 @@
 import type { PageData } from '@/data/pages';
 import { VISIBLE_PAGES } from '@/data/pages';
 import { GUIDE_PATH } from '@/data/stagePages';
+import { BUILT_TO_ORDER } from './builtToOrder';
 import { imagePath } from './htmlPaths';
 import { absoluteUrl, SITE_URL } from './site';
 import { AREAS_SERVED, KERALA_ONLY, ORG_ID, plainText, WEBSITE_ID } from './structuredData';
@@ -82,8 +83,8 @@ function mainEntity(slug: string, page: PageData, url: string): Node | null {
   if (slug === 'work') return itemList(url, body, 'ss-work-card', /^\/work\//);
   if (slug === 'products') return itemList(url, body, 'ss-feature ss-product', /^\/products\//);
 
-  if (slug.startsWith('services/') || slug.startsWith('industries/')) {
-    const name = slug.startsWith('services/') ? page.title : (page.metaTitle ?? page.title).split(' | ')[0];
+  if (slug.startsWith('services/') || slug.startsWith('industries/') || BUILT_TO_ORDER.includes(slug)) {
+    const name = !slug.startsWith('industries/') ? page.title : (page.metaTitle ?? page.title).split(' | ')[0];
     return {
       '@type': 'Service',
       '@id': `${url}#service`,

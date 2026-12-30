@@ -1,5 +1,6 @@
 // Shared page blocks for data/pages.ts. Each one returns the same markup the current
 // pages use, so new pages pick up the existing design. Text is plain text, not HTML.
+import { BUILT_TO_ORDER } from './builtToOrder';
 import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from './company';
 
 const escape = (text: string) =>
@@ -150,10 +151,13 @@ export function demoChecklist(heading: Heading, points: Array<{ title: string; t
   return howWeStart(points, heading).replace('ss-clarity"', 'ss-clarity ss-white"');
 }
 
+/** Finished products offer a demo; software built to order starts with a conversation. */
+const productAction = (path: string) => (BUILT_TO_ORDER.includes(path) ? 'Talk to us' : 'Book a demo');
+
 /** Product cards on the Products hub, one group per call. */
 export function productCards({ grey, ...heading }: Heading & { grey?: boolean }, products: Array<{ path: string; title: string; kind?: string; text: string; icon: number }>) {
   const cards = products.map(({ path, title, kind, text, icon: iconIndex }, index) =>
-    `<article class="ss-feature ss-product"><div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(iconIndex)}</span></div><div class="ss-feature-body"><h3 class="ss-product-title">${escape(title)}</h3>${kind ? `<p class="ss-product-line">${escape(kind)}</p>` : ''}<p class="ss-product-text">${escape(text)}</p><div class="ss-product-actions">${ctaButtons({ label: 'Book a demo', href: `/contact?interest=${path.split('/')[1]}#contact-form` })}<a class="sp-explore" href="/${path}" >Explore ${escape(title)}${arrow}</a></div></div></article>`);
+    `<article class="ss-feature ss-product"><div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(iconIndex)}</span></div><div class="ss-feature-body"><h3 class="ss-product-title">${escape(title)}</h3>${kind ? `<p class="ss-product-line">${escape(kind)}</p>` : ''}<p class="ss-product-text">${escape(text)}</p><div class="ss-product-actions">${ctaButtons({ label: productAction(path), href: `/contact?interest=${path.split('/')[1]}#contact-form` })}<a class="sp-explore" href="/${path}" >Explore ${escape(title)}${arrow}</a></div></div></article>`);
   return `<section class="sp-what ss-products${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-product-grid ss-product-grid-${cards.length}">${cards.join('')}</div></div></section>`;
 }
 
@@ -212,7 +216,7 @@ export function workCards(clients: Array<Client & { path: string; filter: { valu
 export function homeProductTiles(products: Array<{ path: string; title: string; text: string; icon: number }>) {
   if (!products.length) return '';
   const tiles = products.map(({ path, title, text, icon: iconIndex }) =>
-    `<li class="pr-tile"><span class="pr-tile-icon">${icon(iconIndex)}</span><div class="pr-tile-copy"><h3 class="pr-tile-name">${escape(title)}</h3><p class="pr-tile-text">${escape(text)}</p></div><div class="pr-actions"><a class="pr-btn" href="/contact?interest=${path.split('/')[1]}#contact-form" aria-label="Book a demo: ${escape(title)}">Book a demo</a><a class="pr-more" href="/${path}" ><span>Explore ${escape(title)}</span><span class="pr-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.65 12h18.7M16 6.65l5.35 5.35-5.35 5.35"/></svg></span></a></div></li>`).join('');
+    `<li class="pr-tile"><span class="pr-tile-icon">${icon(iconIndex)}</span><div class="pr-tile-copy"><h3 class="pr-tile-name">${escape(title)}</h3><p class="pr-tile-text">${escape(text)}</p></div><div class="pr-actions"><a class="pr-btn" href="/contact?interest=${path.split('/')[1]}#contact-form" aria-label="${productAction(path)}: ${escape(title)}">${productAction(path)}</a><a class="pr-more" href="/${path}" ><span>Explore ${escape(title)}</span><span class="pr-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.65 12h18.7M16 6.65l5.35 5.35-5.35 5.35"/></svg></span></a></div></li>`).join('');
   return `<ul class="pr-tiles${products.length === 1 ? ' pr-tiles-1' : ''}">${tiles}</ul>`;
 }
 

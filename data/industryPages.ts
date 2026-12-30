@@ -29,7 +29,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         title: 'Built for every',
         accent: 'kind of practice.',
         items: [
-          { title: 'Hospitals', text: 'Departments, doctors and timings kept right across Google, maps and AI answers, plus booking, WhatsApp and our hospital management system.', icon: 15, link: linkTo('products/hospital-management') },
+          { title: 'Hospitals', text: 'Departments, doctors and timings kept right across Google, maps and AI answers, plus booking, WhatsApp and a management system made for small hospitals.', icon: 15, link: linkTo('products/hospital-management') },
           { title: 'Multi-Speciality Clinics', text: 'Nexus for every department, single-speciality clinics included, a website that books, and monthly search work.', icon: 7, link: linkTo('products/nexus') },
           { title: 'Dental Clinics', text: 'Treatment pages, before-and-after content and online appointments.', icon: 5, link: linkTo('services/search-ai-visibility') },
           { title: 'Skin and Dermatology', text: 'Rank for the treatments people search for, with video that builds trust.', icon: 13, link: linkTo('services/brand-video-content') },
@@ -156,7 +156,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         items: [
           { title: 'Construction and Interiors', text: 'Project galleries, Google profiles and monthly search plans.', icon: 15, link: linkTo('services/websites-portals') },
           { title: 'Architecture and Design Studios', text: 'Story-led video and sites AI assistants describe correctly.', icon: 10, link: linkTo('services/brand-video-content') },
-          { title: 'Finance and Gold Loans', text: 'Rate boards, loan calculators and branch finders.', icon: 1, link: linkTo('services/websites-portals') },
+          { title: 'Finance and Gold Loans', text: 'A loan management system built to order, with rate boards, loan calculators and branch finders for your website.', icon: 1, link: linkTo('products/loan-management') },
           { title: 'Fire, Safety and Technical Services', text: 'AMC, quotation and invoice software, in India and the UAE.', icon: 16, link: linkTo('services/business-software') },
         ],
       }),

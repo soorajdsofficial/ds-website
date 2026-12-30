@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'r
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { mountV2Page } from '@/lib/v2Page';
+import { BUILT_TO_ORDER } from '@/lib/builtToOrder';
 import { BASE_PATH } from '@/lib/htmlPaths';
 import { sitePath } from '@/lib/site';
 import { PHONE_HREF } from '@/lib/company';
@@ -722,7 +723,7 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
           Call
         </a>
         {page.startsWith('products/')
-          ? <Link className="action-bar-audit" href={`/contact?interest=${page.slice('products/'.length)}#contact-form`} scroll={false}>Book a Demo</Link>
+          ? <Link className="action-bar-audit" href={`/contact?interest=${page.slice('products/'.length)}#contact-form`} scroll={false}>{BUILT_TO_ORDER.includes(page) ? 'Talk to Us' : 'Book a Demo'}</Link>
           : <Link className="action-bar-audit" href="/audit#audit-form" scroll={false}>Free Digital Audit</Link>}
       </nav>
 

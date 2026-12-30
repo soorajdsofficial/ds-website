@@ -130,20 +130,32 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
   },
   'products/hospital-management': {
     title: 'Hospital Management System',
-    metaTitle: 'Hospital Management System for Wards and Beds | Docking Station',
-    description: 'Hospital management software for hospitals with beds: admissions, wards, emergency, theatre, stay bills, insurance and duty rosters, by Docking Station.',
+    metaTitle: 'Hospital Management System for Small Hospitals | Docking Station',
+    description: 'Hospital management software for small hospitals: front desk, wards, pharmacy, lab and one stay bill. Start with the departments you need, by Docking Station.',
     group: 'products',
     body: [
       heroBlock({
         image: { src: '/images/ds-industry-healthcare-hero.webp', alt: 'Hospital reception desk with a waiting area and potted plants' },
-        title: 'Hospital management system for wards, theatre and everything between.',
-        lead: 'A hospital doesn’t close at six. Our system follows the patient from the emergency door or the OP desk to the bed, the theatre and the day they go home, with one bill for the whole stay.',
+        title: 'Hospital management system for small hospitals.',
+        lead: 'In a small hospital, the same few people look after the front desk, the wards and the billing. Our system keeps all of it on one patient record, from the first visit to the day the patient goes home, with one bill for the stay.',
         actions: ctaButtons(demo('hospital-management')),
+      }),
+      featureGrid({
+        id: 'small-hospitals',
+        eyebrow: 'Made for a small team',
+        title: 'Start small,',
+        accent: 'and add as you grow.',
+        grey: true,
+        items: [
+          { title: 'Only the Parts You Need', text: 'Switch on the departments you run today. The others stay out of sight until you want them.', icon: 2 },
+          { title: 'One Person, Several Jobs', text: 'Someone who covers the front desk and the billing gets both roles on one login.', icon: 21 },
+          { title: 'The Day on Your Phone', text: 'Patients seen, beds in use, collections and dues, wherever the owner happens to be.', icon: 1 },
+        ],
       }),
       featureGrid({
         id: 'features',
         eyebrow: 'Departments',
-        title: 'Every department,',
+        title: 'Everything a hospital needs,',
         accent: 'on the same patient record.',
         items: [
           { title: 'Front Desk and Out-Patients', text: 'Registration, appointments, tokens and the doctor’s room, with earlier visits on one page.', icon: 17 },
@@ -165,7 +177,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         grey: true,
         columns: ['Your day', 'Nexus', 'Hospital Management System'],
         rows: [
-          ['Best for', { text: 'Multi-speciality clinics where patients go home the same day', href: '/products/nexus' }, 'Hospitals that admit patients'],
+          ['Best for', { text: 'Multi-speciality clinics where patients go home the same day', href: '/products/nexus' }, 'Small hospitals that admit patients'],
           ['Doctors, pharmacy and lab', 'Yes', 'Yes'],
           ['Home care visits', 'Yes', 'Yes'],
           ['Beds, wards and nursing', 'No', 'Yes'],
@@ -181,7 +193,8 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       ]),
       faqBlock([
         { question: 'What does the Docking Station hospital management system cover?', answer: 'It covers out-patients, emergency, wards, nursing, theatre, intensive care records, dialysis, pharmacy, laboratory, X-ray, billing, insurance, medical records, stores and staff duty. Docking Station Technologies built it as one system, so each department works on the same patient record and a hospital can choose the parts it needs.' },
-        { question: 'What is the difference between Nexus and the hospital management system?', answer: 'Nexus by Docking Station is a multi-speciality clinic management system, for clinics where patients go home the same day. The hospital management system is for hospitals that admit patients. It adds beds, wards, nursing, emergency, theatre, intensive care records, stay bills, insurance claims and duty rosters.' },
+        { question: 'What is the difference between Nexus and the hospital management system?', answer: 'Nexus by Docking Station is a multi-speciality clinic management system, for clinics where patients go home the same day. The hospital management system is for small hospitals that admit patients. It adds beds, wards, nursing, emergency, theatre, intensive care records, stay bills, insurance claims and duty rosters.' },
+        { question: 'Is this hospital management system right for a small hospital?', answer: 'Yes. In a small hospital one person often does two or three jobs, and the system allows for that with several roles on one login. Docking Station Technologies switches on only the departments you run, so your staff learn a short menu instead of a big one.' },
         { question: 'Can a hospital start with only one or two departments?', answer: 'Yes. Docking Station Technologies sets the hospital management system up department by department. We suggest beginning where work is still done by hand, such as duty rosters, attendance or bed management, and adding billing, pharmacy or the laboratory once the team is comfortable.' },
         { question: 'Can management follow the hospital from a phone?', answer: 'Yes. The Docking Station Technologies hospital system opens in a phone browser, so management can see patients seen, beds in use, collections and dues for the day. Each person signs in separately and sees only what their work needs, and the system keeps a log of who opened or changed a record.' },
       ]),
@@ -460,19 +473,66 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       ]),
     ].join(''),
   },
+  'products/loan-management': {
+    title: 'Loan Management System',
+    metaTitle: 'Loan Management System for Gold Loan Companies | Docking Station',
+    description: 'Loan management system built to order for gold loan and small finance companies: interest, EMI, payments, dues, closing and reports, by Docking Station.',
+    group: 'products',
+    body: [
+      heroBlock({
+        image: { src: '/images/hero-contact-unique.webp', alt: 'Marble office counter with a desk phone and a closed laptop' },
+        title: 'Loan management system for gold loan and small finance companies.',
+        lead: 'Every lender works out interest a little differently. We build the system around your rules, so the person at the counter and the person checking the books see the same balance.',
+        actions: ctaButtons({ label: 'Tell us what you need', href: '/contact?interest=loan-management#contact-form' }),
+      }),
+      featureGrid({
+        id: 'features',
+        eyebrow: 'Built to order',
+        title: 'What we',
+        accent: 'build for you.',
+        items: [
+          { title: 'Gold Loans and Small Loans', text: 'The customer, the ornaments pledged or the papers given, and the amount, all kept on one loan.', icon: 14 },
+          { title: 'Interest by Your Rules', text: 'Rates, periods and charges are settings, so your office can change them when your scheme changes.', icon: 3 },
+          { title: 'EMI and Payments', text: 'A clear instalment plan, with part, full and early payments entered as they come in.', icon: 5 },
+          { title: 'Dues and Reminders', text: 'Who pays this week and who is late, in one list, with WhatsApp messages to customers who agree to get them.', icon: 13 },
+          { title: 'Closing a Loan', text: 'The final amount worked out, a receipt for the customer, and a note that the gold went back.', icon: 16 },
+          { title: 'Reports', text: 'Loans given, interest earned, collections and dues, for the day or the month.', icon: 1 },
+        ],
+      }),
+      demoChecklist({ id: 'how-we-build', title: 'How we', accent: 'build it.' }, [
+        { title: 'Go Through Your Rules', text: 'We sit with your team over your loan register, your forms and the way you work out interest.' },
+        { title: 'Agree the Plan', text: 'You get a written list of the screens and reports, and we start building once you’re happy with it.' },
+        { title: 'Test on Closed Loans', text: 'We run loans you have already closed through the system to check the interest against your own books, then train your staff.' },
+      ]),
+      linkBand({
+        id: 'website',
+        title: 'Customers checking',
+        accent: 'today’s gold rate?',
+        text: 'We also build websites for lenders, with a daily rate board, a loan calculator and a branch finder.',
+        button: { label: 'See websites and portals', href: '/services/websites-portals' },
+      }),
+      faqBlock([
+        { question: 'Is the loan management system ready to use straight away?', answer: 'No, it is built to order. Interest rules, charges and paperwork differ from one lender to the next, so Docking Station Technologies first writes down how your company works, agrees the screens and reports with you, and then builds the system around that.' },
+        { question: 'Which lenders is the loan management system for?', answer: 'It is for gold loan companies and small finance companies that lend to people and small businesses. Docking Station Technologies can plan it for gold loans, for small loans repaid in instalments, or for both in one system, depending on what your company offers.' },
+        { question: 'Can we change interest rates and charges ourselves?', answer: 'Yes. Docking Station Technologies plans interest rates, periods and charges as settings, so your office can change them for new loans without waiting for a developer. Your accountant or adviser confirms the rules your company follows, and we set the system up to match.' },
+        { question: 'Can borrowers get payment reminders on WhatsApp?', answer: 'Yes, when they have agreed to it. Docking Station Technologies can build in WhatsApp receipts and reminders before a payment is due, sent from your company’s own number. The customer’s consent is saved with their details, and nobody is messaged without it.' },
+      ]),
+    ].join(''),
+  },
 };
 
 /** Cards on the Products hub. A card shows once its page is no longer a draft. */
 const HEALTHCARE = [
   { path: 'products/nexus', title: 'Nexus', kind: 'Multi-speciality clinic management system', text: 'Every department, the pharmacy, lab and home care in one system, with daily figures for the owners.', icon: 7 },
+  { path: 'products/hospital-management', title: 'Hospital Management System', kind: 'For small hospitals with beds', text: 'Front desk, wards, pharmacy, lab and one bill for the whole stay.', icon: 15 },
   { path: 'products/pharmasense', title: 'PharmaSense', kind: 'Pharmacy management system', text: 'GST billing, batch and expiry tracking and purchase checks, for one outlet or several.', icon: 8 },
-  { path: 'products/hospital-management', title: 'Hospital Management System', kind: 'For hospitals that admit patients', text: 'Beds, nursing, emergency, theatre and one bill for the whole stay.', icon: 15 },
   { path: 'products/laboratory-management', title: 'Laboratory Management System', kind: 'For diagnostic labs and collection centres', text: 'Tokens for walk-ins, home collection, results and signed reports.', icon: 9 },
 ];
 const EVERY_BUSINESS = [
-  { path: 'products/store-management', title: 'Store Management System', text: 'Stock, purchases, suppliers and reorders for shops and stores.', icon: 2 },
-  { path: 'products/billing-software', title: 'Billing Software', text: 'GST bills at the counter, with sales, profit and dues shown clearly to the owner.', icon: 14 },
-  { path: 'products/print-shop-management', title: 'Print Shop Management System', text: 'Quotations, job cards, paper stock and bills for printing presses and print shops.', icon: 10 },
+  { path: 'products/store-management', title: 'Store Management System', kind: 'For shops and stores', text: 'Stock, purchases, suppliers and reorders for shops and stores.', icon: 2 },
+  { path: 'products/billing-software', title: 'Billing Software', kind: 'For any counter', text: 'GST bills at the counter, with sales, profit and dues shown clearly to the owner.', icon: 14 },
+  { path: 'products/print-shop-management', title: 'Print Shop Management System', kind: 'For printing presses and print shops', text: 'Quotations, job cards, paper stock and bills, from the first enquiry to delivery.', icon: 10 },
+  { path: 'products/loan-management', title: 'Loan Management System', kind: 'Built to order for gold loan and small finance companies', text: 'Interest by your own rules, EMI, payments, dues and closing, planned with you.', icon: 1 },
   { path: 'products/whatsapp-shop', title: 'WhatsApp Shop Management', text: 'Share your catalogue, take orders and update customers, all on WhatsApp.', icon: 13 },
   { path: 'products/whatsapp-automation', title: 'WhatsApp Integration and Work Automation', text: 'Routine messages and repeat tasks that run on their own.', icon: 3 },
 ];
@@ -492,8 +552,8 @@ export const PRODUCTS_HUB: PageData = {
     productCards({ id: 'healthcare', title: 'For', accent: 'healthcare.' }, live(HEALTHCARE)),
     productCards({ id: 'every-business', title: 'For', accent: 'every business.', grey: true }, live(EVERY_BUSINESS)),
     faqBlock([
-      { question: 'Which Docking Station product fits my business?', answer: 'Single and multi-speciality clinics choose Nexus by Docking Station, hospitals with beds the hospital management system, pharmacies PharmaSense, and labs the laboratory system. Shops choose billing software or store management, and printing presses the print shop system. If none fits, Docking Station Technologies builds custom software. Tell us how your day runs and we’ll help you choose.' },
-      { question: 'Can we see a Docking Station product before we decide?', answer: 'Yes. Docking Station Technologies gives a guided demo of every product, using your own workflow as the example. Bring your current setup and your questions, and we’ll show how the product would handle a normal day at your counter before you commit to anything.' },
+      { question: 'Which Docking Station product fits my business?', answer: 'Single and multi-speciality clinics choose Nexus by Docking Station, small hospitals with beds the hospital management system, pharmacies PharmaSense, and labs the laboratory system. Shops choose billing software or store management, and printing presses the print shop system. For gold loan and small finance companies we build a loan management system to order. If none fits, Docking Station Technologies builds custom software. Tell us how your day runs and we’ll help you choose.' },
+      { question: 'Can we see a Docking Station product before we decide?', answer: 'Yes. Docking Station Technologies gives a guided demo, using your own workflow as the example. Bring your current setup and your questions, and we’ll show how the product would handle a normal day at your counter before you commit to anything. The loan management system is built to order, so there we begin with your requirements.' },
       { question: 'Do Docking Station products work together?', answer: 'Yes. Docking Station Technologies products are built to connect. Nexus includes its own pharmacy and laboratory modules, so a clinic works in one system, and our products can connect to your website, so details are entered once. Tell us what you already use and we’ll confirm what can be connected.' },
       { question: 'How are Docking Station products priced?', answer: 'Pricing depends on the product, the number of outlets and users, and the modules you need. Docking Station Technologies shares a clear written price after the demo, once we know your setup, so you pay for what your business actually uses.' },
     ]),
