@@ -358,7 +358,6 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       }
 
       // On phones and touch screens a tap opens a card to show its text; its arrow button is the link.
-      // The row waits while a card is open.
       const tapToOpen = matchMedia('(max-width: 640px), (hover: none)');
       function openCard(opened?: HTMLElement) {
         cards().forEach(card => {
@@ -387,40 +386,14 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       const resize = new ResizeObserver(() => { if (matchMedia('(pointer: coarse)').matches) settleSoon(); });
       resize.observe(viewport);
 
-      // Moves on by itself every 4 seconds while in view. It waits while someone points at it,
-      // touches it or reaches it by keyboard, and stays still for people who prefer reduced motion.
-      let inView = false;
-      let paused = false;
-      let autoTimer: ReturnType<typeof setTimeout>;
-      const inUse = () => touching || document.hidden || reduced.matches
-        || (matchMedia('(hover: hover)').matches && slider.matches(':hover'))
-        || paused || !!slider.querySelector(':focus-visible, .is-open');
-      function autoPlay() {
-        clearTimeout(autoTimer);
-        if (!inView) return;
-        autoTimer = setTimeout(() => {
-          if (!inUse()) go(1, 1100);
-          autoPlay();
-        }, 4000);
-      }
-      const pauseButton = slider.querySelector('.ts-pause');
-      pauseButton?.addEventListener('click', () => {
-        paused = !paused;
-        pauseButton.classList.toggle('is-paused', paused);
-        pauseButton.setAttribute('aria-label', paused ? 'Play the services slider' : 'Pause the services slider');
-      }, { signal });
+      // It moves only when someone uses the arrows or swipes, so it needs no pause button (WCAG 2.2.2).
       const watch = new IntersectionObserver(([entry]) => {
-        inView = entry.isIntersecting;
-        if (!inView) openCard();
-        autoPlay();
+        if (!entry.isIntersecting) openCard();
       }, { threshold: 0.5 });
       watch.observe(slider);
-      ['pointerleave', 'focusout', 'click', 'touchend'].forEach(type =>
-        slider.addEventListener(type, autoPlay, { signal, passive: true }));
 
       signal.addEventListener('abort', () => {
         clearTimeout(settleTimer);
-        clearTimeout(autoTimer);
         stopGlide();
         resize.disconnect();
         watch.disconnect();
