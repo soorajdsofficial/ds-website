@@ -1,24 +1,24 @@
-// Drawings for the feature, product and project cards (lib/blocks.ts), built from the small set of parts below.
+// Drawings for the feature, product and project cards (lib/blocks.ts; lib/panelArt.ts shares the parts), built from the small set of parts below.
 // Colours (fa-*, pa-*) and looping motion (an-*) are in app/globals.css. Every drawing looks finished when
 // it stands still, because visitors who ask for less motion see it that way.
 // Letters and numbers are drawn as lines, not text, so they stay out of site search and llms-full.txt.
 
 // ---------- Basic marks ----------
-const at = (x: number, y: number, inner: string) => `<g transform="translate(${x} ${y})">${inner}</g>`;
+export const at = (x: number, y: number, inner: string) => `<g transform="translate(${x} ${y})">${inner}</g>`;
 const turn = (degrees: number, inner: string) => `<g transform="rotate(${degrees})">${inner}</g>`;
-const size = (scale: number, inner: string) => `<g transform="scale(${scale})">${inner}</g>`;
+export const size = (scale: number, inner: string) => `<g transform="scale(${scale})">${inner}</g>`;
 /** at() with a size. */
 const put = (x: number, y: number, scale: number, inner: string) => `<g transform="translate(${x} ${y}) scale(${scale})">${inner}</g>`;
-const p = (d: string, cls = 'fa-line') => `<path class="${cls}" d="${d}"/>`;
-const r = (x: number, y: number, w: number, h: number, cls = 'fa-soft', rx = 3) =>
+export const p = (d: string, cls = 'fa-line') => `<path class="${cls}" d="${d}"/>`;
+export const r = (x: number, y: number, w: number, h: number, cls = 'fa-soft', rx = 3) =>
   `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
-const o = (x: number, y: number, radius: number, cls = 'fa-soft') => `<circle class="${cls}" cx="${x}" cy="${y}" r="${radius}"/>`;
+export const o = (x: number, y: number, radius: number, cls = 'fa-soft') => `<circle class="${cls}" cx="${x}" cy="${y}" r="${radius}"/>`;
 /** Loop wrapper: name is an an-* motion, step (2 to 5) starts it later. */
-const an = (name: string, inner: string, step = 1) => `<g class="an-${name}${step > 1 ? ` an-${step}` : ''}">${inner}</g>`;
+export const an = (name: string, inner: string, step = 1) => `<g class="an-${name}${step > 1 ? ` an-${step}` : ''}">${inner}</g>`;
 /** A line that draws itself. */
-const draw = (d: string, step = 1, cls = 'fa-line') =>
+export const draw = (d: string, step = 1, cls = 'fa-line') =>
   `<path class="${cls} an-draw${step > 1 ? ` an-${step}` : ''}" pathLength="1" d="${d}"/>`;
-const flow = (d: string) => p(d, 'fa-flow an-flow');
+export const flow = (d: string) => p(d, 'fa-flow an-flow');
 /** Part that moves a little when the card is hovered. */
 const lift = (x: number, y: number, inner: string) => at(x, y, `<g class="fa-move fa-lift">${inner}</g>`);
 const slide = (x: number, y: number, inner: string) => at(x, y, `<g class="fa-move fa-slide">${inner}</g>`);
@@ -55,13 +55,13 @@ const GLYPH = {
   eye: 'M-10 0s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6zM0 0h.1',
 };
 type Glyph = keyof typeof GLYPH;
-const sign = (name: Glyph, cls = 'fa-line') => p(GLYPH[name], cls);
+export const sign = (name: Glyph, cls = 'fa-line') => p(GLYPH[name], cls);
 
 /** Round green badge with a white sign. */
-const badge = (x: number, y: number, name: Glyph, step = 4) =>
+export const badge = (x: number, y: number, name: Glyph, step = 4) =>
   lift(x, y, an('pop', o(0, 0, 19, 'fa-green fa-ring') + sign(name, 'fa-tick'), step));
 /** The same badge in blue, for a second sign in one drawing. */
-const badgeBlue = (x: number, y: number, name: Glyph, step = 2) =>
+export const badgeBlue = (x: number, y: number, name: Glyph, step = 2) =>
   at(x, y, an('pop', o(0, 0, 16, 'fa-blue fa-ring') + size(0.85, sign(name, 'fa-tick')), step));
 const coin = (x: number, y: number, step = 1) =>
   at(x, y, an('pop', o(0, 0, 13, 'fa-green fa-ring') + size(0.65, sign('rupee', 'fa-tick')), step));
@@ -87,7 +87,7 @@ const bubble = (x: number, y: number, w: number, h: number, inner = '', cls = 'f
 const bubbleRight = (x: number, y: number, w: number, h: number, inner = '', cls = 'fa-green', step = 1) =>
   at(x, y, an('bob', p(`M8 0h${w - 16}a8 8 0 0 1 8 8v${h - 16}a8 8 0 0 1-8 8h-4v9l-10-9H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z`, cls) + inner, step));
 /** Bill with a torn lower edge. */
-const bill = (x: number, y: number, w: number, h: number, inner = '') => {
+export const bill = (x: number, y: number, w: number, h: number, inner = '') => {
   const teeth = Math.round(w / 12);
   return at(x, y, p(`M0 0h${w}v${h}${`l${-w / teeth / 2}-6 ${-w / teeth / 2} 6`.repeat(teeth)}z`, 'fa-paper') + inner);
 };

@@ -4380,9 +4380,6 @@ body:not(#x#x#x) #audit.au-block .au-input input{font-size:16px!important}
 .search-help a:hover{border-color:#0dafdf}
 /* ===== Written answers, tables and stages on service pages and the new business guide ===== */
 html body main .ss-answer .sp-head{gap:14px}
-html body main ul.ss-points{display:grid;gap:12px;max-width:62ch;margin:0;padding:0;list-style:none}
-html body main ul.ss-points li{position:relative;margin:0;padding-left:28px;font-size:clamp(16px,1.18vw,20px);line-height:1.6;color:#33505f}
-html body main ul.ss-points li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:linear-gradient(180deg,#0dafdf,#94ca4c)}
 html body main .ss-table-wrap{overflow:hidden;border:1px solid #dbe5ec;border-radius:clamp(16px,1.39vw,24px);background:#fff}
 html body main table.ss-table{width:100%;margin:0;border-collapse:collapse;font-size:clamp(15px,1.04vw,18px);line-height:1.55;color:#4e6574;text-align:left}
 html body main .ss-table :is(th,td){padding:clamp(14px,1.25vw,22px) clamp(16px,1.67vw,30px);border:0;border-top:1px solid #e3ebf0;vertical-align:top}
@@ -4654,7 +4651,7 @@ html body main ul.wm-points li{display:flex;align-items:center;gap:12px;margin:0
 html body main .wm-copy a.sp-cta-btn{gap:12px}
 html body main .wm-copy a.sp-cta-btn::after{content:"";flex:none;width:18px;height:14px;background:currentColor;-webkit-mask:var(--wm-arrow) center/contain no-repeat;mask:var(--wm-arrow) center/contain no-repeat;transition:transform .2s ease;--wm-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h15M10.5 1.5 16 7l-5.5 5.5'/%3E%3C/svg%3E")}
 html body main .wm-copy a.sp-cta-btn:hover::after{transform:translateX(4px)}
-html body main figure.wm-map{margin:0;padding:clamp(12px,1.4vw,26px);border-radius:24px;background:radial-gradient(circle at 100% 0,rgba(148,202,76,.22),rgba(148,202,76,0) 420px),radial-gradient(circle at 0 100%,rgba(13,175,223,.28),rgba(13,175,223,0) 460px),linear-gradient(97deg,#0b4d79,#0c3c60);box-shadow:0 18px 40px -22px rgba(12,61,97,.6)}
+html body main :is(figure.wm-map,figure.ap-panel){margin:0;padding:clamp(12px,1.4vw,26px);border-radius:24px;background:radial-gradient(circle at 100% 0,rgba(148,202,76,.22),rgba(148,202,76,0) 420px),radial-gradient(circle at 0 100%,rgba(13,175,223,.28),rgba(13,175,223,0) 460px),linear-gradient(97deg,#0b4d79,#0c3c60);box-shadow:0 18px 40px -22px rgba(12,61,97,.6)}
 .wm-canvas{position:relative;max-width:640px;margin-inline:auto}
 .wm-canvas svg{display:block;width:100%;height:auto;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
 .wm-shore{stroke:#5cc8ec;stroke-opacity:.13;stroke-width:22}
@@ -4760,3 +4757,71 @@ html body main .ss-product:hover{border-color:#0dafdf}
 @media(prefers-reduced-motion:reduce){.ss-feature-art *{animation:none!important}}
 /* Project cards three or four in a row are narrow: a lower panel, so the wide drawing fills it */
 @media(min-width:1101px){html body main :is(.ss-work-grid-3,.ss-work-grid-4) .ss-work-drawn .ss-feature-media{height:auto;aspect-ratio:2.3}html body main :is(.ss-work-grid-3,.ss-work-grid-4) .ss-work-drawn .ss-feature-art{max-width:95%}}
+
+/* Product cards and the product name panel: white text area like the feature cards, in place of the dark block.
+   To bring the dark block back, delete from here to "end product cards" */
+html body main :is(.ss-product,.ss-product-panel){padding:10px;border-color:#dfe8ee;border-radius:24px}
+html body main :is(.ss-product,.ss-product-panel):hover{border-color:#0dafdf;box-shadow:0 24px 44px -30px rgba(16,47,76,.5)}
+html body main :is(.ss-product,.ss-product-panel) .ss-feature-media{border-radius:16px}
+html body main :is(.ss-product,.ss-product-panel) .ss-feature-body{margin-top:0;padding:clamp(20px,1.67vw,28px) clamp(14px,1.25vw,22px) clamp(18px,1.53vw,26px);background:none}
+html body main .ss-product .ss-feature-body h3.ss-product-title{font-size:clamp(18px,1.39vw,24px)!important;line-height:1.3!important;text-wrap:balance;color:#0d3a5c!important}
+html body main .ss-product .ss-feature-body p.ss-product-line{color:#007ca5!important}
+html body main .ss-product .ss-feature-body p.ss-product-text{color:#3f5261!important;text-wrap:pretty}
+html body main .ss-product-panel .ss-feature-body p.ss-product-name{color:#0d3a5c!important}
+html body main .ss-product .ss-product-actions{gap:14px 20px;padding-top:14px}
+html body main .ss-product .ss-product-actions a.sp-cta-btn{padding:clamp(13px,.94vw,18px) clamp(20px,1.39vw,26px);font-size:clamp(13px,.86vw,15px)}
+html body main .ss-product .ss-product-actions a.sp-explore{gap:8px;font-size:clamp(13px,.86vw,15px);letter-spacing:.02em;color:#0d3a5c!important}
+html body main .ss-product .ss-product-actions a.sp-explore:hover{color:#007ca5!important}
+@media(min-width:901px){html body main .ss-product-grid:not(.ss-product-grid-3){grid-auto-rows:1fr}}
+/* end product cards */
+
+/* ===== Written answers beside a navy drawing panel (answerBlock in lib/blocks.ts, drawings in lib/panelArt.ts) =====
+   Text column, icon rows, button and panel colours are shared with "Where we work" (wm-*) */
+html body main .ap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"head art" "copy art";align-items:center;column-gap:clamp(32px,4.4vw,84px);row-gap:clamp(22px,1.95vw,34px)}
+html body main .ap-grid:not(.ap-long){grid-template-rows:1fr 1fr}
+html body main .ap-grid:not(.ap-long)>.sp-head{align-self:end}
+html body main .ap-grid:not(.ap-long)>.ap-copy{align-self:start}
+html body main .ap-grid.ap-flip{grid-template-areas:"art head" "art copy"}
+html body main .ap-grid.ap-long{grid-template-areas:"head copy" "art copy";grid-template-rows:auto 1fr;align-items:stretch}
+html body main .ap-grid>.sp-head{grid-area:head}
+html body main .ap-grid>.ap-copy{grid-area:copy}
+html body main .ap-grid>.ap-panel{grid-area:art;display:flex;align-items:center;justify-content:center;padding:clamp(16px,2.2vw,40px)}
+html body main ul.wm-points.ap-points{grid-template-columns:minmax(0,1fr);gap:10px}
+html body main .ss-grey ul.wm-points.ap-points li{background:#fff}
+.ap-points b{display:block;font-weight:700}
+.ap-points b~*{font-weight:500}
+html body main .ap-points li:has(b){font-weight:500;color:#3f5261}
+html body main .ap-points li b{color:#102e43}
+.ap-canvas{position:relative;width:100%;max-width:620px;container-type:inline-size}
+.ap-canvas svg.ap-art{width:100%;height:auto;max-width:none}
+.ap-art .ap-card{fill:#fff}
+.ap-art .ap-row{fill:#eef6fa}
+.ap-art .ap-sky{fill:#7fcdea}
+.ap-art .ap-navy{fill:#0d3a5c}
+.ap-art .ap-mute{fill:#8fa6b5}
+.ap-art .ap-white{stroke:#fff;stroke-width:3}
+.ap-art .ap-ground{stroke:#fff;stroke-opacity:.5;stroke-width:3}
+.ap-art .ap-hi{stroke:#7db436;stroke-width:2.4;opacity:0}
+.ap-word{position:absolute;font-size:max(11.5px,calc(var(--s)*.17857cqw));font-weight:600;line-height:1;white-space:nowrap;color:#0d3a5c;transform:translateY(-50%);pointer-events:none}
+.ap-word::before{content:attr(data-word)}
+.ap-word.ap-b,.ap-word.ap-g{font-weight:700;letter-spacing:-.01em}
+.ap-word.ap-g{color:#4f8517}
+.ap-word.ap-w{color:#fff}
+.ap-word.ap-s{color:#cfe6f2;font-weight:500}
+.ap-word.ap-xs{font-size:max(10px,calc(var(--s)*.17857cqw))}
+.ap-word.ap-c{transform:translate(-50%,-50%)}
+.ap-word.ap-r{transform:translate(-100%,-50%)}
+.fa-play .ap-art .ap-hi{animation:ap-hi 6s ease-in-out infinite}
+.fa-play .ap-art .ap-hi-2{animation-delay:2s}
+.fa-play .ap-art .ap-hi-3{animation-delay:4s}
+@keyframes ap-hi{0%,34%,100%{opacity:0}6%,28%{opacity:1}}
+@media(max-width:900px){
+html body main .ap-grid,html body main .ap-grid.ap-flip{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "copy" "art"}
+html body main .ap-grid.ap-long{grid-template-areas:"head" "art" "copy"}
+html body main .ap-grid:is(.ap-grid,.ap-long){grid-template-rows:none}
+}
+/* Careers: "Who we look for" and "How to apply" as two drawn cards */
+html body main .cr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,1.67vw,30px)}
+html body main .cr-grid .ss-feature-body{align-items:flex-start;gap:14px;margin-top:0;background:none}
+html body main .cr-grid .ss-feature-body h2.sp-title{font-size:clamp(22px,1.95vw,34px)!important}
+@media(max-width:900px){html body main .cr-grid{grid-template-columns:minmax(0,1fr)}}

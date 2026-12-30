@@ -2,6 +2,7 @@
 // pages use, so new pages pick up the existing design. Text is plain text, not HTML.
 import { BUILT_TO_ORDER } from './builtToOrder';
 import { CARD_ART, PROJECT_CARD_ART } from './cardArt';
+import { artPanel, type PanelName } from './panelArt';
 import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from './company';
 
 const escape = (text: string) =>
@@ -265,16 +266,44 @@ export function homeProductTiles(products: Array<{ path: string; title: string; 
   return `<ul class="pr-tiles${products.length === 1 ? ' pr-tiles-1' : ''}">${tiles}</ul>`;
 }
 
-/** A heading beside a plain written answer. Use it for the questions a page has to settle in words. */
-export function answerBlock({ paragraphs, points, link, grey, ...heading }: Heading & {
+/** Icons for the short points in answerBlock, on a 24 grid. wm-g parts are green. */
+const POINT_ICONS = {
+  chart: '<path d="M4 20h16M7 20v-7M12 20V9"/><path class="wm-g" d="M17 20V4"/>',
+  star: '<path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 9l2-5h12l2 5"/><path class="wm-g" d="m9 14.5 2.2 2.2 4-4.4"/>',
+  due: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 9-6"/><circle class="wm-g" cx="17" cy="16" r="4.5"/><path class="wm-g" d="M17 14v2.2l1.5 1"/>',
+  wallet: '<path d="M18 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><path class="wm-g" d="M16 14h.1"/>',
+  sheet: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><path class="wm-g" d="M9 13h6M9 17h6M12 13v4"/>',
+  clinic: '<path d="M6 3H4v6a5 5 0 0 0 10 0V3h-2M9 14v2a5 5 0 0 0 10 0v-2"/><circle class="wm-g" cx="19" cy="12" r="2"/>',
+  hospital: '<path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M3 21h18M10 21v-4h4v4"/><path class="wm-g" d="M12 7v6M9 10h6"/>',
+  pill: '<path d="m10.5 20.5 10-10a5 5 0 0 0-7-7l-10 10a5 5 0 0 0 7 7z"/><path class="wm-g" d="m8.5 8.5 7 7"/>',
+  shop: '<path d="M4 10v10h16V10M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path class="wm-g" d="M10 20v-5h4v5"/>',
+  printer: '<path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path class="wm-g" d="M7 14h10v7H7z"/>',
+  service: '<path d="M14.5 6.5a4 4 0 0 1 5-3.8L17 5.2 18.8 7l2.5-2.5a4 4 0 0 1-5.3 4.7L8 17.5a2.1 2.1 0 0 1-3-3l8.3-8z"/><path class="wm-g" d="m15 18 2 2 4-4"/>',
+  custom: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path class="wm-g" d="M17 14v6M14 17h6"/>',
+};
+
+export interface Point { icon: keyof typeof POINT_ICONS; text: string }
+
+/** Words before a colon are shown in bold above the rest. */
+function pointText(text: string) {
+  const [, label, rest] = /^([^:]+:) (.+)$/.exec(text) ?? [];
+  return label ? `<span><b>${escape(label)}</b> ${escape(rest)}</span>` : `<span>${escape(text)}</span>`;
+}
+
+/** A written answer beside a navy panel with a drawing (lib/panelArt.ts). With points, the drawing sits under the
+ * heading and the text runs beside both; without them, the text is under the heading. flip puts the drawing first. */
+export function answerBlock({ paragraphs, points, link, grey, art, flip, ...heading }: Heading & {
   paragraphs: string[];
-  points?: string[];
+  points?: Point[];
   link?: { href: string; label: string };
   grey?: boolean;
+  art: PanelName;
+  flip?: boolean;
 }) {
-  const list = points ? `<ul class="ss-points">${points.map((point) => `<li>${escape(point)}</li>`).join('')}</ul>` : '';
-  const more = link ? `<a class="ss-all" href="${link.href}">${escape(link.label)}${arrow}</a>` : '';
-  return `<section class="sp-what ss-answer${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack"><div class="ss-split ss-careers">${head(heading)}<div class="ss-split-copy">${paragraphs.map((text) => `<p class="ss-lead">${escape(text)}</p>`).join('')}${list}${more}</div></div></div></section>`;
+  const list = points ? `<ul class="wm-points ap-points">${points.map(({ icon: name, text }) =>
+    `<li><i class="wm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${POINT_ICONS[name]}</svg></i>${pointText(text)}</li>`).join('')}</ul>` : '';
+  const more = link ? `<a class="sp-cta-btn" href="${link.href}">${escape(link.label)}</a>` : '';
+  return `<section class="sp-what ss-answer${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap ap-grid${points ? ' ap-long' : ''}${flip ? ' ap-flip' : ''}">${head(heading)}<div class="wm-copy ap-copy"><div class="wm-text">${paragraphs.map((text) => `<p class="ss-lead">${escape(text)}</p>`).join('')}</div>${list}${more}</div>${artPanel(art)}</div></section>`;
 }
 
 /** Map for placeBlock, on a 640 by 660 grid. The outline is simplified from Natural Earth (public domain) and

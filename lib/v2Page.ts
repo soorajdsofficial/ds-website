@@ -225,7 +225,7 @@ export function mountV2Page(main: HTMLElement) {
     node.replaceWith(...parts);
   }
 
-  const drawnCards = '.ss-features .ss-feature, .ss-product, .ss-product-panel, .ss-work-drawn, .wm-map';
+  const drawnCards = '.ss-features .ss-feature, .ss-product, .ss-product-panel, .ss-work-drawn, .wm-map, .ap-panel';
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -240,7 +240,7 @@ export function mountV2Page(main: HTMLElement) {
     if (!element.matches(drawnCards)) reveal.observe(element);
   });
 
-  // Feature and product cards, drawn project cards and the Kerala map: enter once, and run the drawing's motion only while the card is on screen
+  // Feature and product cards, drawn project cards, the Kerala map and the drawing panels: enter once, and run the drawing's motion only while the card is on screen
   const cardWatch = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting) target.classList.add('ds-on');

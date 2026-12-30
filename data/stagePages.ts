@@ -40,6 +40,7 @@ export const GUIDE_PAGE: PageData = {
     }),
     answerBlock({
       id: 'order',
+      art: 'firstSteps',
       eyebrow: 'Where to begin',
       title: 'What should you',
       accent: 'do first?',
@@ -67,6 +68,8 @@ export const GUIDE_PAGE: PageData = {
     }),
     answerBlock({
       id: 'who-does-what',
+      art: 'whoDoesWhat',
+      flip: true,
       eyebrow: 'Who does what',
       title: 'What we handle,',
       accent: 'and what your CA does.',
