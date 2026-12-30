@@ -1,10 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 import CopyrightYear from './CopyrightYear';
+import FooterGroup from './FooterGroup';
 import { talkCurve, talkRings } from '@/lib/v2Artwork';
 import { socialLinksHtml } from '@/lib/socialLinks';
 import { imagePath } from '@/lib/htmlPaths';
-import { FOOTER_LINE } from '@/lib/company';
+import { FOOTER_LINE, PHONE_DISPLAY, PHONE_HREF } from '@/lib/company';
 import { NAV_SECTIONS } from '@/lib/navigation';
 
 function SectionLinks({ id }: { id: string }) {
@@ -104,41 +105,57 @@ export default function Footer() {
 
       <footer className="ft-block">
         <div className="ft-inner">
-          <div className="ft-top">
-            <Link className="ft-logo" href="/" aria-label="Docking Station home">
-              <img
-                src={imagePath('logo-mark-small.webp')}
-                alt="Docking Station Technologies"
-                loading="lazy"
-                width={1180}
-                height={866}
-                decoding="async"
-              />
-            </Link>
-            <div className="ft-intro">
-              <p className="ft-tagline">
-                Software, websites and <br />
-                digital growth for businesses.
-              </p>
-              <p className="ft-company">{FOOTER_LINE}</p>
-            </div>
-          </div>
           <div className="ft-grid">
-            <nav className="ft-col" aria-label="Services">
-              <h3 className="ft-heading">Services</h3>
-              <ul className="ft-links">
-                <SectionLinks id="services" />
-              </ul>
-            </nav>
-            <nav className="ft-col" aria-label="Industries">
-              <h3 className="ft-heading">Industries</h3>
-              <ul className="ft-links">
+            <div className="ft-panel">
+              <div className="ft-brand">
+                <Link className="ft-logo" href="/" aria-label="Docking Station home">
+                  <img
+                    src={imagePath('logo-mark-small.webp')}
+                    alt="Docking Station Technologies"
+                    loading="lazy"
+                    width={1180}
+                    height={866}
+                    decoding="async"
+                  />
+                </Link>
+                <p className="ft-tagline">
+                  Software, websites and digital growth for businesses.
+                </p>
+              </div>
+              <div className="ft-intro">
+                <p className="ft-company">{FOOTER_LINE}</p>
+                <div className="ft-contact">
+                  <a className="ft-contact-link" href={PHONE_HREF}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M6.5 3H4.8A1.8 1.8 0 0 0 3 4.9 16.5 16.5 0 0 0 19.1 21a1.8 1.8 0 0 0 1.9-1.8v-2.6a1.5 1.5 0 0 0-1.2-1.5l-3-.6a1.5 1.5 0 0 0-1.5.6l-.9 1.2a13 13 0 0 1-6.7-6.7l1.2-.9a1.5 1.5 0 0 0 .6-1.5l-.6-3A1.5 1.5 0 0 0 7.4 3z" />
+                    </svg>
+                    {PHONE_DISPLAY}
+                  </a>
+                  <a className="ft-contact-link" href="mailto:info@dockingstation.co.in">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                      <path d="m4 7 8 6 8-6" />
+                    </svg>
+                    info@dockingstation.co.in
+                  </a>
+                  <div className="ft-social" dangerouslySetInnerHTML={{ __html: socialLinksHtml }} />
+                </div>
+              </div>
+            </div>
+            <FooterGroup id="services" title="Services">
+              <SectionLinks id="services" />
+            </FooterGroup>
+            <FooterGroup id="products" title="Products">
+              <SectionLinks id="products" />
+              <li>
+                <Link href="/contact?interest=nexus#contact-form" scroll={false}>Book a Demo</Link>
+              </li>
+            </FooterGroup>
+            <div className="ft-stack">
+              <FooterGroup id="industries" title="Industries">
                 <SectionLinks id="industries" />
-              </ul>
-            </nav>
-            <nav className="ft-col" aria-label="Company">
-              <h3 className="ft-heading">Company</h3>
-              <ul className="ft-links">
+              </FooterGroup>
+              <FooterGroup id="company" title="Company">
                 <li>
                   <Link href="/work">Our Work</Link>
                 </li>
@@ -154,18 +171,8 @@ export default function Footer() {
                 <li>
                   <Link href="/audit#audit-form" scroll={false}>Free Digital Audit</Link>
                 </li>
-              </ul>
-            </nav>
-            <nav className="ft-col" aria-label="Products">
-              <h3 className="ft-heading">Products</h3>
-              <ul className="ft-links">
-                <SectionLinks id="products" />
-                <li>
-                  <Link href="/contact?interest=nexus#contact-form" scroll={false}>Book a Demo</Link>
-                </li>
-              </ul>
-              <div className="ft-social" dangerouslySetInnerHTML={{ __html: socialLinksHtml }} />
-            </nav>
+              </FooterGroup>
+            </div>
           </div>
           <div className="ft-legal">
             <span>© <CopyrightYear initialYear={new Date().getFullYear()} /> Docking Station Technologies Private Limited. All rights reserved.</span>

@@ -53,10 +53,22 @@ export function serviceCards(items: Array<{
     `<article class="sp-card"><div class="sp-card-media sp-tint-${(index % 5) + 1}"><img src="${image.src}" alt="${escape(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></div><div class="sp-card-body"><span class="sp-num">${String(index + 1).padStart(2, '0')}</span><h3>${escape(title)}</h3><p>${escape(text)}</p><a class="sp-explore" href="/${path}" aria-label="Explore ${escape(title)}">Explore${arrow}</a></div></article>`).join('');
 }
 
+/** Drawings for feature cards, used in place of a sprite icon. Colours and hover motion (fa-*) and looping motion (an-*) are in globals.css. */
+const FEATURE_ART = {
+  report: '<rect class="fa-paper" x="62" y="8" width="84" height="104" rx="8"/><path class="fa-line" d="M76 25h34M76 35h22"/><path class="fa-rule" d="M76 96h56"/><rect class="fa-soft an-bar" x="79" y="74" width="11" height="22" rx="2"/><rect class="fa-soft an-bar an-2" x="97" y="62" width="11" height="34" rx="2"/><rect class="fa-green an-bar an-3" x="115" y="50" width="11" height="46" rx="2"/><g class="fa-move fa-slide"><g class="an-scan"><path class="fa-handle" d="m173 93 16 16"/><circle class="fa-glass" cx="156" cy="76" r="23"/><path class="fa-green-line an-draw an-4" pathLength="1" d="m146 77 7 7 13-15"/></g></g>',
+  layout: '<rect class="fa-paper" x="42" y="10" width="156" height="100" rx="8"/><path class="fa-soft" d="M50 10h54v44H42V18a8 8 0 0 1 8-8zM138 66h60v36a8 8 0 0 1-8 8h-52z"/><path class="fa-line" d="M104 10v44H84M62 54H42M138 110V88M138 72v-6h60M138 10v26"/><rect class="fa-blue" x="56" y="23" width="22" height="10" rx="3"/><rect class="fa-blue" x="164" y="86" width="22" height="10" rx="3"/><path class="fa-flow an-flow" d="M73 48v18a14 14 0 0 0 14 14h62"/><path class="fa-green-line an-nudge" d="m146 73 7 7-7 7"/><g class="fa-move fa-slide"><circle class="fa-green an-pop" cx="168" cy="38" r="8"/></g>',
+  approvals: '<rect class="fa-soft" x="80" y="16" width="88" height="98" rx="8"/><rect class="fa-paper" x="70" y="10" width="88" height="100" rx="8"/><rect class="fa-blue" x="96" y="4" width="36" height="13" rx="5"/><path class="fa-green-line an-draw" pathLength="1" d="m82 35 5 5 9-10"/><path class="fa-green-line an-draw an-2" pathLength="1" d="m82 58 5 5 9-10"/><path class="fa-line" d="M106 36h36M106 59h28"/><rect class="fa-box" x="82" y="75" width="14" height="14" rx="3"/><path class="fa-rule" d="M106 82h18"/><g class="fa-move fa-lift"><g class="an-pop an-4"><path class="fa-blue" d="m147 98-6 20 15-6 15 6-6-20z"/><circle class="fa-green fa-ring" cx="156" cy="86" r="19"/><path class="fa-tick" d="m147 87 6 6 12-13"/></g></g>',
+  systems: '<path class="fa-line" d="M100 88v16M82 106h36"/><rect class="fa-paper" x="46" y="14" width="108" height="74" rx="8"/><path class="fa-soft" d="M54 14h92a8 8 0 0 1 8 8v8H46v-8a8 8 0 0 1 8-8z"/><path class="fa-line" d="M46 30h108"/><rect class="fa-soft" x="58" y="41" width="26" height="35" rx="4"/><path class="fa-line an-draw" pathLength="1" d="M96 46h38"/><path class="fa-line an-draw an-2" pathLength="1" d="M96 58h26"/><path class="fa-rule an-draw an-3" pathLength="1" d="M96 70h32"/><g class="fa-move fa-lift"><rect class="fa-paper" x="150" y="46" width="42" height="66" rx="8"/><rect class="fa-green an-pop an-4" x="159" y="57" width="24" height="16" rx="4"/><path class="fa-line" d="M160 84h.1M171 84h.1M182 84h.1M160 95h.1M171 95h.1M182 95h.1"/></g>',
+  review: '<rect class="fa-paper" x="44" y="12" width="136" height="94" rx="8"/><path class="fa-soft" d="M52 12h120a8 8 0 0 1 8 8v10H44V20a8 8 0 0 1 8-8z"/><path class="fa-line" d="M44 30h136M55 21h.1M64 21h.1M73 21h.1"/><path class="fa-line" d="m70 47-10 10 10 10M92 47l10 10-10 10M85 43l-8 28"/><path class="fa-rule" d="M60 84h42M60 94h26"/><g class="fa-move fa-slide"><rect class="fa-paper" x="122" y="46" width="76" height="66" rx="8"/><circle class="fa-green an-pop" cx="137" cy="62" r="5"/><circle class="fa-green an-pop an-2" cx="137" cy="79" r="5"/><circle class="fa-soft" cx="137" cy="96" r="5"/><circle class="fa-green an-fix" cx="137" cy="96" r="5"/><path class="fa-line an-draw" pathLength="1" d="M150 62h34"/><path class="fa-line an-draw an-2" pathLength="1" d="M150 79h26"/><path class="fa-rule an-draw an-3" pathLength="1" d="M150 96h30"/></g>',
+  roadmap: '<path class="fa-road" d="M36 98h46a18 18 0 0 0 18-18v-4a18 18 0 0 1 18-18h22a18 18 0 0 0 18-18v0a14 14 0 0 1 14-14h30"/><path class="fa-dash" d="M36 98h46a18 18 0 0 0 18-18v-4a18 18 0 0 1 18-18h22a18 18 0 0 0 18-18v0a14 14 0 0 1 14-14h30"/><path class="fa-trace an-trace" pathLength="1" d="M36 98h46a18 18 0 0 0 18-18v-4a18 18 0 0 1 18-18h22a18 18 0 0 0 18-18v0a14 14 0 0 1 14-14h14"/><circle class="fa-stop an-pop" cx="58" cy="98" r="9"/><circle class="fa-stop an-pop an-3" cx="129" cy="58" r="9"/><g class="fa-move fa-lift"><path class="fa-line" d="M186 26V-2"/><path class="fa-green an-wave" d="M186-3h26l-7 8 7 8h-26z"/></g><circle class="fa-stop an-pop an-5" cx="186" cy="26" r="9"/><path class="fa-line" d="M48 76h20M119 36h20"/><path class="fa-rule" d="M48 66h14M119 26h14M176 48h20M176 58h12"/>',
+};
+
 export interface Feature {
   title: string;
   text: string;
   icon: number;
+  /** Optional drawing shown instead of the icon. */
+  art?: keyof typeof FEATURE_ART;
   /** Optional link; name is the accessible name when the label alone is not clear. */
   link?: { href: string; label: string; name?: string };
 }
@@ -64,7 +76,7 @@ export interface Feature {
 /** Grid of icon tiles: service capabilities, product features, sectors. */
 export function featureGrid({ items, grey, ...heading }: Heading & { items: Feature[]; grey?: boolean }) {
   const tiles = items.map((item, index) =>
-    `<article class="ss-feature"><div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(item.icon)}</span></div><div class="ss-feature-body"><h3>${escape(item.title)}</h3><p>${escape(item.text)}</p>${item.link ? `<a class="sp-explore" href="${item.link.href}"${item.link.name ? ` aria-label="${escape(item.link.name)}"` : ''}><span>${escape(item.link.label)}</span>${arrow}</a>` : ''}</div></article>`);
+    `<article class="ss-feature"><div class="ss-feature-media sp-tint-${(index % 5) + 1}">${item.art ? `<svg class="ss-feature-art" viewBox="0 -6 240 132" fill="none" aria-hidden="true">${FEATURE_ART[item.art]}</svg>` : `<span class="ss-feature-icon">${icon(item.icon)}</span>`}</div><div class="ss-feature-body"><h3>${escape(item.title)}</h3><p>${escape(item.text)}</p>${item.link ? `<a class="sp-explore" href="${item.link.href}"${item.link.name ? ` aria-label="${escape(item.link.name)}"` : ''}><span>${escape(item.link.label)}</span>${arrow}</a>` : ''}</div></article>`);
   return `<section class="sp-what ss-features${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-feature-grid${items.length === 4 ? ' ss-feature-grid-4' : ''}">${tiles.join('')}</div></div></section>`;
 }
 
@@ -118,7 +130,7 @@ export function faqBlock(items: Array<{ question: string; answer: string }>) {
   const half = Math.ceil(entries.length / 2);
   const columns = [entries.slice(0, half), entries.slice(half)].filter((column) => column.length)
     .map((column) => `<div class="fq-col">${column.join('')}${faqCall}</div>`).join('');
-  return `<section class="fq-block" id="faq" aria-labelledby="faq-title"><div class="fq-inner"><div class="fq-top"><div class="fq-head"><p class="fq-eyebrow">FAQ</p><h2 id="faq-title" class="fq-title">Questions we <span class="fq-accent">hear often.</span></h2></div><div class="fq-card"><p class="fq-card-title">Still have a question?</p><a class="fq-card-link" href="mailto:info@dockingstation.co.in"><span>info@dockingstation.co.in</span><span class="fq-card-arrow" aria-hidden="true">↗</span></a></div></div><div class="fq-list">${columns}</div></div></section>`;
+  return `<section class="fq-block" id="faq" aria-labelledby="faq-title"><div class="fq-inner"><div class="fq-top"><div class="fq-head"><p class="fq-eyebrow">FAQ</p><h2 id="faq-title" class="fq-title">Questions we <span class="fq-accent">hear often.</span></h2></div><div class="fq-card"><p class="fq-card-title">Still have a question?</p><a class="fq-card-link" href="mailto:info@dockingstation.co.in"><span>info@dockingstation.co.in</span><span class="fq-card-arrow" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9 9 1M2.5 1H9v6.5"/></svg></span></a></div></div><div class="fq-list">${columns}</div></div></section>`;
 }
 
 /** Call-to-action row. The WhatsApp button appears once the number is set in lib/company.ts. */
@@ -248,22 +260,40 @@ export interface TableCell {
   href?: string;
 }
 
-/** Comparison table. On phones each row becomes a card, with the column names beside the values. */
-export function tableBlock({ columns, rows, note, grey, ...heading }: Heading & {
+/** Row drawings for tableBlock. ri-g is the green detail (colours in globals.css). */
+const ROW_ICONS = {
+  customers: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path class="ri-g" d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6a6.5 6.5 0 0 1 3 5.4"/>',
+  competitors: '<path d="M4 10.5V20h16v-9.5M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path class="ri-g" d="M10 20v-5h4v5"/>',
+  layout: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M11 4v7H3"/><path class="ri-g" d="M15 20v-6h6"/>',
+  approvals: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><path class="ri-g" d="m9 14.5 2.2 2.2 4-4.4"/>',
+  costs: '<circle cx="12" cy="12" r="9"/><path class="ri-g" d="M9 7.5h6M9 10.5h6M9 7.5h1.5a3 3 0 0 1 0 6H9l4 3.5"/>',
+  equipment: '<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16v4"/><path class="ri-g" d="m10 7.8-2.2 2.2 2.2 2.2M14 7.8l2.2 2.2-2.2 2.2"/>',
+  nextStep: '<path d="M5 21V4"/><path class="ri-g" d="M5 4.5h13l-3 4 3 4H5"/>',
+};
+
+const noteIcon = '<span class="ss-table-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg></span>';
+
+/** Comparison table. On phones each row becomes a card, with the column names beside the values.
+ * With two columns the names stay in a bar at the top instead. icons: one drawing per row, optional. */
+export function tableBlock({ columns, rows, note, grey, icons, ...heading }: Heading & {
   columns: string[];
   rows: Array<Array<string | TableCell>>;
   note?: string;
   grey?: boolean;
+  icons?: Array<keyof typeof ROW_ICONS>;
 }) {
+  const rowHead = (text: string, index: number) => (icons?.[index]
+    ? `<span class="ss-row-head"><span class="ss-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ROW_ICONS[icons[index]]}</svg></span><span>${text}</span></span>`
+    : text);
   const content = (cell: string | TableCell) => {
     if (typeof cell === 'string') return escape(cell);
     if (!cell.href) return escape(cell.text);
     const outside = /^https:/.test(cell.href) ? ' target="_blank" rel="noopener noreferrer"' : '';
     return `<a href="${cell.href}"${outside}>${escape(cell.text)}</a>`;
   };
-  const body = rows.map((row) => `<tr>${row.map((cell, index) =>
-    index === 0 ? `<th scope="row">${content(cell)}</th>` : `<td data-label="${escape(columns[index])}">${content(cell)}</td>`).join('')}</tr>`).join('');
-  return `<section class="sp-what ss-table-sec${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-table-wrap"><table class="ss-table"><thead><tr>${columns.map((column) => `<th scope="col">${escape(column)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>${note ? `<p class="ss-table-note">${escape(note)}</p>` : ''}</div></section>`;
+  const body = rows.map((row, rowIndex) => `<tr>${row.map((cell, index) =>
+    index === 0 ? `<th scope="row">${rowHead(content(cell), rowIndex)}</th>` : `<td data-label="${escape(columns[index])}">${content(cell)}</td>`).join('')}</tr>`).join('');
+  return `<section class="sp-what ss-table-sec${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-table-wrap"><table class="ss-table${columns.length === 2 ? ' ss-table-2' : ''}"><thead><tr>${columns.map((column) => `<th scope="col">${escape(column)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>${note ? `<p class="ss-table-note">${noteIcon}<span>${escape(note)}</span></p>` : ''}</div></section>`;
 }
 
 /** Numbered stages, each linking to the page that covers it. */

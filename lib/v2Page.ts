@@ -235,8 +235,18 @@ export function mountV2Page(main: HTMLElement) {
   main.querySelectorAll('section:not(.hero) h2, .section-head, .card, .service-card, .case-card, article, figure:not(.hero-photo-frame), details, form, .product-feature').forEach(element => {
     if (reduced.matches || element.closest('.hero, .ds-rv') || element.getBoundingClientRect().top < innerHeight * .9) return;
     element.classList.add('ds-rv');
-    reveal.observe(element);
+    // Feature cards wait until they are on screen, so their staggered entrance is seen (see cardWatch)
+    if (!element.matches('.ss-features .ss-feature')) reveal.observe(element);
   });
+
+  // Feature cards: enter once, and run the drawing's motion only while the card is on screen
+  const cardWatch = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) target.classList.add('ds-on');
+      target.classList.toggle('fa-play', isIntersecting);
+    }
+  }, { threshold: 0.12 });
+  main.querySelectorAll('.ss-features .ss-feature').forEach(card => cardWatch.observe(card));
 
   main.addEventListener('focusin', event => {
     const element = (event.target as Element).closest('.ds-rv');
@@ -248,6 +258,7 @@ export function mountV2Page(main: HTMLElement) {
   return () => {
     controller.abort();
     reveal.disconnect();
+    cardWatch.disconnect();
     stopJourney();
     stopPathways.forEach(stop => stop());
     if (main.firstElementChild === firstSection) main.innerHTML = original;

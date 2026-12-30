@@ -349,12 +349,12 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       featureGrid({
         ...TILES,
         items: [
-          { title: 'Feasibility Reports', text: 'Is there demand, what will it take, and what could go wrong.', icon: 9 },
-          { title: 'Layout and Operations Planning', text: 'How the site, the team and the daily flow should work.', icon: 22 },
-          { title: 'Approvals Checklist', text: 'The licences and clearances to plan for early.', icon: 4 },
-          { title: 'Software and Hardware Plan', text: 'The systems the business will need from day one.', icon: 2 },
-          { title: 'Technical Reviews', text: 'A plain-English check of an existing website or software, with a fix list.', icon: 11 },
-          { title: 'Product Roadmaps', text: 'What to build first, what can wait, and in what order.', icon: 19 },
+          { title: 'Feasibility Reports', text: 'Is there demand, what will it take, and what could go wrong.', icon: 9, art: 'report' },
+          { title: 'Layout and Operations Planning', text: 'How the site, the team and the daily flow should work.', icon: 22, art: 'layout' },
+          { title: 'Approvals Checklist', text: 'The licences and clearances to plan for early.', icon: 4, art: 'approvals' },
+          { title: 'Software and Hardware Plan', text: 'The systems the business will need from day one.', icon: 2, art: 'systems' },
+          { title: 'Technical Reviews', text: 'A plain-English check of an existing website or software, with a fix list.', icon: 11, art: 'review' },
+          { title: 'Product Roadmaps', text: 'What to build first, what can wait, and in what order.', icon: 19, art: 'roadmap' },
         ],
       }),
       answerBlock({
@@ -374,6 +374,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         title: 'What is in a',
         accent: 'feasibility report?',
         columns: ['Section', 'The question it answers'],
+        icons: ['customers', 'competitors', 'layout', 'approvals', 'costs', 'equipment', 'nextStep'],
         rows: [
           ['Demand and customers', 'Who will buy, how often, and what do they do today?'],
           ['Competitors nearby', 'Who already serves them, and what is missing?'],
