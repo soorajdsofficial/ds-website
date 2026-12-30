@@ -42,7 +42,7 @@ const SECTIONS: NavSection[] = [
     tagline: 'Software we built, and still look after.',
     all: 'All Products',
     links: [
-      { path: 'products/nexus', label: 'Nexus · Clinic and Hospital Management' },
+      { path: 'products/nexus', label: 'Nexus · Multi-Speciality Clinic Management' },
       { path: 'products/pharmasense', label: 'PharmaSense · Pharmacy Management' },
       { path: 'products/hospital-management', label: 'Hospital Management System' },
       { path: 'products/laboratory-management', label: 'Laboratory Management System' },

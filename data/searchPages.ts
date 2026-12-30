@@ -13,7 +13,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
       heroBlock({
         image: { src: '/images/ds-nexus-hero.webp', alt: 'Clinic reception desk with a computer and a wall display' },
         title: 'Clinic management software in Thiruvananthapuram.',
-        lead: 'Nexus by Docking Station is clinic and hospital management software built in Technopark. It runs registration, consultations, pharmacy, laboratory and home care in one system, and a multi-specialty clinic in the city has used it since December 2026.',
+        lead: 'Nexus by Docking Station is multi-speciality clinic management software built in Technopark. It runs registration, consultations, pharmacy, laboratory and home care in one system, and a multi-speciality clinic in the city has used it since December 2026.',
         actions: ctaButtons({ label: 'Book a demo', href: '/contact?interest=nexus#contact-form' }),
       }),
       featureGrid({
@@ -39,13 +39,13 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         id: 'local-use',
         title: 'Used in Thiruvananthapuram since',
         accent: 'December 2026',
-        text: ['Nexus runs OP, pharmacy, laboratory and home care at a multi-specialty clinic in the city.'],
+        text: ['Nexus runs OP, pharmacy, laboratory and home care at a multi-speciality clinic in the city.'],
         href: '/work/doctorverse',
       }),
       faqBlock([
-        { question: 'Which clinic management software is built in Thiruvananthapuram?', answer: 'Nexus by Docking Station is built in Technopark, Thiruvananthapuram. It is a clinic and hospital management system that covers registration, consultations, prescriptions, pharmacy, laboratory and home care. Docking Station Technologies has used feedback from a multi-specialty clinic in the city to keep improving it.' },
+        { question: 'Which clinic management software is built in Thiruvananthapuram?', answer: 'Nexus by Docking Station is built in Technopark, Thiruvananthapuram. It is a multi-speciality clinic management system that covers registration, consultations, prescriptions, pharmacy, laboratory and home care. Docking Station Technologies has used feedback from a multi-speciality clinic in the city to keep improving it.' },
         { question: 'Can Docking Station show Nexus at our clinic in Thiruvananthapuram?', answer: 'Yes. Docking Station Technologies is based at Technopark, so we can arrange a demo in person or on a video call. Share your departments, team size and current software first, and we’ll use a normal day at your clinic as the example.' },
-        { question: 'Is Nexus by Docking Station the same as Nexus Clinical?', answer: 'No. Nexus by Docking Station is a clinic and hospital management system made in Kerala, India, by Docking Station Technologies. Nexus Clinical is a separate company in the USA with its own products. The two are not connected, so contact Docking Station for demos and support.' },
+        { question: 'Is Nexus by Docking Station the same as Nexus Clinical?', answer: 'No. Nexus by Docking Station is a multi-speciality clinic management system made in Kerala, India, by Docking Station Technologies. Nexus Clinical is a separate company in the USA with its own products. The two are not connected, so contact Docking Station for demos and support.' },
       ]),
     ].join(''),
   },
@@ -82,7 +82,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
       ], { id: 'choose', title: 'Three things to ask', accent: 'before you choose.' }),
       faqBlock([
         { question: 'Which pharmacy billing software is made in Kerala?', answer: 'PharmaSense is made in Kerala by Docking Station Technologies, at Technopark in Thiruvananthapuram. It handles GST billing, stock, batches, expiry, purchases and supplier records for retail pharmacies, and shows owners which medicines sell, which stay on the shelf and where money is tied up.' },
-        { question: 'Should a clinic pharmacy use PharmaSense or Nexus?', answer: 'A standalone pharmacy or a group of outlets should start with PharmaSense. A pharmacy inside a clinic or hospital usually fits Nexus by Docking Station better, because its pharmacy is linked to each prescription. Docking Station Technologies builds both and will help you choose on a short call.' },
+        { question: 'Should a clinic pharmacy use PharmaSense or Nexus?', answer: 'A standalone pharmacy or a group of outlets should start with PharmaSense. A pharmacy inside a clinic usually fits Nexus by Docking Station better, because its pharmacy is linked to each prescription. Hospitals with beds have a system of their own. Docking Station Technologies builds both and will help you choose on a short call.' },
         { question: 'How do we see PharmaSense working before we buy?', answer: 'Book a demo with Docking Station Technologies. Bring your current setup, the number of outlets and a few real situations from your counter, and we’ll show how PharmaSense handles them. You get a clear written price after the demo, once we know what you need.' },
       ]),
     ].join(''),
@@ -122,7 +122,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         id: 'local-work',
         title: 'Work close',
         accent: 'to home.',
-        text: ['For a multi-specialty clinic in Thiruvananthapuram, we built the website, run monthly search work and provide the system that runs the clinic.'],
+        text: ['For a multi-speciality clinic in Thiruvananthapuram, we built the website, run monthly search work and provide the system that runs the clinic.'],
         href: '/work/doctorverse',
       }),
       faqBlock([

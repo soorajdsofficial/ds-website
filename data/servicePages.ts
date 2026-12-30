@@ -35,7 +35,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Grow Every Month', text: 'Pages, posts and reviews that keep you ahead of nearby competitors.' },
       ]),
       projectsLikeThis([
-        { title: 'Multi-Specialty Clinic, Kazhakkoottam', text: 'Website, Google profiles for the clinic and its 24-hour pharmacy, and monthly search work for local searches such as “dermatologist near me”.', icon: 7, href: '/work/doctorverse' },
+        { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Website, Google profiles for the clinic and its 24-hour pharmacy, and monthly search work for local searches such as “dermatologist near me”.', icon: 7, href: '/work/doctorverse' },
         { title: 'Construction and Interiors Company, Kerala', text: 'New website and Google profile, with a monthly SEO and AI search plan from launch day.', icon: 15 },
         { title: 'Architecture Studio, Kollam District', text: 'Website restructured so AI assistants describe the studio and its work correctly.', icon: 10 },
       ]),
@@ -228,7 +228,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       ]),
       projectsLikeThis([
         { title: 'Print and Signage Studio, Attingal', text: 'An online storefront with hundreds of products, options and online payment, with WhatsApp afterwards for names, dates and photos.', icon: 10, href: '/work/drona' },
-        { title: 'Multi-Specialty Clinic, Kazhakkoottam', text: 'Patients book free slots from the website or WhatsApp straight into the clinic’s system.', icon: 7, href: '/work/doctorverse' },
+        { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Patients book free slots from the website or WhatsApp straight into the clinic’s system.', icon: 7, href: '/work/doctorverse' },
         { title: 'Driving School, Thiruvananthapuram', text: 'Learners compare courses and reserve a seat online before visiting.', icon: 5, href: '/work/medayil' },
       ]),
       faqBlock([
@@ -262,7 +262,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         ],
       }),
       projectsLikeThis([
-        { title: 'Multi-Specialty Clinic and Pharmacy, Thiruvananthapuram', text: 'WhatsApp and email updates to patients from the clinic’s and pharmacy’s own numbers, sent from the clinic software.', icon: 7, href: '/work/doctorverse' },
+        { title: 'Multi-Speciality Clinic and Pharmacy, Thiruvananthapuram', text: 'WhatsApp and email updates to patients from the clinic’s and pharmacy’s own numbers, sent from the clinic software.', icon: 7, href: '/work/doctorverse' },
         { title: 'Hardware Showroom, Varkala', text: 'Quote requests and materials lists arrive on WhatsApp, ready to price.', icon: 0, href: '/work/city-hardwares' },
       ]),
       faqBlock([
@@ -322,7 +322,7 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Grow It With You', text: 'New features as the business changes.' },
       ]),
       projectsLikeThis([
-        { title: 'Multi-Specialty Clinic, Thiruvananthapuram', text: 'Nexus runs OP, pharmacy, laboratory and home care, with daily figures for the directors.', icon: 7, href: '/work/doctorverse' },
+        { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'Nexus runs OP, pharmacy, laboratory and home care, with daily figures for the directors.', icon: 7, href: '/work/doctorverse' },
         { title: 'Print and Signage Studio, Attingal', text: 'Billing with stock that reduces against the product master.', icon: 10, href: '/work/drona' },
       ]),
       guideBand,

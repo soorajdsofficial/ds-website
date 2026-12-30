@@ -30,7 +30,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         accent: 'kind of practice.',
         items: [
           { title: 'Hospitals', text: 'Departments, doctors and timings kept right across Google, maps and AI answers, plus booking, WhatsApp and our hospital management system.', icon: 15, link: linkTo('products/hospital-management') },
-          { title: 'Clinics and Polyclinics', text: 'Nexus for the whole clinic, a website that books, and monthly search work.', icon: 7, link: linkTo('products/nexus') },
+          { title: 'Multi-Speciality Clinics', text: 'Nexus for every department, single-speciality clinics included, a website that books, and monthly search work.', icon: 7, link: linkTo('products/nexus') },
           { title: 'Dental Clinics', text: 'Treatment pages, before-and-after content and online appointments.', icon: 5, link: linkTo('services/search-ai-visibility') },
           { title: 'Skin and Dermatology', text: 'Rank for the treatments people search for, with video that builds trust.', icon: 13, link: linkTo('services/brand-video-content') },
           { title: 'Ayurveda and Wellness', text: 'Year-round marketing, including the off-season, for centres and resorts.', icon: 21, link: linkTo('services/search-ai-visibility') },
@@ -44,7 +44,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         image: { src: '/images/industry-healthcare-desk.webp', alt: 'Tablet showing a clinic schedule beside a stethoscope', width: 853, height: 640 },
         title: 'From a business need',
         accent: 'to a working solution.',
-        text: 'We run our own clinic, pharmacy and lab software in a multi-specialty clinic in Thiruvananthapuram every day, and handle its website and marketing too.',
+        text: 'We run our own clinic, pharmacy and lab software in a multi-speciality clinic in Thiruvananthapuram every day, and handle its website and marketing too.',
         button: { label: 'Read the case study', href: '/work/doctorverse' },
       }),
       faqBlock([

@@ -31,7 +31,7 @@ const keywords: Record<string, string> = {
   'industries/retail': 'shops hardware optical print signage store',
   'industries/hospitality': 'hospitality hotels accommodation tourism resorts restaurants cafes tour operators',
   'industries/professional-services': 'construction interiors architecture finance gold loan fire safety builders',
-  'products/nexus': 'clinic management software emr ehr electronic medical records hospital patient records',
+  'products/nexus': 'multi speciality specialty multispeciality polyclinic clinic management software emr ehr electronic medical records patient records departments doctors op',
   'products/pharmasense': 'pharma sense pharmacy billing software stock inventory medical store',
   'work/city-hardwares': 'cityhardware store management stock management inventory pos point of sale',
   'work/doctorverse': 'doctor verse',

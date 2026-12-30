@@ -14,20 +14,20 @@ const DEMO_STEPS = [
 export const PRODUCT_PAGES: Record<string, PageData> = {
   'products/nexus': {
     title: 'Nexus',
-    metaTitle: 'Nexus Clinic and Hospital Management by Docking Station',
-    description: 'Nexus clinic and hospital management by Docking Station: front desk, doctors, pharmacy, laboratory and home care in one place, with daily owner figures.',
+    metaTitle: 'Nexus Multi-Speciality Clinic Management | Docking Station',
+    description: 'Nexus is a multi-speciality clinic management system by Docking Station: every department, the pharmacy, lab and home care on one patient record.',
     group: 'products',
     body: [
       heroBlock({
         image: { src: '/images/ds-nexus-hero.webp', alt: 'Clinic reception desk with a computer and a wall display' },
-        title: 'Nexus. Built around your daily work.',
+        title: 'Multi-speciality clinic management with Nexus.',
       }),
       productIntro({
         id: 'intro',
-        eyebrow: 'Nexus clinic and hospital management by Docking Station',
-        title: 'One system for the whole clinic or hospital,',
+        eyebrow: 'Multi-speciality clinic management by Docking Station',
+        title: 'One system for every speciality in your clinic,',
         accent: 'from the front desk to the doctor’s room.',
-        lead: 'Nexus by Docking Station brings registration, consultations, the pharmacy, the laboratory and home care into one place. Staff see only what their role needs, and the owners see the day’s figures as they happen.',
+        lead: 'Nexus by Docking Station brings every department’s consultations, the pharmacy, the laboratory and home care into one place. Staff see only what their role needs, and the owners see the day’s figures as they happen.',
         actions: ctaButtons(demo('nexus')),
         name: 'Nexus',
         icon: 7,
@@ -50,19 +50,34 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
           { title: 'Exports', text: 'Any list to Excel, CSV, Word or PDF, or straight to print.', icon: 14 },
         ],
       }),
+      featureGrid({
+        id: 'specialities',
+        eyebrow: 'Several specialities',
+        title: 'Each department works its own way,',
+        accent: 'on one patient file.',
+        items: [
+          { title: 'Departments and Doctors', text: 'Set up each speciality with its own doctors, OP timings and tokens.', icon: 7 },
+          { title: 'Fees by Speciality', text: 'Set a consultation fee for each department or each doctor. Registration is charged once, for the whole clinic.', icon: 14 },
+          { title: 'One Patient File', text: 'When a patient sees a second doctor, the earlier visits, prescriptions and lab results are already there.', icon: 17 },
+          { title: 'Notes That Stay Private', text: 'Mark a department as restricted, and its consultation notes open only for its own doctors and the people you allow.', icon: 21 },
+          { title: 'Medicines by Speciality', text: 'The pharmacy tags medicines by department, so a doctor’s search starts with the ones that department uses.', icon: 8 },
+          { title: 'Figures by Speciality', text: 'Revenue and visits for each department, compared with earlier months.', icon: 1 },
+        ],
+      }),
       proofBand({
         id: 'in-use',
         title: 'In daily use since',
         accent: 'December 2026',
-        text: ['At a multi-specialty clinic in Thiruvananthapuram, across OP, pharmacy, lab and home care.', 'Every clinic gets its own database, and your data stays yours.'],
+        text: ['At a multi-speciality clinic in Thiruvananthapuram, across OP, pharmacy, lab and home care.', 'Every clinic gets its own database, and your data stays yours.'],
         href: '/work/doctorverse',
       }),
       demoChecklist({ id: 'demo', title: 'What to bring', accent: 'to the demo.' }, DEMO_STEPS),
       linkBand({ id: 'local', title: 'Running a clinic in', accent: 'Trivandrum?', text: 'See how Nexus by Docking Station fits a clinic in Thiruvananthapuram, and three things to ask before you choose any system.', button: { label: 'Clinic software in Thiruvananthapuram', href: '/clinic-management-software-thiruvananthapuram' } }),
       faqBlock([
-        { question: 'What is Nexus clinic and hospital management software?', answer: 'Nexus is a clinic and hospital management system built by Docking Station Technologies in Kerala. It runs registration, consultations, prescriptions, pharmacy billing and stock, laboratory results and home care in one system, and shows owners the day’s revenue and department performance as it happens.' },
-        { question: 'Is Nexus suitable for hospitals as well as clinics?', answer: 'Yes, where most patients go home the same day. Nexus by Docking Station Technologies is built for clinics, polyclinics and hospitals with several departments, a pharmacy and a lab. Hospitals that admit patients can look at our hospital management system, which adds beds, nursing, emergency and theatre.' },
-        { question: 'Is Nexus in real use today?', answer: 'Yes. Nexus has run the daily work of a multi-specialty clinic in Thiruvananthapuram since December 2026, across OP, pharmacy, laboratory and home care. Docking Station Technologies improves it every month based on what nurses, doctors, pharmacists and owners ask for.' },
+        { question: 'What is Nexus multi-speciality clinic management software?', answer: 'Nexus is a multi-speciality clinic management system built by Docking Station Technologies in Kerala. It runs registration, consultations, prescriptions, pharmacy billing and stock, laboratory results and home care in one system, and shows owners the day’s revenue and department performance as it happens.' },
+        { question: 'Can Nexus handle several specialities in one clinic?', answer: 'Yes. In Nexus, each speciality has its own doctors, OP timings, tokens and consultation fee, while the patient keeps one file across the whole clinic. Docking Station Technologies sets up your departments before you start. A clinic with only one speciality can use Nexus too.' },
+        { question: 'Is Nexus the right choice for a hospital?', answer: 'Nexus is for clinics, where patients go home the same day. If you admit patients, look at our hospital management system instead. It is a separate product from Docking Station Technologies, with beds, wards, nursing, emergency, theatre and one bill for the whole stay.' },
+        { question: 'Is Nexus in real use today?', answer: 'Yes. Nexus has run the daily work of a multi-speciality clinic in Thiruvananthapuram since December 2026, across OP, pharmacy, laboratory and home care. Docking Station Technologies improves it every month based on what nurses, doctors, pharmacists and owners ask for.' },
         { question: 'Can Nexus manage home care visits and billing?', answer: 'Yes. In Nexus, the visiting doctor sees the home care visit on a phone, records the care given and creates the bill on the spot. Earlier unpaid amounts show on each new bill, and the owners see home care balances for every patient.' },
         { question: 'Can we move our records from our current clinic software into Nexus?', answer: 'Yes. Docking Station Technologies moves patients, bills, stock and lab history from your current software into Nexus and checks it as part of setup. Old records become normal Nexus records, so staff can find and use them from the first day.' },
       ]),
@@ -150,7 +165,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         grey: true,
         columns: ['Your day', 'Nexus', 'Hospital Management System'],
         rows: [
-          ['Best for', { text: 'Clinics and polyclinics where patients go home the same day', href: '/products/nexus' }, 'Hospitals that admit patients'],
+          ['Best for', { text: 'Multi-speciality clinics where patients go home the same day', href: '/products/nexus' }, 'Hospitals that admit patients'],
           ['Doctors, pharmacy and lab', 'Yes', 'Yes'],
           ['Home care visits', 'Yes', 'Yes'],
           ['Beds, wards and nursing', 'No', 'Yes'],
@@ -166,7 +181,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       ]),
       faqBlock([
         { question: 'What does the Docking Station hospital management system cover?', answer: 'It covers out-patients, emergency, wards, nursing, theatre, intensive care records, dialysis, pharmacy, laboratory, X-ray, billing, insurance, medical records, stores and staff duty. Docking Station Technologies built it as one system, so each department works on the same patient record and a hospital can choose the parts it needs.' },
-        { question: 'What is the difference between Nexus and the hospital management system?', answer: 'Nexus by Docking Station is for clinics and polyclinics, where patients go home the same day. The hospital management system is for hospitals that admit patients. It adds beds, wards, nursing, emergency, theatre, intensive care records, stay bills, insurance claims and duty rosters.' },
+        { question: 'What is the difference between Nexus and the hospital management system?', answer: 'Nexus by Docking Station is a multi-speciality clinic management system, for clinics where patients go home the same day. The hospital management system is for hospitals that admit patients. It adds beds, wards, nursing, emergency, theatre, intensive care records, stay bills, insurance claims and duty rosters.' },
         { question: 'Can a hospital start with only one or two departments?', answer: 'Yes. Docking Station Technologies sets the hospital management system up department by department. We suggest beginning where work is still done by hand, such as duty rosters, attendance or bed management, and adding billing, pharmacy or the laboratory once the team is comfortable.' },
         { question: 'Can management follow the hospital from a phone?', answer: 'Yes. The Docking Station Technologies hospital system opens in a phone browser, so management can see patients seen, beds in use, collections and dues for the day. Each person signs in separately and sees only what their work needs, and the system keeps a log of who opened or changed a record.' },
       ]),
@@ -449,7 +464,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
 
 /** Cards on the Products hub. A card shows once its page is no longer a draft. */
 const HEALTHCARE = [
-  { path: 'products/nexus', title: 'Nexus', kind: 'Clinic and hospital management by Docking Station', text: 'Front desk, doctors, pharmacy, lab and home care in one system, with daily figures for the owners.', icon: 7 },
+  { path: 'products/nexus', title: 'Nexus', kind: 'Multi-speciality clinic management system', text: 'Every department, the pharmacy, lab and home care in one system, with daily figures for the owners.', icon: 7 },
   { path: 'products/pharmasense', title: 'PharmaSense', kind: 'Pharmacy management system', text: 'GST billing, batch and expiry tracking and purchase checks, for one outlet or several.', icon: 8 },
   { path: 'products/hospital-management', title: 'Hospital Management System', kind: 'For hospitals that admit patients', text: 'Beds, nursing, emergency, theatre and one bill for the whole stay.', icon: 15 },
   { path: 'products/laboratory-management', title: 'Laboratory Management System', kind: 'For diagnostic labs and collection centres', text: 'Tokens for walk-ins, home collection, results and signed reports.', icon: 9 },
@@ -477,7 +492,7 @@ export const PRODUCTS_HUB: PageData = {
     productCards({ id: 'healthcare', title: 'For', accent: 'healthcare.' }, live(HEALTHCARE)),
     productCards({ id: 'every-business', title: 'For', accent: 'every business.', grey: true }, live(EVERY_BUSINESS)),
     faqBlock([
-      { question: 'Which Docking Station product fits my business?', answer: 'Clinics choose Nexus by Docking Station, hospitals with beds the hospital management system, pharmacies PharmaSense, and labs the laboratory system. Shops choose billing software or store management, and printing presses the print shop system. If none fits, Docking Station Technologies builds custom software. Tell us how your day runs and we’ll help you choose.' },
+      { question: 'Which Docking Station product fits my business?', answer: 'Single and multi-speciality clinics choose Nexus by Docking Station, hospitals with beds the hospital management system, pharmacies PharmaSense, and labs the laboratory system. Shops choose billing software or store management, and printing presses the print shop system. If none fits, Docking Station Technologies builds custom software. Tell us how your day runs and we’ll help you choose.' },
       { question: 'Can we see a Docking Station product before we decide?', answer: 'Yes. Docking Station Technologies gives a guided demo of every product, using your own workflow as the example. Bring your current setup and your questions, and we’ll show how the product would handle a normal day at your counter before you commit to anything.' },
       { question: 'Do Docking Station products work together?', answer: 'Yes. Docking Station Technologies products are built to connect. Nexus includes its own pharmacy and laboratory modules, so a clinic works in one system, and our products can connect to your website, so details are entered once. Tell us what you already use and we’ll confirm what can be connected.' },
       { question: 'How are Docking Station products priced?', answer: 'Pricing depends on the product, the number of outlets and users, and the modules you need. Docking Station Technologies shares a clear written price after the demo, once we know your setup, so you pay for what your business actually uses.' },

@@ -82,15 +82,15 @@ export const WORK_PAGES: Record<string, PageData> = {
       caseStudy(CLIENTS['work/doctorverse'], {
         lead: 'How one partner brought the clinic’s website, marketing and clinic software together.',
         steps: [
-          { title: 'The Need', text: 'A multi-specialty clinic with a 24-hour pharmacy, a laboratory and home care wanted one partner to handle how patients find it online and how its team works every day.' },
-          { title: 'What We Built', text: 'A new website and Google profiles for the clinic and the pharmacy, monthly search, AI visibility and social media work, and Nexus, our clinic and hospital management system, running OP, pharmacy, laboratory and home care since December 2026. Patients get WhatsApp and email updates from the clinic’s own numbers.' },
+          { title: 'The Need', text: 'A multi-speciality clinic with a 24-hour pharmacy, a laboratory and home care wanted one partner to handle how patients find it online and how its team works every day.' },
+          { title: 'What We Built', text: 'A new website and Google profiles for the clinic and the pharmacy, monthly search, AI visibility and social media work, and Nexus, our multi-speciality clinic management system, running OP, pharmacy, laboratory and home care since December 2026. Patients get WhatsApp and email updates from the clinic’s own numbers.' },
           { title: 'What Changed', text: 'The team works from one system instead of several, the directors see daily figures as they happen, and patients can book and hear back without calling.' },
         ],
       }),
       faqBlock([
-        { question: 'What did Docking Station build for DoctorVerse Health?', answer: 'Docking Station Technologies built DoctorVerse Health’s website, runs its search, AI visibility and social media work, and set up Nexus, our clinic and hospital management system, which runs the clinic’s OP, pharmacy, laboratory and home care in one place since December 2026.' },
-        { question: 'Which clinic software does DoctorVerse Health use?', answer: 'DoctorVerse Health uses Nexus, the clinic and hospital management system built by Docking Station Technologies. Nurses, doctors, pharmacists, lab staff and directors all work in it daily, with patient messages sent from the clinic’s own WhatsApp and email.' },
-        { question: 'How do DoctorVerse Health patients get updates from the clinic?', answer: 'DoctorVerse Health patients get updates by WhatsApp and email, sent from the clinic’s own numbers. Docking Station Technologies set this up with Nexus, the clinic and hospital management system the clinic runs on, so patients can book and hear back without having to call the front desk.' },
+        { question: 'What did Docking Station build for DoctorVerse Health?', answer: 'Docking Station Technologies built DoctorVerse Health’s website, runs its search, AI visibility and social media work, and set up Nexus, our multi-speciality clinic management system, which runs the clinic’s OP, pharmacy, laboratory and home care in one place since December 2026.' },
+        { question: 'Which clinic software does DoctorVerse Health use?', answer: 'DoctorVerse Health uses Nexus, the multi-speciality clinic management system built by Docking Station Technologies. Nurses, doctors, pharmacists, lab staff and directors all work in it daily, with patient messages sent from the clinic’s own WhatsApp and email.' },
+        { question: 'How do DoctorVerse Health patients get updates from the clinic?', answer: 'DoctorVerse Health patients get updates by WhatsApp and email, sent from the clinic’s own numbers. Docking Station Technologies set this up with Nexus, the multi-speciality clinic management system the clinic runs on, so patients can book and hear back without having to call the front desk.' },
       ]),
     ].join(''),
   },

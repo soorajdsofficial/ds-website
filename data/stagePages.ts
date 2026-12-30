@@ -147,14 +147,14 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Build the Screen', text: 'One dashboard first, then alerts and reports as you need them.' },
       ]),
       projectsLikeThis([
-        { title: 'Multi-Specialty Clinic, Thiruvananthapuram', text: 'The directors see the day’s revenue, how each department is doing and what is still to be collected, from the same software the staff use.', icon: 7, href: '/work/doctorverse' },
+        { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'The directors see the day’s revenue, how each department is doing and what is still to be collected, from the same software the staff use.', icon: 7, href: '/work/doctorverse' },
         { title: 'Clinic Pharmacy, Thiruvananthapuram', text: 'New stock that hasn’t sold yet is shown separately from old stock that never moves, so the next purchase is easier to judge.', icon: 8, href: '/work/doctorverse' },
       ]),
       guideBand,
       faqBlock([
         { question: 'What is business analytics for a small business?', answer: 'It is using the figures you already have, such as bills, stock, bookings and enquiries, to decide what to do next. For a small shop or clinic, Docking Station Technologies usually starts with one screen that shows sales, profit, stock and pending payments, updated every day.' },
         { question: 'Do we need new software before we can use analytics?', answer: 'Not always. If your billing or stock system can export its data, we can often start from that. Docking Station Technologies checks what you use today first, then tells you whether a dashboard on top is enough or whether the system underneath needs to change.' },
-        { question: 'Which businesses in Kerala use Docking Station dashboards?', answer: 'A multi-specialty clinic in Thiruvananthapuram uses one every day for revenue, departments, pharmacy and laboratory. Docking Station Technologies builds the same kind of owner’s view for pharmacies, shops and service businesses, shaped around the figures each owner wants to see.' },
+        { question: 'Which businesses in Kerala use Docking Station dashboards?', answer: 'A multi-speciality clinic in Thiruvananthapuram uses one every day for revenue, departments, pharmacy and laboratory. Docking Station Technologies builds the same kind of owner’s view for pharmacies, shops and service businesses, shaped around the figures each owner wants to see.' },
         { question: 'Can staff see the profit figures too?', answer: 'Only if you want them to. Docking Station Technologies sets up each role separately, so counter staff see what they need for their work, managers see their own department, and owners see the full picture, including costs and margins.' },
       ]),
     ].join(''),
@@ -206,7 +206,7 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Run, Report, Adjust', text: 'You get a plain report each month and we change what isn’t working.' },
       ]),
       projectsLikeThis([
-        { title: 'Multi-Specialty Clinic, Kazhakkoottam', text: 'Website, Google profiles, monthly search work and social media for the clinic and its 24-hour pharmacy.', icon: 7, href: '/work/doctorverse' },
+        { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Website, Google profiles, monthly search work and social media for the clinic and its 24-hour pharmacy.', icon: 7, href: '/work/doctorverse' },
         { title: 'Construction and Interiors Company, Kerala', text: 'New website and Google profile, with a monthly SEO and AI search plan from launch day.', icon: 15 },
         { title: 'Architecture Studio, Kollam District', text: 'Story-led video shoots and a monthly plan of videos and posts across Instagram, Facebook and YouTube.', icon: 10 },
       ]),
@@ -268,7 +268,7 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
       ]),
       projectsLikeThis([
         { title: 'Architecture Studio, Kollam District', text: 'A monthly plan of videos and posts across Instagram, Facebook and YouTube.', icon: 10 },
-        { title: 'Multi-Specialty Clinic, Thiruvananthapuram', text: 'Social media run alongside the clinic’s website, search work and software.', icon: 7, href: '/work/doctorverse' },
+        { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'Social media run alongside the clinic’s website, search work and software.', icon: 7, href: '/work/doctorverse' },
         { title: 'Serviced Apartments Near Technopark', text: 'Instagram promotion and a property video shoot.', icon: 15, href: '/work/klp-residency' },
       ]),
       guideBand,
