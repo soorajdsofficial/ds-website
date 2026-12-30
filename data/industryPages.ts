@@ -29,7 +29,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         title: 'Built for every',
         accent: 'kind of practice.',
         items: [
-          { title: 'Hospitals', text: 'Departments, doctors and timings kept right across Google, maps and AI answers, plus booking, WhatsApp and Nexus.', icon: 15, link: linkTo('products/nexus') },
+          { title: 'Hospitals', text: 'Departments, doctors and timings kept right across Google, maps and AI answers, plus booking, WhatsApp and our hospital management system.', icon: 15, link: linkTo('products/hospital-management') },
           { title: 'Clinics and Polyclinics', text: 'Nexus for the whole clinic, a website that books, and monthly search work.', icon: 7, link: linkTo('products/nexus') },
           { title: 'Dental Clinics', text: 'Treatment pages, before-and-after content and online appointments.', icon: 5, link: linkTo('services/search-ai-visibility') },
           { title: 'Skin and Dermatology', text: 'Rank for the treatments people search for, with video that builds trust.', icon: 13, link: linkTo('services/brand-video-content') },
@@ -75,8 +75,8 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
         items: [
           { title: 'Hardware and Building Materials', text: 'Online catalogues, quote lists and the store management system at the counter.', icon: 15, link: linkTo('products/store-management') },
           { title: 'Optical Shops', text: 'Brand, website and Google visibility from opening day.', icon: 9, link: linkTo('services/search-ai-visibility') },
-          { title: 'Print and Signage', text: 'Online storefronts, with stock and supplier records in one system.', icon: 10, link: linkTo('products/store-management') },
-          { title: 'Other Shops', text: 'Stock, purchases, suppliers and reorders for any counter.', icon: 2, link: linkTo('products/store-management') },
+          { title: 'Print and Signage', text: 'Online storefronts, and one system for quotations, job cards, paper stock and bills.', icon: 10, link: linkTo('products/print-shop-management') },
+          { title: 'Other Shops', text: 'GST billing and clear sales reports for any counter.', icon: 14, link: linkTo('products/billing-software') },
         ],
       }),
       faqBlock([

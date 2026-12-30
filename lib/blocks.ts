@@ -154,7 +154,7 @@ export function demoChecklist(heading: Heading, points: Array<{ title: string; t
 export function productCards({ grey, ...heading }: Heading & { grey?: boolean }, products: Array<{ path: string; title: string; kind?: string; text: string; icon: number }>) {
   const cards = products.map(({ path, title, kind, text, icon: iconIndex }, index) =>
     `<article class="ss-feature ss-product"><div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(iconIndex)}</span></div><div class="ss-feature-body"><h3 class="ss-product-title">${escape(title)}</h3>${kind ? `<p class="ss-product-line">${escape(kind)}</p>` : ''}<p class="ss-product-text">${escape(text)}</p><div class="ss-product-actions">${ctaButtons({ label: 'Book a demo', href: `/contact?interest=${path.split('/')[1]}#contact-form` })}<a class="sp-explore" href="/${path}" >Explore ${escape(title)}${arrow}</a></div></div></article>`);
-  return `<section class="sp-what ss-products${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-product-grid ss-product-grid-${Math.min(cards.length, 3)}">${cards.join('')}</div></div></section>`;
+  return `<section class="sp-what ss-products${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-product-grid ss-product-grid-${cards.length}">${cards.join('')}</div></div></section>`;
 }
 
 /** Photo beside a short text and a link to the related case study. */

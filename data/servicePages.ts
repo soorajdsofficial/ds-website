@@ -306,9 +306,11 @@ export const SERVICE_PAGES: Record<string, PageData> = {
           'Docking Station Technologies is a custom software development company in Technopark, Trivandrum. We begin with a ready product where one fits, and build only the parts that make your business different.',
         ],
         points: [
-          'Clinics and hospitals: Nexus by Docking Station',
+          'Clinics: Nexus by Docking Station',
+          'Hospitals and labs: our hospital and laboratory management systems',
           'Pharmacies: PharmaSense',
-          'Shops and showrooms: our store management system',
+          'Shops and showrooms: our billing software and store management system',
+          'Printing presses: our print shop management system',
           'Service companies: AMC visits, quotations and invoices',
           'Everyone else: a small custom system that grows with you',
         ],

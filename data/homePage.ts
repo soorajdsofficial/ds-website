@@ -8,7 +8,6 @@ import { GUIDE_PATH } from './stagePages';
 
 const isLive = (path: string) => !PRODUCT_PAGES[path].draft;
 const LIVE_PRODUCTS = Object.keys(PRODUCT_PAGES).filter(isLive).length;
-const ALL_PRODUCTS_LIVE = LIVE_PRODUCTS === Object.keys(PRODUCT_PAGES).length;
 
 const HERO = `<section class="hero-banner" aria-labelledby="hero-title"><div class="hb-inner"><div class="hb-copy">
 <p class="hb-eyebrow">Software and IT solutions company, Technopark</p>
@@ -19,10 +18,8 @@ const HERO = `<section class="hero-banner" aria-labelledby="hero-title"><div cla
 <div class="hb-visual"><span class="hb-bar hb-bar-blue" aria-hidden="true"></span><span class="hb-bar hb-bar-green" aria-hidden="true"></span><div class="hb-photo"><img src="/images/hero-banner-office.webp" alt="Bright office meeting room with the Docking Station logo on a glass wall panel" width="1315" height="1197" fetchpriority="high" decoding="async"></div></div>
 </div></section>`;
 
-// The lab and billing products are named once they are published.
-const RUN_OURSELVES = isLive('products/laboratory-management') && isLive('products/billing-software')
-  ? 'Our clinic, pharmacy, lab and billing software is used at real counters every day, so we know what works when the queue is long.'
-  : 'Our clinic and pharmacy software is used at real counters every day, so we know what works when the queue is long.';
+// Only the products in daily use at a customer are named here.
+const RUN_OURSELVES = 'Our clinic and pharmacy software is used at real counters every day, so we know what works when the queue is long.';
 
 const WHY = `<section class="why-block" id="why" aria-labelledby="why-title"><div class="wd-inner">
 <div class="wd-intro"><div class="wd-heading"><p class="wd-eyebrow">Why Docking Station</p><h2 id="why-title" class="wd-title">An engineering team that <span class="wd-accent">works as one.</span></h2></div>
@@ -124,9 +121,10 @@ const WORK_BAND = `<section class="wb-block" id="work" aria-labelledby="work-tit
 
 // Nexus, PharmaSense and Store Management System have large cards; other live products follow as tiles.
 const MORE_PRODUCTS = [
-  { path: 'products/laboratory-management', title: 'Laboratory Management System', text: 'Walk-ins, home collection, results and branded reports.', icon: 9 },
-  { path: 'products/billing-software', title: 'Billing Software', text: 'Modern billing for every kind of business, with AI-powered analytics.', icon: 14 },
-  { path: 'products/print-shop-management', title: 'Print Shop Management System', text: 'Orders, quotes, billing and stock for print and signage shops.', icon: 10 },
+  { path: 'products/hospital-management', title: 'Hospital Management System', text: 'Beds, nursing, emergency, theatre and one bill for the whole stay.', icon: 15 },
+  { path: 'products/laboratory-management', title: 'Laboratory Management System', text: 'Walk-ins, home collection, results and signed reports.', icon: 9 },
+  { path: 'products/billing-software', title: 'Billing Software', text: 'GST bills at the counter, with sales, profit and dues for the owner.', icon: 14 },
+  { path: 'products/print-shop-management', title: 'Print Shop Management System', text: 'Quotations, job cards, paper stock and bills for printing presses.', icon: 10 },
   { path: 'products/whatsapp-shop', title: 'WhatsApp Shop Management', text: 'Take orders, share your catalogue and update customers on WhatsApp.', icon: 13 },
   { path: 'products/whatsapp-automation', title: 'WhatsApp Integration and Work Automation', text: 'Routine messages and repeat tasks that run on their own.', icon: 3 },
 ].filter(({ path }) => isLive(path));
@@ -143,9 +141,7 @@ const FAQ = faqBlock([
   { question: 'How is Docking Station different from a web design agency?', answer: 'A web agency builds a website and steps away. Docking Station Technologies starts by finding where a business loses customers or time, then fixes it with whatever fits: a website, software, videos, WhatsApp or search work. The same team stays on to look after it and improve it.' },
   {
     question: 'Does Docking Station build its own software products?',
-    answer: ALL_PRODUCTS_LIVE
-      ? 'Yes. Docking Station Technologies builds and runs eight products of its own, including Nexus clinic and hospital management, PharmaSense pharmacy management, a laboratory management system, a store management system and billing software with AI-powered analytics. Several of them run real businesses every day.'
-      : 'Yes. Docking Station Technologies builds and runs software products of its own, including Nexus clinic and hospital management by Docking Station, PharmaSense pharmacy management and a store management system. Nexus has run a multi-specialty clinic in Thiruvananthapuram every day since December 2026.',
+    answer: 'Yes. Docking Station Technologies builds software products of its own: Nexus for clinics, PharmaSense for pharmacies, and systems for hospitals, laboratories, stores, printing presses and billing counters. Nexus has run a multi-specialty clinic in Thiruvananthapuram every day since December 2026.',
   },
   { question: 'How do we start working with Docking Station?', answer: `Most businesses start with the free Digital Audit, which shows how customers find you online, with a first report within one working hour. You can also call${WHATSAPP_NUMBER ? ', message us on WhatsApp' : ''} or fill in the contact form, and we’ll set up a short conversation about what you need.` },
 ]);

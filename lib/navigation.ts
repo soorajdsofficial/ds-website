@@ -39,14 +39,15 @@ const SECTIONS: NavSection[] = [
   {
     id: 'products',
     label: 'Products',
-    tagline: 'Software we built, own and use every day.',
+    tagline: 'Software we built, and still look after.',
     all: 'All Products',
     links: [
       { path: 'products/nexus', label: 'Nexus · Clinic and Hospital Management' },
       { path: 'products/pharmasense', label: 'PharmaSense · Pharmacy Management' },
+      { path: 'products/hospital-management', label: 'Hospital Management System' },
       { path: 'products/laboratory-management', label: 'Laboratory Management System' },
       { path: 'products/store-management', label: 'Store Management System' },
-      { path: 'products/billing-software', label: 'Billing Software With AI Analytics' },
+      { path: 'products/billing-software', label: 'Billing Software With Business Analytics' },
       { path: 'products/print-shop-management', label: 'Print Shop Management System' },
       { path: 'products/whatsapp-shop', label: 'WhatsApp Shop Management' },
       { path: 'products/whatsapp-automation', label: 'WhatsApp Integration and Work Automation' },
