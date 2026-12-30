@@ -1,7 +1,7 @@
 // Product pages (content plan, version 2, phase 4). Only Nexus and PharmaSense have brand names.
 // No product shows a price; every product leads to a demo.
 import type { PageData } from './pages';
-import { answerBlock, ctaButtons, demoChecklist, faqBlock, featureGrid, heroBlock, howWeStart, linkBand, productCards, productIntro, proofBand, tableBlock } from '@/lib/blocks';
+import { answerBlock, ctaButtons, demoChecklist, faqBlock, featureGrid, heroBlock, howWeStart, linkBand, productCards, productIntro, proofBand, tableBlock, type ProductCard } from '@/lib/blocks';
 
 const demo = (interest: string) => ({ label: 'Book a demo', href: `/contact?interest=${interest}#contact-form` });
 
@@ -30,7 +30,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         lead: 'Nexus by Docking Station brings every department’s consultations, the pharmacy, the laboratory and home care into one place. Staff see only what their role needs, and the owners see the day’s figures as they happen.',
         actions: ctaButtons(demo('nexus')),
         name: 'Nexus',
-        icon: 7,
+        icon: 7, art: 'nexus',
       }),
       featureGrid({
         id: 'features',
@@ -39,15 +39,15 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         accent: 'does for you.',
         grey: true,
         items: [
-          { title: 'Front Desk and Queue', text: 'Register patients, start visits and see who is waiting for which doctor.', icon: 17 },
-          { title: 'Doctor’s Desk', text: 'History, vitals, prescriptions and lab orders on one screen.', icon: 7 },
-          { title: 'Pharmacy', text: 'Billing, stock, purchases and expiry, linked to every prescription.', icon: 8 },
-          { title: 'Laboratory', text: 'Orders, results and branded reports that go back to the doctor.', icon: 9 },
-          { title: 'Home Care', text: 'Visits, on-the-spot billing by the visiting doctor and balances per patient.', icon: 15 },
-          { title: 'Owner’s View', text: 'Daily revenue, department performance and alerts that need attention.', icon: 1 },
-          { title: 'Messages', text: 'WhatsApp and email updates from the clinic’s own numbers.', icon: 13 },
-          { title: 'Roles and Shared Desks', text: 'Each role sees its own menu; staff switch users on a shared desk with a PIN.', icon: 21 },
-          { title: 'Exports', text: 'Any list to Excel, CSV, Word or PDF, or straight to print.', icon: 14 },
+          { title: 'Front Desk and Queue', text: 'Register patients, start visits and see who is waiting for which doctor.', icon: 17, art: 'frontDesk' },
+          { title: 'Doctor’s Desk', text: 'History, vitals, prescriptions and lab orders on one screen.', icon: 7, art: 'doctorDesk' },
+          { title: 'Pharmacy', text: 'Billing, stock, purchases and expiry, linked to every prescription.', icon: 8, art: 'pharmacyDesk' },
+          { title: 'Laboratory', text: 'Orders, results and branded reports that go back to the doctor.', icon: 9, art: 'labResults' },
+          { title: 'Home Care', text: 'Visits, on-the-spot billing by the visiting doctor and balances per patient.', icon: 15, art: 'homeVisits' },
+          { title: 'Owner’s View', text: 'Daily revenue, department performance and alerts that need attention.', icon: 1, art: 'ownerView' },
+          { title: 'Messages', text: 'WhatsApp and email updates from the clinic’s own numbers.', icon: 13, art: 'messages' },
+          { title: 'Roles and Shared Desks', text: 'Each role sees its own menu; staff switch users on a shared desk with a PIN.', icon: 21, art: 'sharedDesk' },
+          { title: 'Exports', text: 'Any list to Excel, CSV, Word or PDF, or straight to print.', icon: 14, art: 'exports' },
         ],
       }),
       featureGrid({
@@ -56,12 +56,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'Each department works its own way,',
         accent: 'on one patient file.',
         items: [
-          { title: 'Departments and Doctors', text: 'Set up each speciality with its own doctors, OP timings and tokens.', icon: 7 },
-          { title: 'Fees by Speciality', text: 'Set a consultation fee for each department or each doctor. Registration is charged once, for the whole clinic.', icon: 14 },
-          { title: 'One Patient File', text: 'When a patient sees a second doctor, the earlier visits, prescriptions and lab results are already there.', icon: 17 },
-          { title: 'Notes That Stay Private', text: 'Mark a department as restricted, and its consultation notes open only for its own doctors and the people you allow.', icon: 21 },
-          { title: 'Medicines by Speciality', text: 'The pharmacy tags medicines by department, so a doctor’s search starts with the ones that department uses.', icon: 8 },
-          { title: 'Figures by Speciality', text: 'Revenue and visits for each department, compared with earlier months.', icon: 1 },
+          { title: 'Departments and Doctors', text: 'Set up each speciality with its own doctors, OP timings and tokens.', icon: 7, art: 'departments' },
+          { title: 'Fees by Speciality', text: 'Set a consultation fee for each department or each doctor. Registration is charged once, for the whole clinic.', icon: 14, art: 'feesBySpeciality' },
+          { title: 'One Patient File', text: 'When a patient sees a second doctor, the earlier visits, prescriptions and lab results are already there.', icon: 17, art: 'onePatientFile' },
+          { title: 'Notes That Stay Private', text: 'Mark a department as restricted, and its consultation notes open only for its own doctors and the people you allow.', icon: 21, art: 'privateNotes' },
+          { title: 'Medicines by Speciality', text: 'The pharmacy tags medicines by department, so a doctor’s search starts with the ones that department uses.', icon: 8, art: 'medicinesBySpeciality' },
+          { title: 'Figures by Speciality', text: 'Revenue and visits for each department, compared with earlier months.', icon: 1, art: 'figuresBySpeciality' },
         ],
       }),
       proofBand({
@@ -101,7 +101,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         lead: 'PharmaSense handles GST billing, stock, batches and expiry for one pharmacy or a group of outlets, and shows the owner which medicines sell, which sit on the shelf and where money is tied up.',
         actions: ctaButtons(demo('pharmasense')),
         name: 'PharmaSense',
-        icon: 8,
+        icon: 8, art: 'pharmaSense',
       }),
       featureGrid({
         id: 'features',
@@ -110,12 +110,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         accent: 'does for you.',
         grey: true,
         items: [
-          { title: 'GST Billing', text: 'Quick counter bills with HSN codes and the right tax slab.', icon: 14 },
-          { title: 'Batches and Expiry', text: 'Know what expires when, and sell the oldest stock first.', icon: 5 },
-          { title: 'Purchase Checks', text: 'Purchase entries checked against the bill total and item count before stock goes live.', icon: 4 },
-          { title: 'Slow and Fast Movers', text: 'See new stock that hasn’t sold and old stock that never moves.', icon: 1 },
-          { title: 'Licence Reminders', text: 'Renewal dates flagged before they lapse.', icon: 16 },
-          { title: 'Many Outlets, One View', text: 'Every branch’s sales and stock, with owner reports on the phone.', icon: 22 },
+          { title: 'GST Billing', text: 'Quick counter bills with HSN codes and the right tax slab.', icon: 14, art: 'gstBilling' },
+          { title: 'Batches and Expiry', text: 'Know what expires when, and sell the oldest stock first.', icon: 5, art: 'expiry' },
+          { title: 'Purchase Checks', text: 'Purchase entries checked against the bill total and item count before stock goes live.', icon: 4, art: 'purchaseChecks' },
+          { title: 'Slow and Fast Movers', text: 'See new stock that hasn’t sold and old stock that never moves.', icon: 1, art: 'movers' },
+          { title: 'Licence Reminders', text: 'Renewal dates flagged before they lapse.', icon: 16, art: 'licenceReminders' },
+          { title: 'Many Outlets, One View', text: 'Every branch’s sales and stock, with owner reports on the phone.', icon: 22, art: 'outlets' },
         ],
       }),
       demoChecklist({ id: 'demo', title: 'What to bring', accent: 'to the demo.' }, DEMO_STEPS),
@@ -147,9 +147,9 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         accent: 'and add as you grow.',
         grey: true,
         items: [
-          { title: 'Only the Parts You Need', text: 'Switch on the departments you run today. The others stay out of sight until you want them.', icon: 2 },
-          { title: 'One Person, Several Jobs', text: 'Someone who covers the front desk and the billing gets both roles on one login.', icon: 21 },
-          { title: 'The Day on Your Phone', text: 'Patients seen, beds in use, collections and dues, wherever the owner happens to be.', icon: 1 },
+          { title: 'Only the Parts You Need', text: 'Switch on the departments you run today. The others stay out of sight until you want them.', icon: 2, art: 'onlyParts' },
+          { title: 'One Person, Several Jobs', text: 'Someone who covers the front desk and the billing gets both roles on one login.', icon: 21, art: 'severalJobs' },
+          { title: 'The Day on Your Phone', text: 'Patients seen, beds in use, collections and dues, wherever the owner happens to be.', icon: 1, art: 'dayOnPhone' },
         ],
       }),
       featureGrid({
@@ -158,15 +158,15 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'Everything a hospital needs,',
         accent: 'on the same patient record.',
         items: [
-          { title: 'Front Desk and Out-Patients', text: 'Registration, appointments, tokens and the doctor’s room, with earlier visits on one page.', icon: 17 },
-          { title: 'Emergency', text: 'Register with very little and fill in the rest later. Ambulance calls and referrals are recorded too.', icon: 12 },
-          { title: 'Wards and Beds', text: 'A live view of every bed, with admissions, transfers and discharge summaries.', icon: 15 },
-          { title: 'Nursing', text: 'Doctors’ orders become the nurse’s work list, with medicine charts, vital signs and a written handover at each shift.', icon: 4 },
-          { title: 'Theatre, Intensive Care and Dialysis', text: 'Theatre lists and notes, hourly charts kept beside your bedside monitors, and dialysis slots and sessions.', icon: 7 },
-          { title: 'Pharmacy, Lab and X-Ray', text: 'Medicines for the counter and the wards, results and X-ray reports, all on the patient’s record.', icon: 8 },
-          { title: 'One Bill for the Stay', text: 'Bed, theatre, tests, medicines and visits add up as the work is done, with estimates and deposits.', icon: 14 },
-          { title: 'Insurance and Schemes', text: 'Approvals, papers, claims and what is still pending with each payer.', icon: 16 },
-          { title: 'Duty, Attendance and Salary', text: 'Rosters with night duty, leave and swaps, then attendance and payslips from the same month.', icon: 21 },
+          { title: 'Front Desk and Out-Patients', text: 'Registration, appointments, tokens and the doctor’s room, with earlier visits on one page.', icon: 17, art: 'outPatients' },
+          { title: 'Emergency', text: 'Register with very little and fill in the rest later. Ambulance calls and referrals are recorded too.', icon: 12, art: 'emergency' },
+          { title: 'Wards and Beds', text: 'A live view of every bed, with admissions, transfers and discharge summaries.', icon: 15, art: 'wards' },
+          { title: 'Nursing', text: 'Doctors’ orders become the nurse’s work list, with medicine charts, vital signs and a written handover at each shift.', icon: 4, art: 'nursing' },
+          { title: 'Theatre, Intensive Care and Dialysis', text: 'Theatre lists and notes, hourly charts kept beside your bedside monitors, and dialysis slots and sessions.', icon: 7, art: 'theatre' },
+          { title: 'Pharmacy, Lab and X-Ray', text: 'Medicines for the counter and the wards, results and X-ray reports, all on the patient’s record.', icon: 8, art: 'pharmacyLabXray' },
+          { title: 'One Bill for the Stay', text: 'Bed, theatre, tests, medicines and visits add up as the work is done, with estimates and deposits.', icon: 14, art: 'stayBill' },
+          { title: 'Insurance and Schemes', text: 'Approvals, papers, claims and what is still pending with each payer.', icon: 16, art: 'insurance' },
+          { title: 'Duty, Attendance and Salary', text: 'Rosters with night duty, leave and swaps, then attendance and payslips from the same month.', icon: 21, art: 'dutyRoster' },
         ],
       }),
       tableBlock({
@@ -218,15 +218,15 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'From the first token',
         accent: 'to the signed report.',
         items: [
-          { title: 'Tokens and Bookings', text: 'Every walk-in bill gets the day’s token. Regular patients can book a time instead.', icon: 5 },
-          { title: 'Billing at the Desk', text: 'Tests, panels and packages at each branch’s own price, paid by cash, UPI or card.', icon: 14 },
-          { title: 'Tubes That Don’t Get Mixed Up', text: 'Barcode labels printed at the chair, then scanned in when the tubes reach the main lab.', icon: 9 },
-          { title: 'Home Collection', text: 'Book a slot, and the collector sees the day’s homes on a phone with call and map buttons.', icon: 6 },
-          { title: 'Results and Reports', text: 'Ranges by age and sex fill in by themselves. The pathologist approves, and the signature prints on the report.', icon: 4 },
-          { title: 'Tests Sent Outside', text: 'Which lab has the sample, what it costs you and what is running late.', icon: 20 },
-          { title: 'Branches and Partner Centres', text: 'Collection centres bill and send samples at their own rates, with a clear account of what each one owes.', icon: 22 },
-          { title: 'Reagent Stock', text: 'Reagents come off stock as results are entered. See what to reorder and what is close to expiry.', icon: 2 },
-          { title: 'Owner’s View', text: 'Daily collection, test mix, referring doctors, turnaround time and one branch beside another.', icon: 1 },
+          { title: 'Tokens and Bookings', text: 'Every walk-in bill gets the day’s token. Regular patients can book a time instead.', icon: 5, art: 'tokens' },
+          { title: 'Billing at the Desk', text: 'Tests, panels and packages at each branch’s own price, paid by cash, UPI or card.', icon: 14, art: 'deskBilling' },
+          { title: 'Tubes That Don’t Get Mixed Up', text: 'Barcode labels printed at the chair, then scanned in when the tubes reach the main lab.', icon: 9, art: 'barcodeTubes' },
+          { title: 'Home Collection', text: 'Book a slot, and the collector sees the day’s homes on a phone with call and map buttons.', icon: 6, art: 'homeCollection' },
+          { title: 'Results and Reports', text: 'Ranges by age and sex fill in by themselves. The pathologist approves, and the signature prints on the report.', icon: 4, art: 'signedReport' },
+          { title: 'Tests Sent Outside', text: 'Which lab has the sample, what it costs you and what is running late.', icon: 20, art: 'sentOutside' },
+          { title: 'Branches and Partner Centres', text: 'Collection centres bill and send samples at their own rates, with a clear account of what each one owes.', icon: 22, art: 'partnerCentres' },
+          { title: 'Reagent Stock', text: 'Reagents come off stock as results are entered. See what to reorder and what is close to expiry.', icon: 2, art: 'reagentStock' },
+          { title: 'Owner’s View', text: 'Daily collection, test mix, referring doctors, turnaround time and one branch beside another.', icon: 1, art: 'labOwnerView' },
         ],
       }),
       howWeStart([
@@ -265,12 +265,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'What it',
         accent: 'does for you.',
         items: [
-          { title: 'Live Stock', text: 'Every item’s stock updated with each sale and purchase.', icon: 2 },
-          { title: 'Purchases and Suppliers', text: 'Purchase entries, supplier records and what each supplier delivered.', icon: 14 },
-          { title: 'Reorder Suggestions', text: 'Items running low flagged before you run out.', icon: 3 },
-          { title: 'Customer View', text: 'Who buys what, who hasn’t come back, and whom to call.', icon: 17 },
-          { title: 'Staff Sign-In', text: 'A simple sign-in for every person at the counter.', icon: 21 },
-          { title: 'Works With Counter Billing', text: 'Bills reduce stock automatically.', icon: 20 },
+          { title: 'Live Stock', text: 'Every item’s stock updated with each sale and purchase.', icon: 2, art: 'liveStock' },
+          { title: 'Purchases and Suppliers', text: 'Purchase entries, supplier records and what each supplier delivered.', icon: 14, art: 'suppliers' },
+          { title: 'Reorder Suggestions', text: 'Items running low flagged before you run out.', icon: 3, art: 'reorder' },
+          { title: 'Customer View', text: 'Who buys what, who hasn’t come back, and whom to call.', icon: 17, art: 'customerView' },
+          { title: 'Staff Sign-In', text: 'A simple sign-in for every person at the counter.', icon: 21, art: 'staffSignIn' },
+          { title: 'Works With Counter Billing', text: 'Bills reduce stock automatically.', icon: 20, art: 'counterStock' },
         ],
       }),
       featureGrid({
@@ -280,9 +280,9 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         accent: 'how a store works.',
         grey: true,
         items: [
-          { title: 'Start With the Trade', text: 'We focused on hardware and building materials, so the product can speak the language of the people using it.', icon: 15 },
-          { title: 'Keep the Purpose Clear', text: 'Billing comes first because the counter can’t wait. Insight follows from work the store is already doing.', icon: 19 },
-          { title: 'Look Beyond the Record', text: 'Knowing what happened is useful. Knowing what to do next is what helps a store grow.', icon: 23 },
+          { title: 'Start With the Trade', text: 'We focused on hardware and building materials, so the product can speak the language of the people using it.', icon: 15, art: 'startWithTrade' },
+          { title: 'Keep the Purpose Clear', text: 'Billing comes first because the counter can’t wait. Insight follows from work the store is already doing.', icon: 19, art: 'clearPurpose' },
+          { title: 'Look Beyond the Record', text: 'Knowing what happened is useful. Knowing what to do next is what helps a store grow.', icon: 23, art: 'lookBeyond' },
         ],
       }),
       demoChecklist({ id: 'made-for', title: 'Made for shops and stores', accent: 'of every kind.' }, [
@@ -316,12 +316,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'Quick for the person billing,',
         accent: 'clear for the customer.',
         items: [
-          { title: 'GST Bills', text: 'The right tax on every line, printed on A4, A5 or a small receipt roll.', icon: 14 },
-          { title: 'Quotations to Bills', text: 'Give a price first, then turn the same quotation into a bill.', icon: 10 },
-          { title: 'Returns and Exchanges', text: 'Take goods back against the old bill, with a proper credit note.', icon: 3 },
-          { title: 'Every Way to Pay', text: 'Cash, card, UPI, bank transfer or cheque, and customers who pay later.', icon: 16 },
-          { title: 'Cash Drawer', text: 'Open and close the day with a count, so differences show up the same evening.', icon: 23 },
-          { title: 'Staff Sign-In', text: 'Each person has a login or PIN, with their own limits on discounts and returns.', icon: 21 },
+          { title: 'GST Bills', text: 'The right tax on every line, printed on A4, A5 or a small receipt roll.', icon: 14, art: 'gstBilling' },
+          { title: 'Quotations to Bills', text: 'Give a price first, then turn the same quotation into a bill.', icon: 10, art: 'quoteToBill' },
+          { title: 'Returns and Exchanges', text: 'Take goods back against the old bill, with a proper credit note.', icon: 3, art: 'returns' },
+          { title: 'Every Way to Pay', text: 'Cash, card, UPI, bank transfer or cheque, and customers who pay later.', icon: 16, art: 'everyPayment' },
+          { title: 'Cash Drawer', text: 'Open and close the day with a count, so differences show up the same evening.', icon: 23, art: 'cashDrawer' },
+          { title: 'Staff Sign-In', text: 'Each person has a login or PIN, with their own limits on discounts and returns.', icon: 21, art: 'staffSignIn' },
         ],
       }),
       answerBlock({
@@ -374,15 +374,15 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'Built around the job,',
         accent: 'not just the bill.',
         items: [
-          { title: 'Quotations and Orders', text: 'Price a job by size, paper, colours and quantity, then turn it into an order.', icon: 10 },
-          { title: 'Job Cards', text: 'Design, plate, printing, lamination, cutting, binding. Each job shows the steps it needs and where it stands.', icon: 14 },
-          { title: 'Design Approval', text: 'Print a proof slip for the customer to check and sign before the plates are made.', icon: 4 },
-          { title: 'Paper, Plates and Ink', text: 'The system works out what each job needs, sets it aside and takes it out of stock as steps are finished.', icon: 2 },
-          { title: 'Work Sent Outside', text: 'See who has the job, when it is due back and what it costs, with a printed challan.', icon: 6 },
-          { title: 'Advances and GST Bills', text: 'Take an advance, deliver in full or in parts, and bill the balance.', icon: 23 },
-          { title: 'Buying', text: 'A list of what to buy, orders to suppliers and what is still to arrive.', icon: 20 },
-          { title: 'Wastage', text: 'Sheets used against sheets worked out, so extra paper doesn’t go unnoticed.', icon: 3 },
-          { title: 'What Each Job Earned', text: 'Price against paper, material and outside work, for the owner and manager only.', icon: 1 },
+          { title: 'Quotations and Orders', text: 'Price a job by size, paper, colours and quantity, then turn it into an order.', icon: 10, art: 'jobQuotation' },
+          { title: 'Job Cards', text: 'Design, plate, printing, lamination, cutting, binding. Each job shows the steps it needs and where it stands.', icon: 14, art: 'jobCards' },
+          { title: 'Design Approval', text: 'Print a proof slip for the customer to check and sign before the plates are made.', icon: 4, art: 'designApproval' },
+          { title: 'Paper, Plates and Ink', text: 'The system works out what each job needs, sets it aside and takes it out of stock as steps are finished.', icon: 2, art: 'paperPlatesInk' },
+          { title: 'Work Sent Outside', text: 'See who has the job, when it is due back and what it costs, with a printed challan.', icon: 6, art: 'outsideWork' },
+          { title: 'Advances and GST Bills', text: 'Take an advance, deliver in full or in parts, and bill the balance.', icon: 23, art: 'advances' },
+          { title: 'Buying', text: 'A list of what to buy, orders to suppliers and what is still to arrive.', icon: 20, art: 'buying' },
+          { title: 'Wastage', text: 'Sheets used against sheets worked out, so extra paper doesn’t go unnoticed.', icon: 3, art: 'wastage' },
+          { title: 'What Each Job Earned', text: 'Price against paper, material and outside work, for the owner and manager only.', icon: 1, art: 'jobEarned' },
         ],
       }),
       howWeStart([
@@ -422,12 +422,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'What it',
         accent: 'does for you.',
         items: [
-          { title: 'Catalogue on WhatsApp', text: 'Share products, prices and photos in the chat.', icon: 2 },
-          { title: 'Orders in One List', text: 'Every WhatsApp order logged, not lost in chats.', icon: 14 },
-          { title: 'Order Updates', text: 'Confirmed, packed, out for delivery, sent automatically.', icon: 4 },
-          { title: 'Repeat Orders', text: 'Customers reorder their usual items in a tap.', icon: 3 },
-          { title: 'Offers', text: 'Send offers to customers who asked to hear from you.', icon: 13 },
-          { title: 'Works With Billing', text: 'Orders flow into your bills and stock.', icon: 20 },
+          { title: 'Catalogue on WhatsApp', text: 'Share products, prices and photos in the chat.', icon: 2, art: 'chatCatalogue' },
+          { title: 'Orders in One List', text: 'Every WhatsApp order logged, not lost in chats.', icon: 14, art: 'orderList' },
+          { title: 'Order Updates', text: 'Confirmed, packed, out for delivery, sent automatically.', icon: 4, art: 'orderUpdates' },
+          { title: 'Repeat Orders', text: 'Customers reorder their usual items in a tap.', icon: 3, art: 'repeatOrders' },
+          { title: 'Offers', text: 'Send offers to customers who asked to hear from you.', icon: 13, art: 'offers' },
+          { title: 'Works With Billing', text: 'Orders flow into your bills and stock.', icon: 20, art: 'billingLink' },
         ],
       }),
       faqBlock([
@@ -457,12 +457,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'What it',
         accent: 'does for you.',
         items: [
-          { title: 'Booking Confirmations', text: 'The moment a slot is booked.', icon: 5 },
-          { title: 'Reminders', text: 'Appointments, refills, renewals and payments due.', icon: 12 },
-          { title: 'Bills and Reports', text: 'Sent straight from the software, no forwarding.', icon: 14 },
-          { title: 'Review Requests', text: 'A friendly ask a day or two after the visit.', icon: 13 },
-          { title: 'Enquiries in One Place', text: 'Website and WhatsApp enquiries land in one list for your team.', icon: 17 },
-          { title: 'Work Automation', text: 'Repeat steps such as assigning tasks, follow-up calls and daily summaries run on their own.', icon: 3 },
+          { title: 'Booking Confirmations', text: 'The moment a slot is booked.', icon: 5, art: 'bookingConfirmed' },
+          { title: 'Reminders', text: 'Appointments, refills, renewals and payments due.', icon: 12, art: 'reminders' },
+          { title: 'Bills and Reports', text: 'Sent straight from the software, no forwarding.', icon: 14, art: 'billsReports' },
+          { title: 'Review Requests', text: 'A friendly ask a day or two after the visit.', icon: 13, art: 'reviewRequest' },
+          { title: 'Enquiries in One Place', text: 'Website and WhatsApp enquiries land in one list for your team.', icon: 17, art: 'enquiryList' },
+          { title: 'Work Automation', text: 'Repeat steps such as assigning tasks, follow-up calls and daily summaries run on their own.', icon: 3, art: 'workAutomation' },
         ],
       }),
       faqBlock([
@@ -491,12 +491,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         title: 'What we',
         accent: 'build for you.',
         items: [
-          { title: 'Gold Loans and Small Loans', text: 'The customer, the ornaments pledged or the papers given, and the amount, all kept on one loan.', icon: 14 },
-          { title: 'Interest by Your Rules', text: 'Rates, periods and charges are settings, so your office can change them when your scheme changes.', icon: 3 },
-          { title: 'EMI and Payments', text: 'A clear instalment plan, with part, full and early payments entered as they come in.', icon: 5 },
-          { title: 'Dues and Reminders', text: 'Who pays this week and who is late, in one list, with WhatsApp messages to customers who agree to get them.', icon: 13 },
-          { title: 'Closing a Loan', text: 'The final amount worked out, a receipt for the customer, and a note that the gold went back.', icon: 16 },
-          { title: 'Reports', text: 'Loans given, interest earned, collections and dues, for the day or the month.', icon: 1 },
+          { title: 'Gold Loans and Small Loans', text: 'The customer, the ornaments pledged or the papers given, and the amount, all kept on one loan.', icon: 14, art: 'goldLoans' },
+          { title: 'Interest by Your Rules', text: 'Rates, periods and charges are settings, so your office can change them when your scheme changes.', icon: 3, art: 'interestRules' },
+          { title: 'EMI and Payments', text: 'A clear instalment plan, with part, full and early payments entered as they come in.', icon: 5, art: 'emiPlan' },
+          { title: 'Dues and Reminders', text: 'Who pays this week and who is late, in one list, with WhatsApp messages to customers who agree to get them.', icon: 13, art: 'duesReminders' },
+          { title: 'Closing a Loan', text: 'The final amount worked out, a receipt for the customer, and a note that the gold went back.', icon: 16, art: 'loanClosed' },
+          { title: 'Reports', text: 'Loans given, interest earned, collections and dues, for the day or the month.', icon: 1, art: 'loanReports' },
         ],
       }),
       demoChecklist({ id: 'how-we-build', title: 'How we', accent: 'build it.' }, [
@@ -522,19 +522,19 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
 };
 
 /** Cards on the Products hub. A card shows once its page is no longer a draft. */
-const HEALTHCARE = [
-  { path: 'products/nexus', title: 'Nexus', kind: 'Multi-speciality clinic management system', text: 'Every department, the pharmacy, lab and home care in one system, with daily figures for the owners.', icon: 7 },
-  { path: 'products/hospital-management', title: 'Hospital Management System', kind: 'For small hospitals with beds', text: 'Front desk, wards, pharmacy, lab and one bill for the whole stay.', icon: 15 },
-  { path: 'products/pharmasense', title: 'PharmaSense', kind: 'Pharmacy management system', text: 'GST billing, batch and expiry tracking and purchase checks, for one outlet or several.', icon: 8 },
-  { path: 'products/laboratory-management', title: 'Laboratory Management System', kind: 'For diagnostic labs and collection centres', text: 'Tokens for walk-ins, home collection, results and signed reports.', icon: 9 },
+const HEALTHCARE: ProductCard[] = [
+  { path: 'products/nexus', title: 'Nexus', kind: 'Multi-speciality clinic management system', text: 'Every department, the pharmacy, lab and home care in one system, with daily figures for the owners.', icon: 7, art: 'nexus' },
+  { path: 'products/hospital-management', title: 'Hospital Management System', kind: 'For small hospitals with beds', text: 'Front desk, wards, pharmacy, lab and one bill for the whole stay.', icon: 15, art: 'hospitalSoftware' },
+  { path: 'products/pharmasense', title: 'PharmaSense', kind: 'Pharmacy management system', text: 'GST billing, batch and expiry tracking and purchase checks, for one outlet or several.', icon: 8, art: 'pharmaSense' },
+  { path: 'products/laboratory-management', title: 'Laboratory Management System', kind: 'For diagnostic labs and collection centres', text: 'Tokens for walk-ins, home collection, results and signed reports.', icon: 9, art: 'labSoftware' },
 ];
-const EVERY_BUSINESS = [
-  { path: 'products/store-management', title: 'Store Management System', kind: 'For shops and stores', text: 'Stock, purchases, suppliers and reorders for shops and stores.', icon: 2 },
-  { path: 'products/billing-software', title: 'Billing Software', kind: 'For any counter', text: 'GST bills at the counter, with sales, profit and dues shown clearly to the owner.', icon: 14 },
-  { path: 'products/print-shop-management', title: 'Print Shop Management System', kind: 'For printing presses and print shops', text: 'Quotations, job cards, paper stock and bills, from the first enquiry to delivery.', icon: 10 },
-  { path: 'products/loan-management', title: 'Loan Management System', kind: 'Built to order for gold loan and small finance companies', text: 'Interest by your own rules, EMI, payments, dues and closing, planned with you.', icon: 1 },
-  { path: 'products/whatsapp-shop', title: 'WhatsApp Shop Management', text: 'Share your catalogue, take orders and update customers, all on WhatsApp.', icon: 13 },
-  { path: 'products/whatsapp-automation', title: 'WhatsApp Integration and Work Automation', text: 'Routine messages and repeat tasks that run on their own.', icon: 3 },
+const EVERY_BUSINESS: ProductCard[] = [
+  { path: 'products/store-management', title: 'Store Management System', kind: 'For shops and stores', text: 'Stock, purchases, suppliers and reorders for shops and stores.', icon: 2, art: 'storeSoftware' },
+  { path: 'products/billing-software', title: 'Billing Software', kind: 'For any counter', text: 'GST bills at the counter, with sales, profit and dues shown clearly to the owner.', icon: 14, art: 'billingSoftware' },
+  { path: 'products/print-shop-management', title: 'Print Shop Management System', kind: 'For printing presses and print shops', text: 'Quotations, job cards, paper stock and bills, from the first enquiry to delivery.', icon: 10, art: 'printSoftware' },
+  { path: 'products/loan-management', title: 'Loan Management System', kind: 'Built to order for gold loan and small finance companies', text: 'Interest by your own rules, EMI, payments, dues and closing, planned with you.', icon: 1, art: 'loanSoftware' },
+  { path: 'products/whatsapp-shop', title: 'WhatsApp Shop Management', text: 'Share your catalogue, take orders and update customers, all on WhatsApp.', icon: 13, art: 'whatsappShop' },
+  { path: 'products/whatsapp-automation', title: 'WhatsApp Integration and Work Automation', text: 'Routine messages and repeat tasks that run on their own.', icon: 3, art: 'whatsappAuto' },
 ];
 const live = <Card extends { path: string }>(cards: Card[]) => cards.filter(({ path }) => !PRODUCT_PAGES[path].draft);
 

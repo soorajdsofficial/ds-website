@@ -4642,3 +4642,121 @@ html body main .ss-work-drawn.ds-rv.ds-on{animation:fa-enter .75s cubic-bezier(.
 @keyframes pl-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes pl-bar{0%,100%{transform:none}50%{transform:scaleY(.4)}}
 @keyframes pl-turn{0%,60%,100%{transform:none}80%{transform:scale(1.25)}}
+/* "Where we work" (placeBlock in lib/blocks.ts): the answer beside a navy map of Kerala */
+html body main .wm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(32px,4.4vw,84px)}
+html body main .wm-copy{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(22px,1.95vw,34px)}
+html body main .wm-text{display:grid;gap:16px}
+html body main ul.wm-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin:0;padding:0;list-style:none}
+html body main ul.wm-points li{display:flex;align-items:center;gap:12px;margin:0;padding:12px 14px;border:1px solid #dbe5ec;border-radius:14px;background:#f7fafc;font-size:clamp(15px,1.04vw,17px);font-weight:600;line-height:1.35;color:#102e43}
+.wm-icon{display:flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;background:#e0f3fa;color:#00678a}
+.wm-icon svg{width:22px;height:22px}
+.wm-icon .wm-g{stroke:#5c9a1c}
+html body main .wm-copy a.sp-cta-btn{gap:12px}
+html body main .wm-copy a.sp-cta-btn::after{content:"";flex:none;width:18px;height:14px;background:currentColor;-webkit-mask:var(--wm-arrow) center/contain no-repeat;mask:var(--wm-arrow) center/contain no-repeat;transition:transform .2s ease;--wm-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h15M10.5 1.5 16 7l-5.5 5.5'/%3E%3C/svg%3E")}
+html body main .wm-copy a.sp-cta-btn:hover::after{transform:translateX(4px)}
+html body main figure.wm-map{margin:0;padding:clamp(12px,1.4vw,26px);border-radius:24px;background:radial-gradient(circle at 100% 0,rgba(148,202,76,.22),rgba(148,202,76,0) 420px),radial-gradient(circle at 0 100%,rgba(13,175,223,.28),rgba(13,175,223,0) 460px),linear-gradient(97deg,#0b4d79,#0c3c60);box-shadow:0 18px 40px -22px rgba(12,61,97,.6)}
+.wm-canvas{position:relative;max-width:640px;margin-inline:auto}
+.wm-canvas svg{display:block;width:100%;height:auto;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
+.wm-shore{stroke:#5cc8ec;stroke-opacity:.13;stroke-width:22}
+.wm-land{fill:url(#wm-land);stroke:#7fd6f3;stroke-width:2}
+.wm-far{stroke:#fff;stroke-opacity:.5;stroke-width:2;stroke-dasharray:3 8}
+.wm-tip{stroke:#fff;stroke-opacity:.75;stroke-width:2.2}
+.wm-line{stroke:#c9ec9a;stroke-opacity:.42;stroke-width:1.6}
+.wm-signal{stroke:#d3f3a5;stroke-width:3.4;stroke-dasharray:.07 2;stroke-dashoffset:.1;opacity:0}
+.wm-dot{fill:#fff;stroke:#0b4d79;stroke-width:2.5}
+.wm-ping{stroke:#b5e472;stroke-width:2;opacity:0}
+.wm-halo{fill:#94ca4c;fill-opacity:.3}
+.wm-pin{fill:#94ca4c;stroke:#fff;stroke-width:2.5}
+.wm-eye{fill:#0b3a5c}
+.wm-name{position:absolute;font-size:clamp(12px,.94vw,15px);font-weight:600;line-height:1;white-space:nowrap;color:#fff;text-shadow:0 0 4px #0c4167,0 0 4px #0c4167;transform:translate(13px,-50%);pointer-events:none}
+.wm-name::before{content:attr(data-name)}
+.wm-name.wm-left{transform:translate(calc(-100% - 13px),-50%)}
+.wm-name.wm-region{color:#cfe6f2;transform:translate(-50%,-50%)}
+.wm-name.wm-base{padding:9px 13px;border-radius:999px;background:#fff;font-weight:700;color:#0b3a5c;text-shadow:none;box-shadow:0 10px 22px -10px rgba(4,24,40,.7);transform:translate(calc(-100% - 26px),-50%)}
+@media(max-width:1100px){html body main .wm-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+html body main ul.wm-points{grid-template-columns:minmax(0,1fr);gap:10px}
+html body main .wm-copy a.sp-cta-btn{width:100%}
+.wm-dot{r:8px}
+.wm-name{font-size:12px;transform:translate(8px,-50%)}
+.wm-name.wm-left{transform:translate(calc(-100% - 8px),-50%)}
+.wm-name.wm-base{padding:7px 10px;transform:translate(calc(-100% - 16px),-50%)}
+}
+@media(max-width:374px){.wm-name{font-size:11px}.wm-name.wm-base{padding:6px 8px}}
+/* The lines draw out from Technopark once, then a signal runs along each in turn while the map is on screen (fa-play, lib/v2Page.ts) */
+@media(prefers-reduced-motion:no-preference){
+.wm-map.ds-rv .wm-line{stroke-dasharray:1 2;stroke-dashoffset:1}
+.wm-map.ds-rv .wm-dot{transform:scale(0);transform-box:fill-box;transform-origin:center}
+.wm-map.ds-rv.ds-on .wm-line{stroke-dashoffset:0;transition:stroke-dashoffset .9s ease-out calc(.35s + var(--i)*.07s)}
+.wm-map.ds-rv.ds-on .wm-dot{transform:none;transition:transform .4s cubic-bezier(.3,1.6,.5,1) calc(1s + var(--i)*.07s)}
+.wm-ping{transform-box:fill-box;transform-origin:center}
+.fa-play .wm-signal{animation:wm-signal 7.8s ease-in-out calc(2.2s + var(--i)*.6s) infinite}
+.fa-play .wm-ping{animation:wm-ping 3.6s ease-out infinite}
+.fa-play .wm-ping-2{animation-delay:1.8s}
+.fa-play .wm-far{animation:wm-far 1.6s linear infinite}
+}
+@media(prefers-reduced-motion:reduce){html body main .wm-copy a.sp-cta-btn::after{transition:none}html body main .wm-copy a.sp-cta-btn:hover::after{transform:none}}
+@keyframes wm-signal{0%{opacity:0;stroke-dashoffset:.07}3%{opacity:1}18%{opacity:1}22%,100%{opacity:0;stroke-dashoffset:-1}}
+@keyframes wm-ping{0%{opacity:.9;transform:none}80%,100%{opacity:0;transform:scale(3.4)}}
+@keyframes wm-far{to{stroke-dashoffset:-11}}
+
+/* Card drawings from lib/cardArt.ts: extra colours and loops, used with the feature card motion above.
+   They run only while the card is on screen (fa-play) and stay still for visitors who ask for less motion */
+.ss-feature-art .fa-soft.fa-ring,.ss-feature-art .fa-blue.fa-ring{stroke:#fff;stroke-width:3}
+.ss-feature-art .pa-fill-white{fill:#fff}
+.ss-feature-art .pa-white-thin{stroke:#fff;stroke-width:2.4}
+.ss-feature-art .pa-coin{fill:#94ca4c;stroke:#fff;stroke-width:2}
+.ss-feature-art .pa-ring{stroke:#0a86b0;stroke-width:3}
+.ss-feature-art .pa-ring-g{stroke:#94ca4c}
+.ss-feature-art .pa-thin{stroke-width:1.4}
+.ss-feature-art .pa-hair{stroke-width:.9}
+.ss-feature-art :is(.an-bob,.an-beat,.an-spin,.an-swing,.an-hop,.an-blink,.an-stack,.an-tilt,.an-grow){transform-box:fill-box;transform-origin:center}
+.ss-feature-art :is(.an-swing,.an-tilt){transform-origin:50% 0}
+.ss-feature-art .an-hop{transform-origin:50% 100%}
+.ss-feature-art .an-grow{transform-origin:0 50%}
+.fa-play .ss-feature-art :is(.an-hop,.an-stack,.an-feed,.an-sweep,.an-sweepX,.an-grow,.an-drip,.an-fly,.an-drive){animation:7s ease-in-out calc(.9s + var(--fa-wait,0s) + var(--an-step,0s)) infinite}
+.fa-play .ss-feature-art .an-hop{animation-name:fa-hop}
+.fa-play .ss-feature-art .an-stack{animation-name:fa-stack}
+.fa-play .ss-feature-art .an-feed{animation-name:fa-feed}
+.fa-play .ss-feature-art .an-sweep{animation-name:fa-sweep}
+.fa-play .ss-feature-art .an-sweepX{animation-name:fa-sweep-x}
+.fa-play .ss-feature-art .an-grow{animation-name:fa-grow}
+.fa-play .ss-feature-art .an-drip{animation-name:fa-drip}
+.fa-play .ss-feature-art .an-fly{animation-name:fa-fly}
+.fa-play .ss-feature-art .an-drive{animation-name:fa-drive}
+.fa-play .ss-feature-art .an-bob{animation:fa-bob 3.6s ease-in-out var(--an-step,0s) infinite}
+.fa-play .ss-feature-art .an-rise{animation:fa-rise 3.2s ease-in-out var(--an-step,0s) infinite}
+.fa-play .ss-feature-art .an-beat{animation:fa-beat 2.6s ease-in-out infinite}
+.fa-play .ss-feature-art .an-blink{animation:fa-blink 2.6s ease-in-out var(--an-step,0s) infinite}
+.fa-play .ss-feature-art .an-spin{animation:fa-spin 9s linear infinite}
+.fa-play .ss-feature-art .an-swing{animation:fa-swing 3.4s ease-in-out var(--an-step,0s) infinite}
+.fa-play .ss-feature-art .an-tilt{animation:fa-swing 4.6s ease-in-out infinite}
+.fa-play .ss-feature-art .an-waveX{animation:fa-wave-x 3.6s ease-in-out infinite}
+.fa-play .ss-feature-art .an-nudgeDown{animation:fa-nudge-down 1.8s ease-in-out infinite}
+.fa-play .ss-feature-art .an-nudgeFar{animation:fa-nudge-far 4.6s ease-in-out infinite}
+.fa-play .ss-feature-art .an-nudgeBack{animation:fa-nudge-far 4.6s ease-in-out infinite reverse}
+@keyframes fa-hop{0%,24%,100%{transform:none}8%{transform:translateY(-9px)}14%{transform:none}19%{transform:translateY(-3px)}}
+@keyframes fa-stack{0%,30%,100%{transform:none;opacity:1}5%{transform:none;opacity:0}6%{transform:translateY(-14px);opacity:0}16%{transform:none;opacity:1}}
+@keyframes fa-feed{0%,40%,100%{transform:none}10%{transform:translateY(-22px)}14%{transform:translateY(-22px)}}
+@keyframes fa-sweep{0%,46%,100%{transform:none}22%{transform:translateY(60px)}}
+@keyframes fa-sweep-x{0%,46%,100%{transform:none}22%{transform:translateX(44px)}}
+@keyframes fa-grow{0%,34%,100%{transform:none}10%{transform:scaleX(.12)}}
+@keyframes fa-drip{0%,34%,100%{transform:none;opacity:1}6%{transform:none;opacity:0}7%{transform:translateY(-16px);opacity:0}20%{transform:none;opacity:1}}
+@keyframes fa-fly{0%,40%,100%{transform:none;opacity:1}12%{transform:translate(22px,-16px);opacity:0}13%{transform:translate(-20px,14px);opacity:0}28%{transform:none;opacity:1}}
+@keyframes fa-drive{0%,60%,100%{transform:none}26%{transform:translateX(38px)}}
+@keyframes fa-bob{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+@keyframes fa-rise{0%,100%{transform:none;opacity:1}50%{transform:translateY(-4px);opacity:.75}}
+@keyframes fa-beat{0%,40%,100%{transform:none}12%{transform:scale(1.1)}22%{transform:scale(.97)}30%{transform:scale(1.05)}}
+@keyframes fa-blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes fa-spin{to{transform:rotate(360deg)}}
+@keyframes fa-swing{0%,100%{transform:none}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes fa-wave-x{0%,100%{transform:none}50%{transform:translateX(8px)}}
+@keyframes fa-nudge-down{0%,100%{transform:none}50%{transform:translateY(4px)}}
+@keyframes fa-nudge-far{0%,100%{transform:none}50%{transform:translateX(7px)}}
+
+/* Product cards and the product name panel: the same soft panel as the feature cards when they hold a drawing */
+html body main :is(.ss-product,.ss-product-panel) .ss-feature-media:has(.ss-feature-art){overflow:hidden;background:linear-gradient(145deg,#e0f3fa,#eff8e4)}
+html body main .ss-product:hover{border-color:#0dafdf}
+@media(prefers-reduced-motion:reduce){.ss-feature-art *{animation:none!important}}
+/* Project cards three or four in a row are narrow: a lower panel, so the wide drawing fills it */
+@media(min-width:1101px){html body main :is(.ss-work-grid-3,.ss-work-grid-4) .ss-work-drawn .ss-feature-media{height:auto;aspect-ratio:2.3}html body main :is(.ss-work-grid-3,.ss-work-grid-4) .ss-work-drawn .ss-feature-art{max-width:95%}}

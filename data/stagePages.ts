@@ -2,7 +2,7 @@
 // stages together, business analytics, digital marketing and social media.
 // Official facts in the guide were checked on 27 December 2026; update the note when they change.
 import type { PageData } from './pages';
-import { answerBlock, ctaButtons, faqBlock, featureGrid, heroBlock, howWeStart, linkBand, projectsLikeThis, stageList, tableBlock } from '@/lib/blocks';
+import { answerBlock, ctaButtons, faqBlock, featureGrid, heroBlock, howWeStart, linkBand, placeBlock, projectsLikeThis, stageList, tableBlock } from '@/lib/blocks';
 
 export const GUIDE_PATH = 'start-a-business-in-kerala';
 
@@ -76,7 +76,7 @@ export const GUIDE_PAGE: PageData = {
         'Your chartered accountant or lawyer handles company registration, licences, tax filing and the project report a bank asks for with a loan. We are happy to work alongside them, and our report gives them a clear starting point.',
       ],
     }),
-    answerBlock({
+    placeBlock({
       id: 'where',
       eyebrow: 'Where we work',
       title: 'Based in Trivandrum,',
@@ -84,6 +84,12 @@ export const GUIDE_PAGE: PageData = {
       paragraphs: [
         'Our team is at Technopark, so a business in or near Trivandrum can meet us in person. For the rest of Kerala we work over calls, video and shared progress updates, and visit when the place itself matters, such as a shop layout, a site check or a video shoot. We agree each visit with you and include it in the quote.',
         'We also take on website, software, app and marketing projects from the rest of India, and work with clients abroad.',
+      ],
+      highlights: [
+        { icon: 'person', text: 'In person in Trivandrum' },
+        { icon: 'video', text: 'Calls and video across Kerala' },
+        { icon: 'visit', text: 'Visits agreed in the quote' },
+        { icon: 'globe', text: 'India and abroad' },
       ],
       link: { href: '/contact?interest=new-business#contact-form', label: 'Tell us where you are starting' },
     }),
@@ -116,12 +122,12 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         title: 'Figures that',
         accent: 'lead to a decision.',
         items: [
-          { title: 'Owner’s Dashboard', text: 'Sales, collections and pending payments for the day, on your phone or computer.', icon: 1 },
-          { title: 'Profit and Margin Checks', text: 'Which products, services or departments earn, and which ones only look busy.', icon: 9 },
-          { title: 'Stock Insight', text: 'What sells quickly, what never moves, and how much money is sitting on the shelf.', icon: 2 },
-          { title: 'Marketing Results', text: 'Where enquiries come from: Google, maps, social media, calls or the website form.', icon: 6 },
-          { title: 'Checks Before You Open', text: 'Local demand, nearby competitors and expected running costs, for a new idea or branch.', icon: 19, link: { href: '/services/feasibility', label: 'See feasibility reports', name: 'See feasibility reports, for new ideas and branches' } },
-          { title: 'Monthly Review', text: 'A short, plain summary of what changed, why, and what to try next.', icon: 4 },
+          { title: 'Owner’s Dashboard', text: 'Sales, collections and pending payments for the day, on your phone or computer.', icon: 1, art: 'ownerDashboard' },
+          { title: 'Profit and Margin Checks', text: 'Which products, services or departments earn, and which ones only look busy.', icon: 9, art: 'margins' },
+          { title: 'Stock Insight', text: 'What sells quickly, what never moves, and how much money is sitting on the shelf.', icon: 2, art: 'stockInsight' },
+          { title: 'Marketing Results', text: 'Where enquiries come from: Google, maps, social media, calls or the website form.', icon: 6, art: 'marketingSources' },
+          { title: 'Checks Before You Open', text: 'Local demand, nearby competitors and expected running costs, for a new idea or branch.', icon: 19, art: 'openChecks', link: { href: '/services/feasibility', label: 'See feasibility reports', name: 'See feasibility reports, for new ideas and branches' } },
+          { title: 'Monthly Review', text: 'A short, plain summary of what changed, why, and what to try next.', icon: 4, art: 'monthlyReview' },
         ],
       }),
       tableBlock({
@@ -147,8 +153,8 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Build the Screen', text: 'One dashboard first, then alerts and reports as you need them.' },
       ]),
       projectsLikeThis([
-        { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'The directors see the day’s revenue, how each department is doing and what is still to be collected, from the same software the staff use.', icon: 7, href: '/work/doctorverse' },
-        { title: 'Clinic Pharmacy, Thiruvananthapuram', text: 'New stock that hasn’t sold yet is shown separately from old stock that never moves, so the next purchase is easier to judge.', icon: 8, href: '/work/doctorverse' },
+        { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'The directors see the day’s revenue, how each department is doing and what is still to be collected, from the same software the staff use.', icon: 7, art: 'directorsFigures', href: '/work/doctorverse' },
+        { title: 'Clinic Pharmacy, Thiruvananthapuram', text: 'New stock that hasn’t sold yet is shown separately from old stock that never moves, so the next purchase is easier to judge.', icon: 8, art: 'pharmacyStock', href: '/work/doctorverse' },
       ]),
       guideBand,
       faqBlock([
@@ -177,12 +183,12 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         title: 'One monthly plan,',
         accent: 'every channel.',
         items: [
-          { title: 'Marketing Plan', text: 'Who you want to reach, what they search for, and what we will do each month.', icon: 19 },
-          { title: 'Google, Maps and AI Answers', text: 'Local SEO, a complete Google profile, and pages that search and AI tools can quote.', icon: 6, link: { href: '/services/search-ai-visibility', label: 'Search and AI visibility' } },
-          { title: 'Social Media', text: 'Instagram, Facebook and YouTube accounts looked after for you.', icon: 17, link: { href: '/services/social-media', label: 'Social media management' } },
-          { title: 'Videos and Design', text: 'Shoots, reels, AI-made videos, posters and flyers in your own brand.', icon: 10, link: { href: '/services/brand-video-content', label: 'Brand and video' } },
-          { title: 'Paid Promotion', text: 'Posts and offers promoted on Instagram and Facebook when there is a clear reason to spend.', icon: 1 },
-          { title: 'WhatsApp and Reviews', text: 'Quick replies, reminders and review requests, so an enquiry becomes a customer.', icon: 13, link: { href: '/services/customer-engagement', label: 'WhatsApp and engagement' } },
+          { title: 'Marketing Plan', text: 'Who you want to reach, what they search for, and what we will do each month.', icon: 19, art: 'marketingPlan' },
+          { title: 'Google, Maps and AI Answers', text: 'Local SEO, a complete Google profile, and pages that search and AI tools can quote.', icon: 6, art: 'mapsAndAi', link: { href: '/services/search-ai-visibility', label: 'Search and AI visibility' } },
+          { title: 'Social Media', text: 'Instagram, Facebook and YouTube accounts looked after for you.', icon: 17, art: 'socialMedia', link: { href: '/services/social-media', label: 'Social media management' } },
+          { title: 'Videos and Design', text: 'Shoots, reels, AI-made videos, posters and flyers in your own brand.', icon: 10, art: 'videoAndDesign', link: { href: '/services/brand-video-content', label: 'Brand and video' } },
+          { title: 'Paid Promotion', text: 'Posts and offers promoted on Instagram and Facebook when there is a clear reason to spend.', icon: 1, art: 'paidPromotion' },
+          { title: 'WhatsApp and Reviews', text: 'Quick replies, reminders and review requests, so an enquiry becomes a customer.', icon: 13, art: 'whatsappReviews', link: { href: '/services/customer-engagement', label: 'WhatsApp and engagement' } },
         ],
       }),
       tableBlock({
@@ -206,9 +212,9 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Run, Report, Adjust', text: 'You get a plain report each month and we change what isn’t working.' },
       ]),
       projectsLikeThis([
-        { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Website, Google profiles, monthly search work and social media for the clinic and its 24-hour pharmacy.', icon: 7, href: '/work/doctorverse' },
-        { title: 'Construction and Interiors Company, Kerala', text: 'New website and Google profile, with a monthly SEO and AI search plan from launch day.', icon: 15 },
-        { title: 'Architecture Studio, Kollam District', text: 'Story-led video shoots and a monthly plan of videos and posts across Instagram, Facebook and YouTube.', icon: 10 },
+        { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Website, Google profiles, monthly search work and social media for the clinic and its 24-hour pharmacy.', icon: 7, art: 'clinicMarketing', href: '/work/doctorverse' },
+        { title: 'Construction and Interiors Company, Kerala', text: 'New website and Google profile, with a monthly SEO and AI search plan from launch day.', icon: 15, art: 'buildersSite' },
+        { title: 'Architecture Studio, Kollam District', text: 'Story-led video shoots and a monthly plan of videos and posts across Instagram, Facebook and YouTube.', icon: 10, art: 'studioShoot' },
       ]),
       guideBand,
       faqBlock([
@@ -237,12 +243,12 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         title: 'Everything from the calendar',
         accent: 'to the report.',
         items: [
-          { title: 'Account Setup', text: 'Pages created or tidied up, with the right name, category, contact buttons and cover images.', icon: 16 },
-          { title: 'Monthly Calendar', text: 'Topics, festivals, offers and shoot days agreed before the month begins.', icon: 5 },
-          { title: 'Posts and Stories', text: 'Designed in your brand, written in Malayalam, English or both.', icon: 10 },
-          { title: 'Reels and Short Videos', text: 'Filmed at your place or made with AI tools, then edited and captioned.', icon: 23, link: { href: '/services/brand-video-content', label: 'Brand and video', name: 'See brand, video and content' } },
-          { title: 'Publishing', text: 'You approve each piece. We post it on the right day on every page.', icon: 4 },
-          { title: 'Monthly Report', text: 'What people watched, saved and asked about, and what we will change.', icon: 1 },
+          { title: 'Account Setup', text: 'Pages created or tidied up, with the right name, category, contact buttons and cover images.', icon: 16, art: 'accountSetup' },
+          { title: 'Monthly Calendar', text: 'Topics, festivals, offers and shoot days agreed before the month begins.', icon: 5, art: 'contentCalendar' },
+          { title: 'Posts and Stories', text: 'Designed in your brand, written in Malayalam, English or both.', icon: 10, art: 'postsStories' },
+          { title: 'Reels and Short Videos', text: 'Filmed at your place or made with AI tools, then edited and captioned.', icon: 23, art: 'shortVideos', link: { href: '/services/brand-video-content', label: 'Brand and video', name: 'See brand, video and content' } },
+          { title: 'Publishing', text: 'You approve each piece. We post it on the right day on every page.', icon: 4, art: 'publishing' },
+          { title: 'Monthly Report', text: 'What people watched, saved and asked about, and what we will change.', icon: 1, art: 'socialReport' },
         ],
       }),
       tableBlock({
@@ -267,9 +273,9 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Post and Improve', text: 'More of what people respond to, less of what they skip.' },
       ]),
       projectsLikeThis([
-        { title: 'Architecture Studio, Kollam District', text: 'A monthly plan of videos and posts across Instagram, Facebook and YouTube.', icon: 10 },
-        { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'Social media run alongside the clinic’s website, search work and software.', icon: 7, href: '/work/doctorverse' },
-        { title: 'Serviced Apartments Near Technopark', text: 'Instagram promotion and a property video shoot.', icon: 15, href: '/work/klp-residency' },
+        { title: 'Architecture Studio, Kollam District', text: 'A monthly plan of videos and posts across Instagram, Facebook and YouTube.', icon: 10, art: 'studioCalendar' },
+        { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'Social media run alongside the clinic’s website, search work and software.', icon: 7, art: 'clinicSocial', href: '/work/doctorverse' },
+        { title: 'Serviced Apartments Near Technopark', text: 'Instagram promotion and a property video shoot.', icon: 15, art: 'apartmentsPromo', href: '/work/klp-residency' },
       ]),
       guideBand,
       faqBlock([

@@ -1,6 +1,7 @@
 // Shared page blocks for data/pages.ts. Each one returns the same markup the current
 // pages use, so new pages pick up the existing design. Text is plain text, not HTML.
 import { BUILT_TO_ORDER } from './builtToOrder';
+import { CARD_ART, PROJECT_CARD_ART } from './cardArt';
 import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from './company';
 
 const escape = (text: string) =>
@@ -55,6 +56,7 @@ export function serviceCards(items: Array<{
 
 /** Drawings for feature cards, used in place of a sprite icon. Colours and hover motion (fa-*) and looping motion (an-*) are in globals.css. */
 const FEATURE_ART = {
+  ...CARD_ART,
   report: '<rect class="fa-paper" x="62" y="8" width="84" height="104" rx="8"/><path class="fa-line" d="M76 25h34M76 35h22"/><path class="fa-rule" d="M76 96h56"/><rect class="fa-soft an-bar" x="79" y="74" width="11" height="22" rx="2"/><rect class="fa-soft an-bar an-2" x="97" y="62" width="11" height="34" rx="2"/><rect class="fa-green an-bar an-3" x="115" y="50" width="11" height="46" rx="2"/><g class="fa-move fa-slide"><g class="an-scan"><path class="fa-handle" d="m173 93 16 16"/><circle class="fa-glass" cx="156" cy="76" r="23"/><path class="fa-green-line an-draw an-4" pathLength="1" d="m146 77 7 7 13-15"/></g></g>',
   layout: '<rect class="fa-paper" x="42" y="10" width="156" height="100" rx="8"/><path class="fa-soft" d="M50 10h54v44H42V18a8 8 0 0 1 8-8zM138 66h60v36a8 8 0 0 1-8 8h-52z"/><path class="fa-line" d="M104 10v44H84M62 54H42M138 110V88M138 72v-6h60M138 10v26"/><rect class="fa-blue" x="56" y="23" width="22" height="10" rx="3"/><rect class="fa-blue" x="164" y="86" width="22" height="10" rx="3"/><path class="fa-flow an-flow" d="M73 48v18a14 14 0 0 0 14 14h62"/><path class="fa-green-line an-nudge" d="m146 73 7 7-7 7"/><g class="fa-move fa-slide"><circle class="fa-green an-pop" cx="168" cy="38" r="8"/></g>',
   approvals: '<rect class="fa-soft" x="80" y="16" width="88" height="98" rx="8"/><rect class="fa-paper" x="70" y="10" width="88" height="100" rx="8"/><rect class="fa-blue" x="96" y="4" width="36" height="13" rx="5"/><path class="fa-green-line an-draw" pathLength="1" d="m82 35 5 5 9-10"/><path class="fa-green-line an-draw an-2" pathLength="1" d="m82 58 5 5 9-10"/><path class="fa-line" d="M106 36h36M106 59h28"/><rect class="fa-box" x="82" y="75" width="14" height="14" rx="3"/><path class="fa-rule" d="M106 82h18"/><g class="fa-move fa-lift"><g class="an-pop an-4"><path class="fa-blue" d="m147 98-6 20 15-6 15 6-6-20z"/><circle class="fa-green fa-ring" cx="156" cy="86" r="19"/><path class="fa-tick" d="m147 87 6 6 12-13"/></g></g>',
@@ -63,12 +65,19 @@ const FEATURE_ART = {
   roadmap: '<path class="fa-road" d="M36 98h46a18 18 0 0 0 18-18v-4a18 18 0 0 1 18-18h22a18 18 0 0 0 18-18v0a14 14 0 0 1 14-14h30"/><path class="fa-dash" d="M36 98h46a18 18 0 0 0 18-18v-4a18 18 0 0 1 18-18h22a18 18 0 0 0 18-18v0a14 14 0 0 1 14-14h30"/><path class="fa-trace an-trace" pathLength="1" d="M36 98h46a18 18 0 0 0 18-18v-4a18 18 0 0 1 18-18h22a18 18 0 0 0 18-18v0a14 14 0 0 1 14-14h14"/><circle class="fa-stop an-pop" cx="58" cy="98" r="9"/><circle class="fa-stop an-pop an-3" cx="129" cy="58" r="9"/><g class="fa-move fa-lift"><path class="fa-line" d="M186 26V-2"/><path class="fa-green an-wave" d="M186-3h26l-7 8 7 8h-26z"/></g><circle class="fa-stop an-pop an-5" cx="186" cy="26" r="9"/><path class="fa-line" d="M48 76h20M119 36h20"/><path class="fa-rule" d="M48 66h14M119 26h14M176 48h20M176 58h12"/>',
 };
 
+type FeatureArt = keyof typeof FEATURE_ART;
+
+/** Top of a feature or product card: the drawing when it has one, otherwise the sprite icon. */
+export function cardMedia(art: FeatureArt | undefined, iconIndex: number, tint: number) {
+  return `<div class="ss-feature-media sp-tint-${tint}">${art ? `<svg class="ss-feature-art" viewBox="0 -6 240 132" fill="none" aria-hidden="true">${FEATURE_ART[art]}</svg>` : `<span class="ss-feature-icon">${icon(iconIndex)}</span>`}</div>`;
+}
+
 export interface Feature {
   title: string;
   text: string;
   icon: number;
   /** Optional drawing shown instead of the icon. */
-  art?: keyof typeof FEATURE_ART;
+  art?: FeatureArt;
   /** Optional link; name is the accessible name when the label alone is not clear. */
   link?: { href: string; label: string; name?: string };
 }
@@ -76,7 +85,7 @@ export interface Feature {
 /** Grid of icon tiles: service capabilities, product features, sectors. */
 export function featureGrid({ items, grey, ...heading }: Heading & { items: Feature[]; grey?: boolean }) {
   const tiles = items.map((item, index) =>
-    `<article class="ss-feature"><div class="ss-feature-media sp-tint-${(index % 5) + 1}">${item.art ? `<svg class="ss-feature-art" viewBox="0 -6 240 132" fill="none" aria-hidden="true">${FEATURE_ART[item.art]}</svg>` : `<span class="ss-feature-icon">${icon(item.icon)}</span>`}</div><div class="ss-feature-body"><h3>${escape(item.title)}</h3><p>${escape(item.text)}</p>${item.link ? `<a class="sp-explore" href="${item.link.href}"${item.link.name ? ` aria-label="${escape(item.link.name)}"` : ''}><span>${escape(item.link.label)}</span>${arrow}</a>` : ''}</div></article>`);
+    `<article class="ss-feature">${cardMedia(item.art, item.icon, (index % 5) + 1)}<div class="ss-feature-body"><h3>${escape(item.title)}</h3><p>${escape(item.text)}</p>${item.link ? `<a class="sp-explore" href="${item.link.href}"${item.link.name ? ` aria-label="${escape(item.link.name)}"` : ''}><span>${escape(item.link.label)}</span>${arrow}</a>` : ''}</div></article>`);
   return `<section class="sp-what ss-features${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-feature-grid${items.length === 4 ? ' ss-feature-grid-4' : ''}">${tiles.join('')}</div></div></section>`;
 }
 
@@ -94,6 +103,7 @@ const LINKED_CASE_STUDIES = new Set(['/work/doctorverse', '/work/klp-residency',
  * pa-* colours and the pl-* story loop (one 9 second timeline per drawing) are in globals.css.
  * Letters are drawn as lines, not text, so they stay out of site search and llms-full.txt. */
 const PROJECT_ART = {
+  ...PROJECT_CARD_ART,
   vehicleCentre: '<path class="fa-line" d="M10 158h500"/><rect class="fa-paper" x="26" y="58" width="188" height="100" rx="4"/><rect class="fa-soft" x="38" y="80" width="78" height="78" rx="4"/><rect class="fa-soft" x="126" y="80" width="78" height="78" rx="4"/><rect class="fa-blue" x="16" y="42" width="208" height="22" rx="7"/><rect class="fa-green" x="30" y="50" width="46" height="6" rx="3"/><path class="fa-line" d="M52 80v7h50v-7"/><path class="fa-flow pl-water" d="M58 93v17M68 93v14M77 93v13M87 93v14M96 93v17"/><path class="fa-paper" d="m57 126 5-13a5 5 0 0 1 5-3h20a5 5 0 0 1 5 3l5 13a5 5 0 0 1 3 5v17H54v-17a5 5 0 0 1 3-5z"/><path class="fa-line" d="M57 126h40M58 148v7M96 148v7M71 139h12"/><circle class="fa-green" cx="62" cy="136" r="3.5"/><circle class="fa-green" cx="92" cy="136" r="3.5"/><path class="fa-line" d="M165 134v24"/><g class="fa-move fa-lift"><rect class="fa-blue" x="146" y="94" width="38" height="42" rx="9"/><path class="pa-white" d="M159 126v-22h8a7 7 0 0 1 0 14h-8"/></g><path class="fa-line" d="M244 158V66"/><rect class="fa-paper" x="235" y="118" width="18" height="40" rx="4"/><path class="pa-arm pl-gate" d="M244 126h66"/><path class="fa-glass" d="M236 52h26a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-26z"/><g class="pl-beam"><path class="fa-flow pl-water" d="M274 68l58 60"/></g><g class="fa-move pa-roll"><g class="pl-car"><path class="fa-paper" d="M322 148v-14a9 9 0 0 1 8-9l17-3 14-17a9 9 0 0 1 7-3h29a10 10 0 0 1 8 4l12 16 7 3a8 8 0 0 1 5 7v16z"/><path class="fa-soft" d="m355 122 11-12h13v12zM386 122v-12h11l9 12z"/><path class="fa-line" d="M383 127v14M389 131h7"/><g class="pl-wheel"><circle class="fa-stop" cx="347" cy="148" r="10"/><path class="pa-spoke" d="M347 143v10M342 148h10"/></g><g class="pl-wheel"><circle class="fa-stop" cx="405" cy="148" r="10"/><path class="pa-spoke" d="M405 143v10M400 148h10"/></g><path class="fa-green-line" d="M324 134h6"/></g></g><g class="fa-move fa-lift"><g class="pl-plate"><rect class="fa-paper" x="306" y="36" width="104" height="36" rx="8"/><path class="pa-ink" d="M325 47v14M334 47l-8 7 8 7M341 47v14h8M361 50l4-3v14M381 47c-6 2-8 6-8 10a4.5 4.5 0 1 0 4.5-4.5"/><g class="pl-ok"><circle class="fa-green fa-ring" cx="408" cy="38" r="13"/><path class="fa-tick" d="m402 38 4 4 8-8"/></g></g></g><path class="fa-line" d="M474 158V88M460 136h28"/><g class="pl-sway"><path class="fa-green" d="M440 96a34 30 0 0 1 68 0z"/><path class="fa-paper" d="M463 96c0-12 4-22 11-30 7 8 11 18 11 30z"/></g><path class="fa-line" d="M452 158v-12h-8v-10M496 158v-12h8v-10"/>',
   softwareReview: '<path class="fa-soft" d="M20 158V92h26v66zM52 158V60l14-12 14 12v98zM86 158V80h30v78zM404 158V74h28v84zM438 158V64h6V46h5V22h3v24h5v18h6v94zM470 158v-58h30v58z"/><path class="fa-line" d="M10 158h500"/><path class="fa-line" d="M206 136v20M178 158h56"/><rect class="fa-paper" x="104" y="26" width="204" height="112" rx="9"/><path class="fa-soft" d="M113 26h186a9 9 0 0 1 9 9v11H104V35a9 9 0 0 1 9-9z"/><path class="fa-line" d="M104 46h204M116 36h.1M126 36h.1M136 36h.1"/><rect class="fa-blue" x="118" y="58" width="74" height="34" rx="5"/><path class="pa-white" d="m144 68-7 7 7 7M166 68l7 7-7 7M158 65l-6 20"/><path class="fa-line" d="M204 62h88"/><path class="fa-rule" d="M204 75h64M204 88h76"/><rect class="fa-soft" x="118" y="102" width="34" height="24" rx="5"/><rect class="fa-soft" x="160" y="102" width="34" height="24" rx="5"/><rect class="fa-soft" x="202" y="102" width="34" height="24" rx="5"/><path class="fa-line pl-bar" d="M128 119v-7"/><path class="fa-line pl-bar pl-2" d="M135 119v-11"/><path class="fa-line pl-bar pl-3" d="M142 119v-9"/><path class="fa-line pl-turn" d="M168 114h18M177 105v18"/><path class="fa-green-line" d="m212 114 5 5 9-10"/><g class="pl-scan"><rect class="pa-glow" x="82" y="48" width="24" height="88"/><path class="fa-green-line" d="M106 49v86"/></g><g class="fa-move fa-slide"><g class="pl-list"><rect class="fa-paper" x="258" y="60" width="146" height="98" rx="9"/><g class="pl-row"><circle class="fa-green" cx="279" cy="82" r="9"/><path class="pa-num" d="m277 79 2.5-2v10"/><path class="pa-bar pa-bar-g" d="M299 82h64"/><rect class="fa-box" x="377" y="75" width="14" height="14" rx="3"/></g><path class="fa-green-line pl-tick" pathLength="1" d="m379 81 5 5 9-11"/><g class="pl-row pl-2"><circle class="fa-blue" cx="279" cy="109" r="9"/><path class="pa-num" d="M276 106a3 3 0 0 1 6 0c0 2-6 5-6 7h6"/><path class="pa-bar pa-bar-b" d="M299 109h46"/><rect class="fa-box" x="377" y="102" width="14" height="14" rx="3"/></g><path class="fa-green-line pl-tick pl-2" pathLength="1" d="m379 108 5 5 9-11"/><g class="pl-row pl-3"><circle class="pa-mid" cx="279" cy="136" r="9"/><path class="pa-num" d="M276 131h6l-3.5 4a3 3 0 1 1-2.5 5"/><path class="pa-bar" d="M299 136h28"/><rect class="fa-box" x="377" y="129" width="14" height="14" rx="3"/></g><path class="fa-green-line pl-tick pl-3" pathLength="1" d="m379 135 5 5 9-11"/></g></g><g class="pl-done"><circle class="fa-green fa-ring" cx="104" cy="28" r="14"/><path class="fa-tick" d="m97 28 5 5 9-10"/></g>',
 };
@@ -158,8 +168,8 @@ export function whatsappContact() {
 }
 
 /** Product introduction beside a panel with the product's name. */
-export function productIntro({ lead, actions, name, icon: iconIndex, ...heading }: Heading & { lead: string; actions: string; name: string; icon: number }) {
-  return `<section class="sp-what ss-split-sec" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack"><div class="ss-split"><div class="ss-split-copy">${head(heading).replace(/<\/div>$/, `<p class="ss-lead">${escape(lead)}</p></div>`)}${actions}</div><div class="ss-feature ss-product-panel"><div class="ss-feature-media sp-tint-1"><span class="ss-feature-icon">${icon(iconIndex)}</span></div><div class="ss-feature-body"><p class="ss-product-name">${escape(name)}</p></div></div></div></div></section>`;
+export function productIntro({ lead, actions, name, icon: iconIndex, art, ...heading }: Heading & { lead: string; actions: string; name: string; icon: number; art?: FeatureArt }) {
+  return `<section class="sp-what ss-split-sec" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack"><div class="ss-split"><div class="ss-split-copy">${head(heading).replace(/<\/div>$/, `<p class="ss-lead">${escape(lead)}</p></div>`)}${actions}</div><div class="ss-feature ss-product-panel">${cardMedia(art, iconIndex, 1)}<div class="ss-feature-body"><p class="ss-product-name">${escape(name)}</p></div></div></div></div></section>`;
 }
 
 /** Where the product is in use, with the case study link once that client is in LINKED_CASE_STUDIES. */
@@ -177,10 +187,12 @@ export function demoChecklist(heading: Heading, points: Array<{ title: string; t
 /** Finished products offer a demo; software built to order starts with a conversation. */
 const productAction = (path: string) => (BUILT_TO_ORDER.includes(path) ? 'Talk to us' : 'Book a demo');
 
+export interface ProductCard { path: string; title: string; kind?: string; text: string; icon: number; art?: FeatureArt }
+
 /** Product cards on the Products hub, one group per call. */
-export function productCards({ grey, ...heading }: Heading & { grey?: boolean }, products: Array<{ path: string; title: string; kind?: string; text: string; icon: number }>) {
-  const cards = products.map(({ path, title, kind, text, icon: iconIndex }, index) =>
-    `<article class="ss-feature ss-product"><div class="ss-feature-media sp-tint-${(index % 5) + 1}"><span class="ss-feature-icon">${icon(iconIndex)}</span></div><div class="ss-feature-body"><h3 class="ss-product-title">${escape(title)}</h3>${kind ? `<p class="ss-product-line">${escape(kind)}</p>` : ''}<p class="ss-product-text">${escape(text)}</p><div class="ss-product-actions">${ctaButtons({ label: productAction(path), href: `/contact?interest=${path.split('/')[1]}#contact-form` })}<a class="sp-explore" href="/${path}" >Explore ${escape(title)}${arrow}</a></div></div></article>`);
+export function productCards({ grey, ...heading }: Heading & { grey?: boolean }, products: ProductCard[]) {
+  const cards = products.map(({ path, title, kind, text, icon: iconIndex, art }, index) =>
+    `<article class="ss-feature ss-product">${cardMedia(art, iconIndex, (index % 5) + 1)}<div class="ss-feature-body"><h3 class="ss-product-title">${escape(title)}</h3>${kind ? `<p class="ss-product-line">${escape(kind)}</p>` : ''}<p class="ss-product-text">${escape(text)}</p><div class="ss-product-actions">${ctaButtons({ label: productAction(path), href: `/contact?interest=${path.split('/')[1]}#contact-form` })}<a class="sp-explore" href="/${path}" >Explore ${escape(title)}${arrow}</a></div></div></article>`);
   return `<section class="sp-what ss-products${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-product-grid ss-product-grid-${cards.length}">${cards.join('')}</div></div></section>`;
 }
 
@@ -263,6 +275,60 @@ export function answerBlock({ paragraphs, points, link, grey, ...heading }: Head
   const list = points ? `<ul class="ss-points">${points.map((point) => `<li>${escape(point)}</li>`).join('')}</ul>` : '';
   const more = link ? `<a class="ss-all" href="${link.href}">${escape(link.label)}${arrow}</a>` : '';
   return `<section class="sp-what ss-answer${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack"><div class="ss-split ss-careers">${head(heading)}<div class="ss-split-copy">${paragraphs.map((text) => `<p class="ss-lead">${escape(text)}</p>`).join('')}${list}${more}</div></div></div></section>`;
+}
+
+/** Map for placeBlock, on a 640 by 660 grid. The outline is simplified from Natural Earth (public domain) and
+ * the points sit at each district's main town. left: the name goes on the sea side of its point. */
+const KERALA_OUTLINE = 'M185 41Q179 36 168 33Q157 30 156 33Q155 37 167 62Q179 88 186 105Q193 123 199 126Q204 128 209 137Q213 145 217 147Q220 149 227 156Q234 164 241 180Q248 195 252 198Q256 201 259 207Q262 212 269 230Q276 247 282 269Q288 291 301 318Q313 346 324 381Q334 417 336 438Q339 459 342 470Q345 481 357 508Q369 536 376 542Q382 548 405 577Q427 607 434 612Q440 617 443 617Q446 617 455 601Q464 586 458 578Q452 571 452 567Q452 563 456 554Q460 545 457 540Q453 535 452 530Q451 525 454 520Q458 515 463 499Q468 484 474 472Q480 461 476 455Q473 448 466 448Q460 448 457 445Q454 441 456 431Q459 421 458 415Q457 408 459 403Q461 398 460 390Q458 382 461 374Q464 367 461 360Q459 354 457 351Q455 347 452 347Q450 346 436 354Q422 361 415 356Q408 351 406 342Q403 333 404 321Q405 310 408 306Q412 301 412 295Q413 288 409 282Q405 277 398 272Q391 267 391 264Q390 261 393 257Q395 252 391 243Q387 234 378 232Q369 231 368 228Q366 225 366 220Q367 215 364 212Q362 209 349 202Q336 194 336 190Q336 186 343 179Q350 173 349 168Q348 163 343 161Q337 160 334 157Q331 153 322 148Q312 143 309 139Q306 134 299 135Q293 137 283 134Q274 132 270 125Q266 119 252 113Q239 106 229 96Q219 86 216 81Q214 76 214 72Q213 67 208 64Q204 60 202 54Q200 48 195 47Q190 46 185 41z';
+const KERALA_BASE = { x: 412, y: 582 };
+const KERALA_DISTRICTS: Array<{ name: string; x: number; y: number; left?: boolean }> = [
+  { name: 'Kollam', x: 377, y: 538, left: true },
+  { name: 'Pathanamthitta', x: 400, y: 489 },
+  { name: 'Alappuzha', x: 345, y: 462, left: true },
+  { name: 'Kottayam', x: 369, y: 442 },
+  { name: 'Idukki', x: 420, y: 411 },
+  { name: 'Ernakulam', x: 334, y: 394, left: true },
+  { name: 'Thrissur', x: 322, y: 322, left: true },
+  { name: 'Palakkad', x: 382, y: 289 },
+  { name: 'Malappuram', x: 309, y: 254 },
+  { name: 'Kozhikode', x: 274, y: 227, left: true },
+  { name: 'Wayanad', x: 308, y: 179 },
+  { name: 'Kannur', x: 219, y: 143, left: true },
+  { name: 'Kasaragod', x: 173, y: 62, left: true },
+];
+
+function keralaMap() {
+  const { x: baseX, y: baseY } = KERALA_BASE;
+  const spot = (x: number, y: number) => `left:${((x / 640) * 100).toFixed(2)}%;top:${((y / 660) * 100).toFixed(2)}%`;
+  // Each line bends inland, so the coast and the names on it stay clear.
+  const routes = KERALA_DISTRICTS.map(({ x, y }) => {
+    const bend = (baseY - y) * 0.16;
+    return `M${baseX} ${baseY}Q${Math.round((baseX + x) / 2 + bend)} ${Math.round((baseY + y) / 2 - bend * 0.4)} ${x} ${y}`;
+  });
+  const lines = routes.map((d, index) => `<path class="wm-line" pathLength="1" style="--i:${index}" d="${d}"/>`).join('');
+  const signals = routes.map((d, index) => `<path class="wm-signal" pathLength="1" style="--i:${index}" d="${d}"/>`).join('');
+  const dots = KERALA_DISTRICTS.map(({ x, y }, index) => `<circle class="wm-dot" style="--i:${index}" cx="${x}" cy="${y}" r="5.5"/>`).join('');
+  // Names come from an attribute, so they keep a readable size on phones and stay out of the page text.
+  const names = KERALA_DISTRICTS.map(({ name, x, y, left }) => `<span class="wm-name${left ? ' wm-left' : ''}" data-name="${name}" style="${spot(x, y)}"></span>`).join('');
+  return `<figure class="wm-map"><div class="wm-canvas" role="img" aria-label="Map of Kerala with our team at Technopark in Trivandrum, linked to every other district, the rest of India and clients abroad"><svg viewBox="0 0 640 660" fill="none" aria-hidden="true"><defs><linearGradient id="wm-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8fbd"/><stop offset="1" stop-color="#11618d"/></linearGradient></defs><path class="wm-shore" d="${KERALA_OUTLINE}"/><path class="wm-land" d="${KERALA_OUTLINE}"/><path class="wm-far" d="M${baseX} ${baseY}C540 520 590 340 566 146"/><path class="wm-far" d="M${baseX} ${baseY}C350 652 140 660 82 446"/><path class="wm-tip" d="m557 157 8-13 11 11M79 460l2-16 13 9"/>${lines}${signals}${dots}<circle class="wm-ping" cx="${baseX}" cy="${baseY}" r="13"/><circle class="wm-ping wm-ping-2" cx="${baseX}" cy="${baseY}" r="13"/><circle class="wm-halo" cx="${baseX}" cy="${baseY}" r="20"/><path class="wm-pin" d="M${baseX} ${baseY + 3}c-13-15-20-25-20-35a20 20 0 0 1 40 0c0 10-7 20-20 35z"/><circle class="wm-eye" cx="${baseX}" cy="${baseY - 32}" r="7.5"/></svg>${names}<span class="wm-name wm-region" data-name="Rest of India" style="${spot(566, 122)}"></span><span class="wm-name wm-region" data-name="Abroad" style="${spot(82, 424)}"></span><span class="wm-name wm-base" data-name="Technopark, Trivandrum" style="${spot(baseX, baseY)}"></span></div></figure>`;
+}
+
+const PLACE_ICONS = {
+  person: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path class="wm-g" d="m16 11.5 2 2 3.5-4"/>',
+  video: '<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path class="wm-g" d="m15.5 11 6-3.5v9l-6-3.5"/>',
+  visit: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/><path class="wm-g" d="m9 14.5 2.2 2.2 4-4.4"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path class="wm-g" d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/>',
+};
+
+/** "Where we work": the written answer and short highlights beside a map of Kerala. Motion is in globals.css (wm-*). */
+export function placeBlock({ paragraphs, highlights, link, ...heading }: Heading & {
+  paragraphs: string[];
+  highlights: Array<{ icon: keyof typeof PLACE_ICONS; text: string }>;
+  link: { href: string; label: string };
+}) {
+  const list = highlights.map(({ icon: name, text }) =>
+    `<li><i class="wm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PLACE_ICONS[name]}</svg></i>${escape(text)}</li>`).join('');
+  return `<section class="sp-what ss-answer wm-block" aria-labelledby="${heading.id}"><div class="sp-wrap wm-grid"><div class="wm-copy">${head(heading)}<div class="wm-text">${paragraphs.map((text) => `<p class="ss-lead">${escape(text)}</p>`).join('')}</div><ul class="wm-points">${list}</ul><a class="sp-cta-btn" href="${link.href}">${escape(link.label)}</a></div>${keralaMap()}</div></section>`;
 }
 
 export interface TableCell {

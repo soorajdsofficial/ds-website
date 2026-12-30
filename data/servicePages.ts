@@ -21,12 +21,12 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       featureGrid({
         ...TILES,
         items: [
-          { title: 'Business Listings', text: 'Make your business details easier to find and keep important information consistent.', icon: 15 },
-          { title: 'AI Search Visibility', text: 'Shape what AI assistants say about your business, with clear pages and facts they can quote.', icon: 23 },
-          { title: 'Local SEO & Maps', text: 'Improve how your business appears in local search results and map listings when nearby customers look for your services.', icon: 6 },
-          { title: 'Reviews and Reputation', text: 'Ask happy customers for reviews at the right moment, and reply to every review on time.', icon: 13 },
-          { title: 'Digital Audit', text: 'Start with a review of your website, business listings and search presence.', icon: 9 },
-          { title: 'Monthly Growth Reports', text: 'A plain report each month: where you appear, what changed, and what we do next.', icon: 1 },
+          { title: 'Business Listings', text: 'Make your business details easier to find and keep important information consistent.', icon: 15, art: 'listings' },
+          { title: 'AI Search Visibility', text: 'Shape what AI assistants say about your business, with clear pages and facts they can quote.', icon: 23, art: 'aiSearch' },
+          { title: 'Local SEO & Maps', text: 'Improve how your business appears in local search results and map listings when nearby customers look for your services.', icon: 6, art: 'localMaps' },
+          { title: 'Reviews and Reputation', text: 'Ask happy customers for reviews at the right moment, and reply to every review on time.', icon: 13, art: 'reviews' },
+          { title: 'Digital Audit', text: 'Start with a review of your website, business listings and search presence.', icon: 9, art: 'audit' },
+          { title: 'Monthly Growth Reports', text: 'A plain report each month: where you appear, what changed, and what we do next.', icon: 1, art: 'growthReport' },
         ],
       }),
       howWeStart([
@@ -35,9 +35,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Grow Every Month', text: 'Pages, posts and reviews that keep you ahead of nearby competitors.' },
       ]),
       projectsLikeThis([
-        { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Website, Google profiles for the clinic and its 24-hour pharmacy, and monthly search work for local searches such as “dermatologist near me”.', icon: 7, href: '/work/doctorverse' },
-        { title: 'Construction and Interiors Company, Kerala', text: 'New website and Google profile, with a monthly SEO and AI search plan from launch day.', icon: 15 },
-        { title: 'Architecture Studio, Kollam District', text: 'Website restructured so AI assistants describe the studio and its work correctly.', icon: 10 },
+        { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Website, Google profiles for the clinic and its 24-hour pharmacy, and monthly search work for local searches such as “dermatologist near me”.', icon: 7, art: 'clinicSearch', href: '/work/doctorverse' },
+        { title: 'Construction and Interiors Company, Kerala', text: 'New website and Google profile, with a monthly SEO and AI search plan from launch day.', icon: 15, art: 'buildersSite' },
+        { title: 'Architecture Studio, Kollam District', text: 'Website restructured so AI assistants describe the studio and its work correctly.', icon: 10, art: 'architectAi' },
       ]),
       faqBlock([
         { question: 'What is AI search visibility, or AEO and GEO?', answer: 'AI search visibility means making sure assistants like ChatGPT, Gemini and Google’s AI answers describe your business correctly and recommend it. AEO (answer engine optimisation) and GEO (generative engine optimisation) are the methods. Docking Station Technologies writes clear pages, FAQs and structured data that these assistants can read and quote.' },
@@ -62,12 +62,12 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       featureGrid({
         ...TILES,
         items: [
-          { title: 'Logo and Brand Kit', text: 'A logo, colours and templates that look the same on your board, website and posts.', icon: 10 },
-          { title: 'Video Shoots', text: 'On-site shoots with a story script, for your space, your team and your work.', icon: 12 },
-          { title: 'AI-Made Videos', text: 'Quick, polished videos for offers and explainers, without a full shoot.', icon: 23 },
-          { title: 'Reels and Social Posts', text: 'A monthly plan of reels and posts for Instagram, Facebook and YouTube.', icon: 5 },
-          { title: 'Malayalam and English', text: 'Voiceovers and captions in the language your customers speak.', icon: 18 },
-          { title: 'Print and Display Design', text: 'Flyers, boards, brochures and frontage designs that match your brand.', icon: 14 },
+          { title: 'Logo and Brand Kit', text: 'A logo, colours and templates that look the same on your board, website and posts.', icon: 10, art: 'brandKit' },
+          { title: 'Video Shoots', text: 'On-site shoots with a story script, for your space, your team and your work.', icon: 12, art: 'videoShoot' },
+          { title: 'AI-Made Videos', text: 'Quick, polished videos for offers and explainers, without a full shoot.', icon: 23, art: 'aiVideo' },
+          { title: 'Reels and Social Posts', text: 'A monthly plan of reels and posts for Instagram, Facebook and YouTube.', icon: 5, art: 'reels' },
+          { title: 'Malayalam and English', text: 'Voiceovers and captions in the language your customers speak.', icon: 18, art: 'twoLanguages' },
+          { title: 'Print and Display Design', text: 'Flyers, boards, brochures and frontage designs that match your brand.', icon: 14, art: 'printDesign' },
         ],
       }),
       howWeStart([
@@ -76,10 +76,10 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Create and Post', text: 'You approve each piece, we publish and report what worked.' },
       ]),
       projectsLikeThis([
-        { title: 'Architecture Studio, Kollam District', text: 'Story-led video shoots and a monthly plan of videos and posts across Instagram, Facebook and YouTube.', icon: 10 },
-        { title: 'Serviced Apartments Near Technopark', text: 'Instagram promotion, a property video shoot and a new frontage.', icon: 15, href: '/work/klp-residency' },
-        { title: 'New Optical Shop, Kerala', text: 'Logo, full brand kit and website ahead of opening day.', icon: 9 },
-        { title: 'Clinic Team, Thiruvananthapuram', text: 'Short Malayalam training videos so every role could learn the new clinic software.', icon: 7 },
+        { title: 'Architecture Studio, Kollam District', text: 'Story-led video shoots and a monthly plan of videos and posts across Instagram, Facebook and YouTube.', icon: 10, art: 'studioShoot' },
+        { title: 'Serviced Apartments Near Technopark', text: 'Instagram promotion, a property video shoot and a new frontage.', icon: 15, art: 'apartmentsPromo', href: '/work/klp-residency' },
+        { title: 'New Optical Shop, Kerala', text: 'Logo, full brand kit and website ahead of opening day.', icon: 9, art: 'opticalLaunch' },
+        { title: 'Clinic Team, Thiruvananthapuram', text: 'Short Malayalam training videos so every role could learn the new clinic software.', icon: 7, art: 'trainingVideos' },
       ]),
       faqBlock([
         { question: 'Does Docking Station shoot videos on location?', answer: 'Yes. Docking Station Technologies plans and shoots videos at your clinic, shop, studio or property, with a story script agreed in advance. We handle filming, editing, music, captions and voiceovers in Malayalam or English, so the finished video is ready to post.' },
@@ -103,12 +103,12 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       featureGrid({
         ...TILES,
         items: [
-          { title: 'Company Websites', text: 'Explain your business through a clear page structure, purposeful content and direct enquiry paths.', icon: 15 },
-          { title: 'Multi-Location Websites', text: 'Connect branches in one website, with dedicated location information and navigation.', icon: 6 },
-          { title: 'Multilingual Websites', text: 'Structure content for different languages and audiences without losing consistency.', icon: 18 },
-          { title: 'Customer Portals', text: 'Plan secure access to the information and workflows customers need.', icon: 16 },
-          { title: 'Partner & Vendor Portals', text: 'Give distributors, suppliers or partners a dedicated space for orders, documents and status updates.', icon: 17 },
-          { title: 'Fast, Mobile-First and AI-Ready', text: 'Pages that load quickly on a phone and are clear enough for search engines and AI assistants to read and quote.', icon: 23 },
+          { title: 'Company Websites', text: 'Explain your business through a clear page structure, purposeful content and direct enquiry paths.', icon: 15, art: 'companySite' },
+          { title: 'Multi-Location Websites', text: 'Connect branches in one website, with dedicated location information and navigation.', icon: 6, art: 'multiLocation' },
+          { title: 'Multilingual Websites', text: 'Structure content for different languages and audiences without losing consistency.', icon: 18, art: 'multilingual' },
+          { title: 'Customer Portals', text: 'Plan secure access to the information and workflows customers need.', icon: 16, art: 'customerPortal' },
+          { title: 'Partner & Vendor Portals', text: 'Give distributors, suppliers or partners a dedicated space for orders, documents and status updates.', icon: 17, art: 'partnerPortal' },
+          { title: 'Fast, Mobile-First and AI-Ready', text: 'Pages that load quickly on a phone and are clear enough for search engines and AI assistants to read and quote.', icon: 23, art: 'fastMobile' },
         ],
       }),
       tableBlock({
@@ -133,9 +133,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Build, Launch and Look After It', text: 'With updates whenever you need them.' },
       ]),
       projectsLikeThis([
-        { title: 'Hardware Showroom, Varkala', text: 'An English and Malayalam catalogue where customers browse by brand, build a quote list or send their own materials list on WhatsApp.', icon: 0, href: '/work/city-hardwares' },
-        { title: 'Gold Loan Company, Kerala', text: 'The day’s gold rate, a loan calculator and a branch finder.', icon: 1, href: '/work/klp-finance' },
-        { title: 'Serviced Apartments and Homestay, Thiruvananthapuram', text: 'Separate pages for each stay, with enquiries by form, phone or WhatsApp.', icon: 15, href: '/work/klp-residency' },
+        { title: 'Hardware Showroom, Varkala', text: 'An English and Malayalam catalogue where customers browse by brand, build a quote list or send their own materials list on WhatsApp.', icon: 0, art: 'hardwareCatalogue', href: '/work/city-hardwares' },
+        { title: 'Gold Loan Company, Kerala', text: 'The day’s gold rate, a loan calculator and a branch finder.', icon: 1, art: 'goldLoanSite', href: '/work/klp-finance' },
+        { title: 'Serviced Apartments and Homestay, Thiruvananthapuram', text: 'Separate pages for each stay, with enquiries by form, phone or WhatsApp.', icon: 15, art: 'stayPages', href: '/work/klp-residency' },
       ]),
       guideBand,
       faqBlock([
@@ -162,12 +162,12 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       featureGrid({
         ...TILES,
         items: [
-          { title: 'Customer Apps', text: 'Booking, ordering, repeat purchases and updates in your customer’s pocket.', icon: 17 },
-          { title: 'Staff and Field Apps', text: 'Visits, checklists and billing on the go.', icon: 4 },
-          { title: 'Installable Web Apps', text: 'App-like tools that open from a phone’s home screen, without an app store.', icon: 2 },
-          { title: 'Connected to Your Systems', text: 'One database behind your app, website and office software.', icon: 22 },
-          { title: 'Notifications', text: 'Reminders and updates by push message, WhatsApp or email.', icon: 13 },
-          { title: 'Store Launch and Updates', text: 'We publish the app and keep it updated as phones and stores change.', icon: 3 },
+          { title: 'Customer Apps', text: 'Booking, ordering, repeat purchases and updates in your customer’s pocket.', icon: 17, art: 'customerApp' },
+          { title: 'Staff and Field Apps', text: 'Visits, checklists and billing on the go.', icon: 4, art: 'fieldApp' },
+          { title: 'Installable Web Apps', text: 'App-like tools that open from a phone’s home screen, without an app store.', icon: 2, art: 'webApp' },
+          { title: 'Connected to Your Systems', text: 'One database behind your app, website and office software.', icon: 22, art: 'connectedSystems' },
+          { title: 'Notifications', text: 'Reminders and updates by push message, WhatsApp or email.', icon: 13, art: 'notifications' },
+          { title: 'Store Launch and Updates', text: 'We publish the app and keep it updated as phones and stores change.', icon: 3, art: 'storeLaunch' },
         ],
       }),
       answerBlock({
@@ -187,8 +187,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Build, Test and Publish', text: 'Then keep it updated as phones change.' },
       ]),
       projectsLikeThis([
-        { title: 'Home Care Doctors, Thiruvananthapuram', text: 'A phone app the visiting doctor installs from the browser to see the visit, record care and bill on the spot.', icon: 7 },
-        { title: 'Healthcare Group, Kerala', text: 'A patient app connected to the clinic’s own system for bookings and records (in build).', icon: 5 },
+        { title: 'Home Care Doctors, Thiruvananthapuram', text: 'A phone app the visiting doctor installs from the browser to see the visit, record care and bill on the spot.', icon: 7, art: 'homeDoctorApp' },
+        { title: 'Healthcare Group, Kerala', text: 'A patient app connected to the clinic’s own system for bookings and records (in build).', icon: 5, art: 'patientApp' },
       ]),
       guideBand,
       faqBlock([
@@ -213,12 +213,12 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       featureGrid({
         ...TILES,
         items: [
-          { title: 'Appointment Booking', text: 'Help customers find the right service and request or book their next appointment.', icon: 5 },
-          { title: 'Reservations', text: 'Plan booking journeys for hospitality, stays and service businesses.', icon: 15 },
-          { title: 'Online Stores', text: 'Organise products and ordering around the way your customers shop.', icon: 2 },
-          { title: 'Service Ordering', text: 'Turn service information into a clear path from selection to enquiry or order.', icon: 0 },
-          { title: 'Payment & Checkout Flows', text: 'Make online payments, deposits and order confirmations simple and reliable for customers.', icon: 16 },
-          { title: 'Order & Slot Notifications', text: 'Send automatic booking confirmations, reminders and order status updates.', icon: 13 },
+          { title: 'Appointment Booking', text: 'Help customers find the right service and request or book their next appointment.', icon: 5, art: 'appointment' },
+          { title: 'Reservations', text: 'Plan booking journeys for hospitality, stays and service businesses.', icon: 15, art: 'reservations' },
+          { title: 'Online Stores', text: 'Organise products and ordering around the way your customers shop.', icon: 2, art: 'onlineStore' },
+          { title: 'Service Ordering', text: 'Turn service information into a clear path from selection to enquiry or order.', icon: 0, art: 'serviceOrdering' },
+          { title: 'Payment & Checkout Flows', text: 'Make online payments, deposits and order confirmations simple and reliable for customers.', icon: 16, art: 'checkout' },
+          { title: 'Order & Slot Notifications', text: 'Send automatic booking confirmations, reminders and order status updates.', icon: 13, art: 'orderAlerts' },
         ],
       }),
       howWeStart([
@@ -227,9 +227,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Connect It to Your Team', text: 'With confirmations on WhatsApp and the booking in your system.' },
       ]),
       projectsLikeThis([
-        { title: 'Print and Signage Studio, Attingal', text: 'An online storefront with hundreds of products, options and online payment, with WhatsApp afterwards for names, dates and photos.', icon: 10, href: '/work/drona' },
-        { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Patients book free slots from the website or WhatsApp straight into the clinic’s system.', icon: 7, href: '/work/doctorverse' },
-        { title: 'Driving School, Thiruvananthapuram', text: 'Learners compare courses and reserve a seat online before visiting.', icon: 5, href: '/work/medayil' },
+        { title: 'Print and Signage Studio, Attingal', text: 'An online storefront with hundreds of products, options and online payment, with WhatsApp afterwards for names, dates and photos.', icon: 10, art: 'printStorefront', href: '/work/drona' },
+        { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Patients book free slots from the website or WhatsApp straight into the clinic’s system.', icon: 7, art: 'clinicBooking', href: '/work/doctorverse' },
+        { title: 'Driving School, Thiruvananthapuram', text: 'Learners compare courses and reserve a seat online before visiting.', icon: 5, art: 'drivingSchool', href: '/work/medayil' },
       ]),
       faqBlock([
         { question: 'Can customers book and pay online on our website?', answer: 'Yes. Docking Station Technologies builds booking and checkout flows where customers pick a service, slot or product, pay online where it suits you, and get a confirmation straight away. You choose what needs full payment, a deposit, or payment at your counter.' },
@@ -253,17 +253,17 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       featureGrid({
         ...TILES,
         items: [
-          { title: 'WhatsApp on Your Own Number', text: 'Messages go out from your business number, not a stranger’s.', icon: 13 },
-          { title: 'Automatic Confirmations', text: 'Bookings, orders and quotes confirmed the moment they come in.', icon: 4 },
-          { title: 'Repeat Bookings', text: 'Remove unnecessary steps when existing customers return to book again.', icon: 5 },
-          { title: 'Reports and Documents', text: 'Send bills, reports and updates to customers in a tap.', icon: 14 },
-          { title: 'Feedback & Reviews', text: 'Collect customer feedback after a visit or order to improve service and build trust.', icon: 12 },
-          { title: 'Retention & Updates', text: 'Share timely service reminders, seasonal updates and helpful news with existing customers.', icon: 3 },
+          { title: 'WhatsApp on Your Own Number', text: 'Messages go out from your business number, not a stranger’s.', icon: 13, art: 'ownNumber' },
+          { title: 'Automatic Confirmations', text: 'Bookings, orders and quotes confirmed the moment they come in.', icon: 4, art: 'autoConfirm' },
+          { title: 'Repeat Bookings', text: 'Remove unnecessary steps when existing customers return to book again.', icon: 5, art: 'repeatBooking' },
+          { title: 'Reports and Documents', text: 'Send bills, reports and updates to customers in a tap.', icon: 14, art: 'sendReports' },
+          { title: 'Feedback & Reviews', text: 'Collect customer feedback after a visit or order to improve service and build trust.', icon: 12, art: 'feedback' },
+          { title: 'Retention & Updates', text: 'Share timely service reminders, seasonal updates and helpful news with existing customers.', icon: 3, art: 'retention' },
         ],
       }),
       projectsLikeThis([
-        { title: 'Multi-Speciality Clinic and Pharmacy, Thiruvananthapuram', text: 'WhatsApp and email updates to patients from the clinic’s and pharmacy’s own numbers, sent from the clinic software.', icon: 7, href: '/work/doctorverse' },
-        { title: 'Hardware Showroom, Varkala', text: 'Quote requests and materials lists arrive on WhatsApp, ready to price.', icon: 0, href: '/work/city-hardwares' },
+        { title: 'Multi-Speciality Clinic and Pharmacy, Thiruvananthapuram', text: 'WhatsApp and email updates to patients from the clinic’s and pharmacy’s own numbers, sent from the clinic software.', icon: 7, art: 'clinicMessages', href: '/work/doctorverse' },
+        { title: 'Hardware Showroom, Varkala', text: 'Quote requests and materials lists arrive on WhatsApp, ready to price.', icon: 0, art: 'hardwareQuotes', href: '/work/city-hardwares' },
       ]),
       faqBlock([
         { question: 'Can customer messages go out from our own WhatsApp number?', answer: 'Yes. Docking Station Technologies sets up WhatsApp on your own business number, so customers see your name and can reply to you directly. Confirmations, reminders and updates are sent from that number automatically, and your team can still chat with customers in the usual way.' },
@@ -287,12 +287,12 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       featureGrid({
         ...TILES,
         items: [
-          { title: 'Dashboards', text: 'Bring important business information into a view your team can use.', icon: 1 },
-          { title: 'Service and AMC Management', text: 'Track maintenance visits, turn findings into quotations, and turn accepted quotations into invoices automatically.', icon: 5 },
-          { title: 'Document Systems', text: 'Plan structured access and handling for business documents.', icon: 14 },
-          { title: 'Workflow Automation', text: 'Identify repeatable steps that software can simplify and connect.', icon: 3 },
-          { title: 'Inventory & Billing', text: 'Track stock, invoices and daily operations in one place without manual spreadsheets.', icon: 2 },
-          { title: 'System Integrations', text: 'Connect your website, forms and internal tools so data flows cleanly between teams.', icon: 20 },
+          { title: 'Dashboards', text: 'Bring important business information into a view your team can use.', icon: 1, art: 'dashboards' },
+          { title: 'Service and AMC Management', text: 'Track maintenance visits, turn findings into quotations, and turn accepted quotations into invoices automatically.', icon: 5, art: 'serviceAmc' },
+          { title: 'Document Systems', text: 'Plan structured access and handling for business documents.', icon: 14, art: 'documents' },
+          { title: 'Workflow Automation', text: 'Identify repeatable steps that software can simplify and connect.', icon: 3, art: 'workflow' },
+          { title: 'Inventory & Billing', text: 'Track stock, invoices and daily operations in one place without manual spreadsheets.', icon: 2, art: 'inventoryBilling' },
+          { title: 'System Integrations', text: 'Connect your website, forms and internal tools so data flows cleanly between teams.', icon: 20, art: 'integrations' },
         ],
       }),
       answerBlock({
@@ -322,8 +322,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Grow It With You', text: 'New features as the business changes.' },
       ]),
       projectsLikeThis([
-        { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'Nexus runs OP, pharmacy, laboratory and home care, with daily figures for the directors.', icon: 7, href: '/work/doctorverse' },
-        { title: 'Print and Signage Studio, Attingal', text: 'Billing with stock that reduces against the product master.', icon: 10, href: '/work/drona' },
+        { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'Nexus runs OP, pharmacy, laboratory and home care, with daily figures for the directors.', icon: 7, art: 'clinicNexus', href: '/work/doctorverse' },
+        { title: 'Print and Signage Studio, Attingal', text: 'Billing with stock that reduces against the product master.', icon: 10, art: 'printBilling', href: '/work/drona' },
       ]),
       guideBand,
       faqBlock([
