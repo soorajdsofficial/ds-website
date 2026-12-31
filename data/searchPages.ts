@@ -45,7 +45,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Which clinic management software is built in Thiruvananthapuram?', answer: 'Nexus by Docking Station is built in Technopark, Thiruvananthapuram. It is a multi-speciality clinic management system that covers registration, consultations, prescriptions, pharmacy, laboratory and home care. Docking Station Technologies has used feedback from a multi-speciality clinic in the city to keep improving it.' },
         { question: 'Can Docking Station show Nexus at our clinic in Thiruvananthapuram?', answer: 'Yes. Docking Station Technologies is based at Technopark, so we can arrange a demo in person or on a video call. Share your departments, team size and current software first, and we’ll use a normal day at your clinic as the example.' },
-        { question: 'Is Nexus by Docking Station the same as Nexus Clinical?', answer: 'No. Nexus by Docking Station is a multi-speciality clinic management system made in Kerala, India, by Docking Station Technologies. Nexus Clinical is a separate company in the USA with its own products. The two are not connected, so contact Docking Station for demos and support.' },
+        { question: 'Is Nexus by Docking Station the same as Nexus Clinical?', answer: 'No. Nexus is a multi-speciality clinic management system made in Kerala, India, by Docking Station. Nexus Clinical is a separate company in the USA with its own products. The two are not connected, so contact Docking Station for demos and support.' },
       ]),
     ].join(''),
   },
@@ -83,7 +83,7 @@ export const SEARCH_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Which pharmacy billing software is made in Kerala?', answer: 'PharmaSense is made in Kerala by Docking Station Technologies, at Technopark in Thiruvananthapuram. It handles GST billing, stock, batches, expiry, purchases and supplier records for retail pharmacies, and shows owners which medicines sell, which stay on the shelf and where money is tied up.' },
         { question: 'Should a clinic pharmacy use PharmaSense or Nexus?', answer: 'A standalone pharmacy or a group of outlets should start with PharmaSense. A pharmacy inside a clinic usually fits Nexus by Docking Station better, because its pharmacy is linked to each prescription. Hospitals with beds have a system of their own. Docking Station Technologies builds both and will help you choose on a short call.' },
-        { question: 'How do we see PharmaSense working before we buy?', answer: 'Book a demo with Docking Station Technologies. Bring your current setup, the number of outlets and a few real situations from your counter, and we’ll show how PharmaSense handles them. You get a clear written price after the demo, once we know what you need.' },
+        { question: 'How do we see PharmaSense working before we buy?', answer: 'Book a demo with us. Bring your current setup, the number of outlets and a few real situations from your counter, and we’ll show how PharmaSense handles them. You get a clear written price after the demo, once we know what you need.' },
       ]),
     ].join(''),
   },
@@ -124,11 +124,12 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         accent: 'to home.',
         text: ['For a multi-speciality clinic in Thiruvananthapuram, we built the website, run monthly search work and provide the system that runs the clinic.'],
         href: '/work/doctorverse',
+        art: 'clinicMarketing',
       }),
       faqBlock([
         { question: 'Where in Technopark is Docking Station Technologies?', answer: 'Docking Station Technologies is on the 3rd Floor of the Gayatri Building, Technopark Campus, Kazhakkoottam, Thiruvananthapuram 695581. The office is open Monday to Friday, 9:30 AM to 6:30 PM. Call +91 94964 68961 before you visit, so the right person is ready to meet you.' },
         { question: 'What kind of software company is Docking Station?', answer: 'Docking Station Technologies is a software and digital growth company. We build custom business software and websites, and we make our own products, including Nexus by Docking Station for clinics and PharmaSense for pharmacies. The same team also handles search visibility, videos and social content.' },
-        { question: 'Does Docking Station take small software projects?', answer: 'Yes. Docking Station Technologies often starts with one working module that fixes the costliest step, then adds the next when it is needed. Starting small shows you how we work, keeps the first cost clear and lets your team get used to the change.' },
+        { question: 'Does Docking Station take small software projects?', answer: 'Yes. We often start with one working module that fixes the costliest step, then add the next when it is needed. Starting small shows you how we work, keeps the first cost clear and lets your team get used to the change.' },
       ]),
     ].join(''),
   },

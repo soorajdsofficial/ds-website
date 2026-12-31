@@ -50,9 +50,9 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Does Docking Station work with hospitals or only small clinics?', answer: 'Both. Docking Station Technologies works with multi-department hospitals, polyclinics and single-doctor clinics. Hospitals usually need department pages, doctor listings, AI search visibility and records software; smaller clinics often start with Google visibility, a booking website and Nexus.' },
         { question: 'Can Docking Station help dental, skin and Ayurveda clinics get more patients?', answer: 'Yes. Docking Station Technologies builds treatment-focused pages, before-and-after content and short videos that answer what patients search for, then works on Google, maps and AI answers so the clinic appears for those treatments nearby. Ayurveda centres also get off-season marketing plans.' },
-        { question: 'Does Docking Station work with veterinary hospitals?', answer: 'Yes. Pet owners search urgently, so the right Google category, opening hours and reviews matter a lot. Docking Station Technologies fixes listings, builds a clear website with services and timings, and sets up WhatsApp reminders for vaccinations and check-ups.' },
-        { question: 'How does Docking Station handle patient data?', answer: 'Patient data stays with the healthcare provider. In Nexus each clinic has its own database, and staff see only what their role needs. Docking Station Technologies uses patient details only to run the systems the clinic asked for.' },
-        { question: 'Can patients book appointments from Google and WhatsApp?', answer: 'Yes. Docking Station Technologies connects booking links on your Google profile, website and WhatsApp to the same appointment calendar, so patients pick a free slot themselves and your front desk sees it straight away. A short confirmation call or WhatsApp message from the clinic then completes the booking.' },
+        { question: 'Does Docking Station work with veterinary hospitals?', answer: 'Yes. Pet owners search urgently, so the right Google category, opening hours and reviews matter a lot. We fix listings, build a clear website with services and timings, and set up WhatsApp reminders for vaccinations and check-ups.' },
+        { question: 'How does Docking Station handle patient data?', answer: 'Patient data stays with the healthcare provider. In Nexus each clinic has its own database, and staff see only what their role needs. We use patient details only to run the systems the clinic asked for.' },
+        { question: 'Can patients book appointments from Google and WhatsApp?', answer: 'Yes. We connect booking links on your Google profile, website and WhatsApp to the same appointment calendar, so patients pick a free slot themselves and your front desk sees it straight away. A short confirmation call or WhatsApp message from the clinic then completes the booking.' },
       ]),
     ].join(''),
   },
@@ -81,7 +81,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
       }),
       faqBlock([
         { question: 'Can Docking Station put our product range online?', answer: 'Yes. Docking Station Technologies builds online catalogues for shops with hundreds or thousands of items, organised by category and brand, in English and Malayalam if needed. Customers can browse, build a quote list and send it on WhatsApp before they visit.' },
-        { question: 'Does Docking Station have software for hardware stores?', answer: 'Yes. Our store management system was first built for hardware and building-material stores. It handles large ranges, bulk orders and quotations, and show the owner what sells, what to reorder and which customers to follow up.' },
+        { question: 'Does Docking Station have software for hardware stores?', answer: 'Yes. Our store management system was first built for hardware and building-material stores. It handles large ranges, bulk orders and quotations, and shows the owner what sells, what to reorder and which customers to follow up.' },
         { question: 'Can Docking Station help a new shop before it opens?', answer: 'Yes. For new shops Docking Station Technologies designs the logo and brand kit, sets up the Google Business Profile, builds the website and plans the first posts, so customers can find the shop from the day the shutters open.' },
       ]),
     ].join(''),
@@ -133,7 +133,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'How can a hotel or homestay get more direct bookings?', answer: 'Make booking direct easier than booking elsewhere. Docking Station Technologies builds clear room pages with photos and prices, adds WhatsApp enquiries, keeps your Google profile and reviews strong, and works on AI search so guests asking for stays nearby are pointed to you.' },
         { question: 'Does Docking Station make content for resorts in the off-season?', answer: 'Yes. Docking Station Technologies plans content around your seasons, including the quiet months, with videos, offers and stories aimed at the guests most likely to travel then, so bookings don’t drop to nothing between peaks.' },
-        { question: 'Can Docking Station build websites for tour operators?', answer: 'Yes. Docking Station Technologies builds tour websites with day-by-day itineraries, galleries, enquiry and booking forms, and an admin panel to add new tours. One of our tour clients has run on its site in production since November 2026.' },
+        { question: 'Can Docking Station build websites for tour operators?', answer: 'Yes. We build tour websites with day-by-day itineraries, galleries, enquiry and booking forms, and an admin panel to add new tours. One of our tour clients has run on its site in production since November 2026.' },
       ]),
     ].join(''),
   },
@@ -163,7 +163,7 @@ export const INDUSTRY_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Can Docking Station build a portfolio website for our projects?', answer: 'Yes. Docking Station Technologies builds project portfolio sites for builders, interior designers and architects, with galleries, project details and enquiry forms, and structures them so Google and AI assistants describe your firm and specialities correctly.' },
         { question: 'Does Docking Station build service software for companies in the UAE?', answer: 'Yes. Docking Station Technologies builds service software for companies in the UAE, such as AMC scheduling, quotations and automatic invoicing. We work over video calls and shared updates, with the same team throughout.' },
-        { question: 'Can Docking Station build gold rate boards and loan calculators?', answer: 'Yes. Docking Station Technologies builds finance websites with a daily gold rate, a gold loan calculator, a branch finder and clear explanations of the process, so customers can plan before visiting a branch. We have built exactly this for a gold loan company in Kerala, with the rate updated by the team each day.' },
+        { question: 'Can Docking Station build gold rate boards and loan calculators?', answer: 'Yes. We build finance websites with a daily gold rate, a gold loan calculator, a branch finder and clear explanations of the process, so customers can plan before visiting a branch. We have built exactly this for a gold loan company in Kerala, with the rate updated by the team each day.' },
       ]),
     ].join(''),
   },
@@ -195,7 +195,7 @@ export const INDUSTRIES_HUB: PageData = {
     faqBlock([
       { question: 'Which industries does Docking Station work with?', answer: 'Docking Station Technologies works mainly with healthcare (hospitals, clinics, labs and pharmacies), retail and trade, hospitality, food and travel, and professional services such as construction, architecture and finance. We also take on other sectors when the problem is one we know how to solve.' },
       { question: 'Does Docking Station only work with healthcare businesses?', answer: 'No. Healthcare is our deepest area because we build and run our own clinic and pharmacy software, but Docking Station Technologies also works with hardware and optical shops, print studios, cafés, stays, tour operators, architects, builders and service companies in India and abroad.' },
-      { question: 'Can Docking Station help a business in a sector not listed here?', answer: 'Usually, yes. The problems are often the same: customers can’t find you, enquiries get lost, or the team does too much by hand. Docking Station Technologies starts with a free Digital Audit or a short call, then tells you honestly whether we are the right fit.' },
+      { question: 'Can Docking Station help a business in a sector not listed here?', answer: 'Usually, yes. The problems are often the same: customers can’t find you, enquiries get lost, or the team does too much by hand. We start with a free Digital Audit or a short call, then tell you honestly whether we are the right fit.' },
     ]),
   ].join(''),
 };

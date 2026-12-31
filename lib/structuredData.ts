@@ -26,7 +26,12 @@ const KNOWS_ABOUT = [
   'Business feasibility studies', 'Business analytics', 'Website development', 'Custom software development',
   'Mobile app development', 'Digital marketing', 'Search engine optimisation', 'AI search visibility',
   'Social media management', 'Clinic management software', 'Pharmacy management software',
+  'Hospital management software', 'Laboratory management software', 'Billing software', 'Store management software',
+  'Print shop management software', 'Loan management software',
 ];
+
+/** The office on Google Maps, the same link as the map tile above the footer. */
+const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Gayatri+Building+Technopark+Thiruvananthapuram';
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
@@ -55,6 +60,7 @@ export function organizationSchema() {
       addressRegion: 'KL',
       addressCountry: 'IN',
     },
+    hasMap: MAP_URL,
     // Office visits. The phone line is open at all hours, see the support contact point.
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',

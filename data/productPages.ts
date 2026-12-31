@@ -14,13 +14,15 @@ const DEMO_STEPS: Step[] = [
 export const PRODUCT_PAGES: Record<string, PageData> = {
   'products/nexus': {
     title: 'Nexus',
-    metaTitle: 'Nexus Multi-Speciality Clinic Management | Docking Station',
+    metaTitle: 'Nexus Clinic Management Software in Kerala | Docking Station',
     description: 'Nexus is a multi-speciality clinic management system by Docking Station: every department, the pharmacy, lab and home care on one patient record.',
     group: 'products',
     body: [
       heroBlock({
         image: { src: '/images/ds-nexus-hero.webp', alt: 'Clinic reception desk with a computer and a wall display' },
-        title: 'Multi-speciality clinic management with Nexus.',
+        title: 'Nexus: clinic management software in Kerala for multi-speciality clinics.',
+        lead: 'Every department, the pharmacy, lab and home care on one patient file, with daily figures for the owners.',
+        actions: ctaButtons(demo('nexus')),
       }),
       productIntro({
         id: 'intro',
@@ -76,22 +78,24 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What is Nexus multi-speciality clinic management software?', answer: 'Nexus is a multi-speciality clinic management system built by Docking Station Technologies in Kerala. It runs registration, consultations, prescriptions, pharmacy billing and stock, laboratory results and home care in one system, and shows owners the day’s revenue and department performance as it happens.' },
         { question: 'Can Nexus handle several specialities in one clinic?', answer: 'Yes. In Nexus, each speciality has its own doctors, OP timings, tokens and consultation fee, while the patient keeps one file across the whole clinic. Docking Station Technologies sets up your departments before you start. A clinic with only one speciality can use Nexus too.' },
-        { question: 'Is Nexus the right choice for a hospital?', answer: 'Nexus is for clinics, where patients go home the same day. If you admit patients, look at our hospital management system instead. It is a separate product from Docking Station Technologies, with beds, wards, nursing, emergency, theatre and one bill for the whole stay.' },
-        { question: 'Is Nexus in real use today?', answer: 'Yes. Nexus has run the daily work of a multi-speciality clinic in Thiruvananthapuram since December 2026, across OP, pharmacy, laboratory and home care. Docking Station Technologies improves it every month based on what nurses, doctors, pharmacists and owners ask for.' },
+        { question: 'Is Nexus the right choice for a hospital?', answer: 'Nexus is for clinics, where patients go home the same day. If you admit patients, look at our hospital management system instead. It is a separate product, with beds, wards, nursing, emergency, theatre and one bill for the whole stay.' },
+        { question: 'Is Nexus in real use today?', answer: 'Yes. Nexus has run the daily work of a multi-speciality clinic in Thiruvananthapuram since December 2026, across OP, pharmacy, laboratory and home care. We improve it every month based on what nurses, doctors, pharmacists and owners ask for.' },
         { question: 'Can Nexus manage home care visits and billing?', answer: 'Yes. In Nexus, the visiting doctor sees the home care visit on a phone, records the care given and creates the bill on the spot. Earlier unpaid amounts show on each new bill, and the owners see home care balances for every patient.' },
-        { question: 'Can we move our records from our current clinic software into Nexus?', answer: 'Yes. Docking Station Technologies moves patients, bills, stock and lab history from your current software into Nexus and checks it as part of setup. Old records become normal Nexus records, so staff can find and use them from the first day.' },
+        { question: 'Can we move our records from our current clinic software into Nexus?', answer: 'Yes. We move patients, bills, stock and lab history from your current software into Nexus and check it as part of setup. Old records become normal Nexus records, so staff can find and use them from the first day.' },
       ]),
     ].join(''),
   },
   'products/pharmasense': {
     title: 'PharmaSense',
-    metaTitle: 'PharmaSense Pharmacy Management System | Docking Station',
+    metaTitle: 'PharmaSense Pharmacy Software in Kerala | Docking Station',
     description: 'PharmaSense pharmacy management system: GST billing, stock, batches, expiry and purchase checks for one pharmacy or a group of outlets, by Docking Station.',
     group: 'products',
     body: [
       heroBlock({
         image: { src: '/images/ds-pharmasense-hero.webp', alt: 'Pharmacy counter with a computer, barcode scanner and receipt printer' },
-        title: 'PharmaSense. Built around your daily work.',
+        title: 'PharmaSense: pharmacy billing and stock software in Kerala.',
+        lead: 'Built around your daily work. GST billing, stock, batches and expiry in one pharmacy management system, for one outlet or several.',
+        actions: ctaButtons(demo('pharmasense')),
       }),
       productIntro({
         id: 'intro',
@@ -123,20 +127,20 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What is PharmaSense pharmacy management software?', answer: 'PharmaSense is a pharmacy management system built by Docking Station Technologies. It handles GST billing, stock, batches, expiry, purchases and supplier records for retail pharmacies, and gives owners clear reports on sales, slow-moving stock and money tied up in medicines.' },
         { question: 'Does PharmaSense handle GST, HSN codes and tax slabs?', answer: 'Yes. PharmaSense stores the HSN code and GST slab for each item, applies the right tax on every bill, and checks purchase entries against the supplier’s bill. Docking Station Technologies built these checks after seeing how often wrong HSN and tax entries cause trouble at audit time.' },
-        { question: 'Can PharmaSense run several pharmacy outlets?', answer: 'Yes. PharmaSense supports multiple outlets in one account. Each branch bills and manages its own stock, while the owner sees sales, stock and slow movers for every outlet together on a phone or computer. Docking Station Technologies sets up each new outlet without disturbing the ones already running.' },
+        { question: 'Can PharmaSense run several pharmacy outlets?', answer: 'Yes. PharmaSense supports multiple outlets in one account. Each branch bills and manages its own stock, while the owner sees sales, stock and slow movers for every outlet together on a phone or computer. We set up each new outlet without disturbing the ones already running.' },
         { question: 'How does PharmaSense help with expiry and slow-moving stock?', answer: 'PharmaSense tracks every batch with its expiry date, warns before stock expires, and separates newly bought medicines from stock that has stopped selling. Owners see where money is tied up and can act before it turns into a loss.' },
       ]),
     ].join(''),
   },
   'products/hospital-management': {
     title: 'Hospital Management System',
-    metaTitle: 'Hospital Management System for Small Hospitals | Docking Station',
+    metaTitle: 'Hospital Management System in Kerala | Docking Station',
     description: 'Hospital management software for small hospitals: front desk, wards, pharmacy, lab and one stay bill. Start with the departments you need, by Docking Station.',
     group: 'products',
     body: [
       heroBlock({
         image: { src: '/images/ds-industry-healthcare-hero.webp', alt: 'Hospital reception desk with a waiting area and potted plants' },
-        title: 'Hospital management system for small hospitals.',
+        title: 'Hospital management system in Kerala for small hospitals.',
         lead: 'In a small hospital, the same few people look after the front desk, the wards and the billing. Our system keeps all of it on one patient record, from the first visit to the day the patient goes home, with one bill for the stay.',
         actions: ctaButtons(demo('hospital-management')),
       }),
@@ -194,21 +198,21 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What does the Docking Station hospital management system cover?', answer: 'It covers out-patients, emergency, wards, nursing, theatre, intensive care records, dialysis, pharmacy, laboratory, X-ray, billing, insurance, medical records, stores and staff duty. Docking Station Technologies built it as one system, so each department works on the same patient record and a hospital can choose the parts it needs.' },
         { question: 'What is the difference between Nexus and the hospital management system?', answer: 'Nexus by Docking Station is a multi-speciality clinic management system, for clinics where patients go home the same day. The hospital management system is for small hospitals that admit patients. It adds beds, wards, nursing, emergency, theatre, intensive care records, stay bills, insurance claims and duty rosters.' },
-        { question: 'Is this hospital management system right for a small hospital?', answer: 'Yes. In a small hospital one person often does two or three jobs, and the system allows for that with several roles on one login. Docking Station Technologies switches on only the departments you run, so your staff learn a short menu instead of a big one.' },
-        { question: 'Can a hospital start with only one or two departments?', answer: 'Yes. Docking Station Technologies sets the hospital management system up department by department. We suggest beginning where work is still done by hand, such as duty rosters, attendance or bed management, and adding billing, pharmacy or the laboratory once the team is comfortable.' },
-        { question: 'Can management follow the hospital from a phone?', answer: 'Yes. The Docking Station Technologies hospital system opens in a phone browser, so management can see patients seen, beds in use, collections and dues for the day. Each person signs in separately and sees only what their work needs, and the system keeps a log of who opened or changed a record.' },
+        { question: 'Is this hospital management system right for a small hospital?', answer: 'Yes. In a small hospital one person often does two or three jobs, and the system allows for that with several roles on one login. We switch on only the departments you run, so your staff learn a short menu instead of a big one.' },
+        { question: 'Can a hospital start with only one or two departments?', answer: 'Yes. We set the hospital management system up department by department. We suggest beginning where work is still done by hand, such as duty rosters, attendance or bed management, and adding billing, pharmacy or the laboratory once the team is comfortable.' },
+        { question: 'Can management follow the hospital from a phone?', answer: 'Yes. The hospital system opens in a phone browser, so management can see patients seen, beds in use, collections and dues for the day. Each person signs in separately and sees only what their work needs, and the system keeps a log of who opened or changed a record.' },
       ]),
     ].join(''),
   },
   'products/laboratory-management': {
     title: 'Laboratory Management System',
-    metaTitle: 'Laboratory Management System for Diagnostic Labs | Docking Station',
+    metaTitle: 'Laboratory Management System in Kerala | Docking Station',
     description: 'Lab software for busy walk-in counters: tokens, barcode labels, home collection, results, signed reports and reagent stock, by Docking Station in Kerala.',
     group: 'products',
     body: [
       heroBlock({
         image: { src: '/images/hero-tech-medical.webp', alt: 'Tablet on a clinic counter beside a stethoscope' },
-        title: 'Laboratory management system for busy walk-in counters.',
+        title: 'Laboratory management system for labs in Kerala.',
         lead: 'Seven in the morning, a full waiting room and everyone fasting. Our lab system gives each patient a token, follows every tube from the chair to the bench, and gets a signed report back to the desk.',
         actions: ctaButtons(demo('laboratory-management')),
       }),
@@ -242,20 +246,20 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What does the Docking Station laboratory management system do?', answer: 'It runs a diagnostic lab from the front desk to the report. The laboratory management system from Docking Station Technologies covers registration, billing, tokens, sample collection, results, signed reports, home visits, tests sent to other labs and reagent stock, and shows the owner how each branch is doing.' },
         { question: 'Is the laboratory system suited to walk-in labs?', answer: 'Yes, it was designed around them. In the Docking Station Technologies lab system every walk-in bill gets a token, and the collection counter sees patients in that order. People who prefer a fixed time can book one, and home collection runs alongside without disturbing the queue.' },
-        { question: 'Can the lab system track tests sent to outside labs?', answer: 'Yes. The Docking Station Technologies lab system records which lab the sample went to, what the test costs you and when the result is due. Once the result comes back it goes on your own report, which says where the test was done.' },
-        { question: 'Can one lab run several collection centres?', answer: 'Yes. Each branch or partner centre in the Docking Station Technologies lab system bills with its own prices and sends its tubes to the main lab with a dispatch list. The owner sees every branch, while partner centres see only their own work and account.' },
+        { question: 'Can the lab system track tests sent to outside labs?', answer: 'Yes. The lab system records which lab the sample went to, what the test costs you and when the result is due. Once the result comes back it goes on your own report, which says where the test was done.' },
+        { question: 'Can one lab run several collection centres?', answer: 'Yes. Each branch or partner centre in the lab system bills with its own prices and sends its tubes to the main lab with a dispatch list. The owner sees every branch, while partner centres see only their own work and account.' },
       ]),
     ].join(''),
   },
   'products/store-management': {
     title: 'Store Management System',
-    metaTitle: 'Store Management System for Shops and Stores | Docking Station',
+    metaTitle: 'Store Management System in Kerala | Docking Station',
     description: 'Know what is on your shelves, what is selling and what to reorder. A store management system for stock, purchases and suppliers, by Docking Station.',
     group: 'products',
     body: [
       heroBlock({
         image: { src: '/images/ds-store-management-hero.webp', alt: 'Hardware store counter with a computer, barcode scanner and receipt printer' },
-        title: 'A store management system that tells you what to reorder.',
+        title: 'Store management system for shops in Kerala.',
         lead: 'Know what is on your shelves, what is selling, what is running low and which supplier to call, without counting by hand. Built first for hardware and building-material stores, now used for shops of every kind.',
         actions: ctaButtons(demo('store-management')),
       }),
@@ -293,20 +297,20 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What is the Docking Station store management system?', answer: 'The store management system from Docking Station Technologies keeps track of stock, purchases, suppliers and customers for shops and stores. It updates stock with every sale and purchase, flags items running low, and shows owners what sells and what sits on the shelf.' },
         { question: 'Which kinds of stores is the store management system for?', answer: 'It was built first for hardware and building-material stores, which handle thousands of items and bulk orders. Docking Station Technologies now sets it up for optical shops, print shops, general retail and any store that needs stock and supplier records.' },
-        { question: 'Does the store management system suggest what to reorder?', answer: 'Yes. The Docking Station Technologies store system watches how fast each item sells and flags it before it runs out, so you reorder on time instead of finding an empty shelf. It also shows items that haven’t moved, so you stop buying them.' },
-        { question: 'Does the store system work with billing at the counter?', answer: 'Yes. The Docking Station Technologies store management system works with billing at the counter, so every bill reduces stock automatically and every purchase adds to it. Your stock, sales and reorder list always match what really happened at the counter.' },
+        { question: 'Does the store management system suggest what to reorder?', answer: 'Yes. The store system watches how fast each item sells and flags it before it runs out, so you reorder on time instead of finding an empty shelf. It also shows items that haven’t moved, so you stop buying them.' },
+        { question: 'Does the store system work with billing at the counter?', answer: 'Yes. The store management system works with billing at the counter, so every bill reduces stock automatically and every purchase adds to it. Your stock, sales and reorder list always match what really happened at the counter.' },
       ]),
     ].join(''),
   },
   'products/billing-software': {
     title: 'Billing Software',
-    metaTitle: 'GST Billing Software with Business Analytics | Docking Station',
+    metaTitle: 'GST Billing Software for Shops in Kerala | Docking Station',
     description: 'GST billing software for shops and service counters, with sales, profit, dues and slow stock shown clearly to the owner, by Docking Station in Kerala.',
     group: 'products',
     body: [
       heroBlock({
         image: { src: '/images/hero-audit-unique.webp', alt: 'Laptop showing sales charts and graphs' },
-        title: 'Billing software that shows you how the business is doing.',
+        title: 'Billing software for shops in Kerala that shows how the business is doing.',
         lead: 'Most billing software stops when the bill prints. Ours keeps going. It shows what sold, what it earned, who still owes you and what has been sitting on the shelf, so the next decision is easier.',
         actions: ctaButtons(demo('billing-software')),
       }),
@@ -352,20 +356,20 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Which businesses can use Docking Station billing software?', answer: 'Any business that bills at a counter: shops, wholesalers, showrooms and service businesses. Docking Station Technologies sets up your items, prices, GST rates, staff logins and bill layout before you start, so the first bill looks the way your customers expect.' },
         { question: 'Does the billing software create GST invoices?', answer: 'Yes. The Docking Station Technologies billing software makes GST invoices with HSN codes, splits CGST, SGST or IGST correctly, and issues credit notes for returns. At month end it gives your accountant an Excel file with the sales and tax figures to check and file from.' },
-        { question: 'What analytics come with the billing software?', answer: 'Owners see sales, profit on goods, best sellers, slow items, dues and payments without preparing anything. The Docking Station Technologies billing software works these out from your own bills, for any dates you choose, and every report can be downloaded in Excel.' },
-        { question: 'What is the difference between billing software and store management?', answer: 'Billing software covers the counter: bills, returns, payments, dues and sales reports. The store management system from Docking Station Technologies goes further into the stock room, with suppliers, purchases, stock counts and reorders. Both share the same counter, so you can start with billing and add stock later.' },
+        { question: 'What analytics come with the billing software?', answer: 'Owners see sales, profit on goods, best sellers, slow items, dues and payments without preparing anything. The billing software works these out from your own bills, for any dates you choose, and every report can be downloaded in Excel.' },
+        { question: 'What is the difference between billing software and store management?', answer: 'Billing software covers the counter: bills, returns, payments, dues and sales reports. The store management system goes further into the stock room, with suppliers, purchases, stock counts and reorders. Both share the same counter, so you can start with billing and add stock later.' },
       ]),
     ].join(''),
   },
   'products/print-shop-management': {
     title: 'Print Shop Management System',
-    metaTitle: 'Printing Press and Print Shop Software | Docking Station',
+    metaTitle: 'Print Shop Management System in Kerala | Docking Station',
     description: 'Printing press software for quotations, job cards, design approval, paper and ink stock, outside work and GST bills, by Docking Station in Kerala.',
     group: 'products',
     body: [
       heroBlock({
         image: { src: '/images/ds-print-shop-hero.webp', alt: 'Large-format printer with a colour print and swatch books on a worktable' },
-        title: 'Print shop management system, from quotation to delivery.',
+        title: 'Print shop management system in Kerala, from quotation to delivery.',
         lead: 'Which job is on the machine? Has the customer approved the design? Is there enough paper for Friday’s order? Our printing press software keeps the answers on one screen, for the office and the press floor.',
         actions: ctaButtons(demo('print-shop-management')),
       }),
@@ -399,8 +403,8 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What does the print shop management system do?', answer: 'It follows every print job from the first quotation to delivery. The print shop management system from Docking Station Technologies handles quotations, orders, job cards, design approval, paper and plate stock, outside work, challans, advances and GST bills, and shows the owner what each job earned.' },
         { question: 'Is it suitable for an offset printing press?', answer: 'Yes. The Docking Station Technologies press system works with sheet sizes, colours per side, plates, setting-up sheets and finishing steps such as lamination, foiling, die cutting and binding. Each product uses only the steps it needs, so a visiting card stays simple and a book can have several parts.' },
-        { question: 'Does the print system track paper and material stock?', answer: 'Yes. When a job is planned, the Docking Station Technologies print system works out the paper, plates and ink it needs and sets them aside. Stock goes down as each step is finished, staff can correct what was really used, and the buying list shows what is running low.' },
-        { question: 'Can the system handle work given to other printers or binders?', answer: 'Yes. When lamination, binding or any other step goes outside, the Docking Station Technologies print system prints a challan, shows who has the work and when it should come back, and adds the charge to the cost of that job. The worker’s bill is then paid like any supplier’s.' },
+        { question: 'Does the print system track paper and material stock?', answer: 'Yes. When a job is planned, the print system works out the paper, plates and ink it needs and sets them aside. Stock goes down as each step is finished, staff can correct what was really used, and the buying list shows what is running low.' },
+        { question: 'Can the system handle work given to other printers or binders?', answer: 'Yes. When lamination, binding or any other step goes outside, the print system prints a challan, shows who has the work and when it should come back, and adds the charge to the cost of that job. The worker’s bill is then paid like any supplier’s.' },
       ]),
     ].join(''),
   },
@@ -435,7 +439,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         { question: 'What is WhatsApp shop management?', answer: 'WhatsApp shop management from Docking Station Technologies lets a shop sell properly on WhatsApp. Customers browse a catalogue in the chat and place orders, your team sees every order in one list, and customers get automatic updates as the order moves along.' },
         { question: 'Can customers browse our products on WhatsApp?', answer: 'Yes. Your products, prices and photos can be shared as a catalogue inside WhatsApp. Customers browse and choose without leaving the chat, and their choices arrive as a clear order instead of a string of messages.' },
         { question: 'How are WhatsApp orders tracked?', answer: 'Every order placed through the Docking Station Technologies WhatsApp shop is saved with the customer’s details, items and status. Your team updates the status and the customer is told automatically, so no order gets lost in a busy phone.' },
-        { question: 'Is WhatsApp shop management right for a small shop?', answer: 'Yes. It suits small shops that already take orders by WhatsApp and are starting to miss messages. Docking Station Technologies sets it up on your existing business number, so customers keep messaging you exactly as before.' },
+        { question: 'Is WhatsApp shop management right for a small shop?', answer: 'Yes. It suits small shops that already take orders by WhatsApp and are starting to miss messages. We set it up on your existing business number, so customers keep messaging you exactly as before.' },
       ]),
     ].join(''),
   },
@@ -469,20 +473,20 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Which systems can WhatsApp integration connect to?', answer: 'WhatsApp integration from Docking Station Technologies connects to your website, Nexus, PharmaSense, the laboratory system, the store and billing software, and most custom business software. Messages go out from your own business number whenever something happens in those systems.' },
         { question: 'What is work automation?', answer: 'Work automation means the software does the repeat steps your team does by hand: sending reminders, assigning tasks, sending daily summaries or following up when nobody replies. Docking Station Technologies looks at your daily routine first, then automates the steps that take the most time.' },
-        { question: 'Do we need a WhatsApp Business account for integration?', answer: 'You need a WhatsApp Business number that can be connected to software. Docking Station Technologies helps you set it up or move your existing number, register your business name and get message templates approved, so automated messages are delivered reliably.' },
-        { question: 'Can automated WhatsApp messages include bills and reports?', answer: 'Yes. Bills, receipts, lab reports and documents can be sent automatically as WhatsApp messages from your own number. Docking Station Technologies connects this to the software that creates them, so customers get them as soon as they are ready.' },
+        { question: 'Do we need a WhatsApp Business account for integration?', answer: 'You need a WhatsApp Business number that can be connected to software. We help you set it up or move your existing number, register your business name and get message templates approved, so automated messages are delivered reliably.' },
+        { question: 'Can automated WhatsApp messages include bills and reports?', answer: 'Yes. Bills, receipts, lab reports and documents can be sent automatically as WhatsApp messages from your own number. We connect this to the software that creates them, so customers get them as soon as they are ready.' },
       ]),
     ].join(''),
   },
   'products/loan-management': {
     title: 'Loan Management System',
-    metaTitle: 'Loan Management System for Gold Loan Companies | Docking Station',
+    metaTitle: 'Loan Management System in Kerala | Docking Station',
     description: 'Loan management system built to order for gold loan and small finance companies: interest, EMI, payments, dues, closing and reports, by Docking Station.',
     group: 'products',
     body: [
       heroBlock({
         image: { src: '/images/hero-contact-unique.webp', alt: 'Marble office counter with a desk phone and a closed laptop' },
-        title: 'Loan management system for gold loan and small finance companies.',
+        title: 'Loan management system in Kerala for gold loan and small finance companies.',
         lead: 'Every lender works out interest a little differently. We build the system around your rules, so the person at the counter and the person checking the books see the same balance.',
         actions: ctaButtons({ label: 'Tell us what you need', href: '/contact?interest=loan-management#contact-form' }),
       }),
@@ -515,8 +519,8 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Is the loan management system ready to use straight away?', answer: 'No, it is built to order. Interest rules, charges and paperwork differ from one lender to the next, so Docking Station Technologies first writes down how your company works, agrees the screens and reports with you, and then builds the system around that.' },
         { question: 'Which lenders is the loan management system for?', answer: 'It is for gold loan companies and small finance companies that lend to people and small businesses. Docking Station Technologies can plan it for gold loans, for small loans repaid in instalments, or for both in one system, depending on what your company offers.' },
-        { question: 'Can we change interest rates and charges ourselves?', answer: 'Yes. Docking Station Technologies plans interest rates, periods and charges as settings, so your office can change them for new loans without waiting for a developer. Your accountant or adviser confirms the rules your company follows, and we set the system up to match.' },
-        { question: 'Can borrowers get payment reminders on WhatsApp?', answer: 'Yes, when they have agreed to it. Docking Station Technologies can build in WhatsApp receipts and reminders before a payment is due, sent from your company’s own number. The customer’s consent is saved with their details, and nobody is messaged without it.' },
+        { question: 'Can we change interest rates and charges ourselves?', answer: 'Yes. We plan interest rates, periods and charges as settings, so your office can change them for new loans without waiting for a developer. Your accountant or adviser confirms the rules your company follows, and we set the system up to match.' },
+        { question: 'Can borrowers get payment reminders on WhatsApp?', answer: 'Yes, when they have agreed to it. We can build in WhatsApp receipts and reminders before a payment is due, sent from your company’s own number. The customer’s consent is saved with their details, and nobody is messaged without it.' },
       ]),
     ].join(''),
   },
@@ -552,11 +556,12 @@ export const PRODUCTS_HUB: PageData = {
     }),
     productCards({ id: 'healthcare', title: 'For', accent: 'healthcare.' }, live(HEALTHCARE)),
     productCards({ id: 'every-business', title: 'For', accent: 'every business.', grey: true }, live(EVERY_BUSINESS)),
+    linkBand({ id: 'local', title: 'Running a clinic or pharmacy', accent: 'in Kerala?', text: 'See what to ask before you choose a system, and how ours fits a local clinic or pharmacy.', button: { label: 'Clinic software', href: '/clinic-management-software-thiruvananthapuram' }, second: { label: 'Pharmacy billing', href: '/pharmacy-billing-software-kerala' } }),
     faqBlock([
       { question: 'Which Docking Station product fits my business?', answer: 'Single and multi-speciality clinics choose Nexus by Docking Station, small hospitals with beds the hospital management system, pharmacies PharmaSense, and labs the laboratory system. Shops choose billing software or store management, and printing presses the print shop system. For gold loan and small finance companies we build a loan management system to order. If none fits, Docking Station Technologies builds custom software. Tell us how your day runs and we’ll help you choose.' },
       { question: 'Can we see a Docking Station product before we decide?', answer: 'Yes. Docking Station Technologies gives a guided demo, using your own workflow as the example. Bring your current setup and your questions, and we’ll show how the product would handle a normal day at your counter before you commit to anything. The loan management system is built to order, so there we begin with your requirements.' },
-      { question: 'Do Docking Station products work together?', answer: 'Yes. Docking Station Technologies products are built to connect. Nexus includes its own pharmacy and laboratory modules, so a clinic works in one system, and our products can connect to your website, so details are entered once. Tell us what you already use and we’ll confirm what can be connected.' },
-      { question: 'How are Docking Station products priced?', answer: 'Pricing depends on the product, the number of outlets and users, and the modules you need. Docking Station Technologies shares a clear written price after the demo, once we know your setup, so you pay for what your business actually uses.' },
+      { question: 'Do Docking Station products work together?', answer: 'Yes. Our products are built to connect. Nexus includes its own pharmacy and laboratory modules, so a clinic works in one system, and our products can connect to your website, so details are entered once. Tell us what you already use and we’ll confirm what can be connected.' },
+      { question: 'How are Docking Station products priced?', answer: 'Pricing depends on the product, the number of outlets and users, and the modules you need. We share a clear written price after the demo, once we know your setup, so you pay for what your business actually uses.' },
     ]),
   ].join(''),
 };

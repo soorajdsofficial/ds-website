@@ -99,9 +99,9 @@ export const GUIDE_PAGE: PageData = {
     faqBlock([
       { question: 'How do I start a business in Trivandrum?', answer: 'Check the idea, choose a business structure, complete your registrations and trade licence, then set up a website, billing and marketing before opening day. Docking Station Technologies, at Technopark in Trivandrum, helps with the feasibility report, website, software and marketing, while your chartered accountant handles registration and tax.' },
       { question: 'What does a new business need online before opening day?', answer: 'Start with a Google Business Profile that shows the right address, hours and photos, a small website with your services and contact details, a WhatsApp business number and one social media account you can keep active. Docking Station Technologies can prepare all four so they carry the same details.' },
-      { question: 'Can one company handle the feasibility report, website, software and marketing?', answer: 'Yes. Docking Station Technologies does all of them with one team at Technopark. The feasibility report feeds the website and software plan, and the marketing uses the same services, prices and photos. You can also take only the stage you need now and add the next one later.' },
-      { question: 'Does Docking Station register companies or arrange licences?', answer: 'No. Company registration, licences, tax filing and bank loan reports are work for a chartered accountant or lawyer. Docking Station Technologies lists the approvals your idea is likely to need in the feasibility report, so you know what to ask them and when.' },
-      { question: 'Can Docking Station help a new business outside Kerala?', answer: 'Yes, with the website, software, app and marketing. Docking Station Technologies takes on projects from the rest of India over calls, video and shared progress updates. Our feasibility reports are for Kerala, where we know the approvals and the local market.' },
+      { question: 'Can one company handle the feasibility report, website, software and marketing?', answer: 'Yes. We do all of them with one team at Technopark. The feasibility report feeds the website and software plan, and the marketing uses the same services, prices and photos. You can also take only the stage you need now and add the next one later.' },
+      { question: 'Does Docking Station register companies or arrange licences?', answer: 'No. Company registration, licences, tax filing and bank loan reports are work for a chartered accountant or lawyer. We list the approvals your idea is likely to need in the feasibility report, so you know what to ask them and when.' },
+      { question: 'Can Docking Station help a new business outside Kerala?', answer: 'Yes, with the website, software, app and marketing. We take on projects from the rest of India over calls, video and shared progress updates. Our feasibility reports are for Kerala, where we know the approvals and the local market.' },
     ]),
   ].join(''),
 };
@@ -115,8 +115,8 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
     body: [
       heroBlock({
         image: { src: '/images/hero-tech-workspace.webp', alt: 'Desk at night with a laptop, a phone and a large monitor showing charts' },
-        title: 'Know where the money goes, and what to do next.',
-        lead: 'Business analytics turns your sales, stock, bookings and marketing figures into answers you can act on. We find where a business is losing profit or time, then build a simple screen that shows it every day.',
+        title: 'Business analytics for owners in Kerala.',
+        lead: 'Know where the money goes, and what to do next. Business analytics turns your sales, stock, bookings and marketing figures into answers you can act on. We find where a business is losing profit or time, then build a simple screen that shows it every day.',
         button: { label: 'Talk about your numbers', href: '/contact?interest=analytics#contact-form' },
       }),
       featureGrid({
@@ -163,8 +163,8 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What is business analytics for a small business?', answer: 'It is using the figures you already have, such as bills, stock, bookings and enquiries, to decide what to do next. For a small shop or clinic, Docking Station Technologies usually starts with one screen that shows sales, profit, stock and pending payments, updated every day.' },
         { question: 'Do we need new software before we can use analytics?', answer: 'Not always. If your billing or stock system can export its data, we can often start from that. Docking Station Technologies checks what you use today first, then tells you whether a dashboard on top is enough or whether the system underneath needs to change.' },
-        { question: 'Which businesses in Kerala use Docking Station dashboards?', answer: 'A multi-speciality clinic in Thiruvananthapuram uses one every day for revenue, departments, pharmacy and laboratory. Docking Station Technologies builds the same kind of owner’s view for pharmacies, shops and service businesses, shaped around the figures each owner wants to see.' },
-        { question: 'Can staff see the profit figures too?', answer: 'Only if you want them to. Docking Station Technologies sets up each role separately, so counter staff see what they need for their work, managers see their own department, and owners see the full picture, including costs and margins.' },
+        { question: 'Which businesses in Kerala use Docking Station dashboards?', answer: 'A multi-speciality clinic in Thiruvananthapuram uses one every day for revenue, departments, pharmacy and laboratory. We build the same kind of owner’s view for pharmacies, shops and service businesses, shaped around the figures each owner wants to see.' },
+        { question: 'Can staff see the profit figures too?', answer: 'Only if you want them to. We set up each role separately, so counter staff see what they need for their work, managers see their own department, and owners see the full picture, including costs and margins.' },
       ]),
     ].join(''),
   },
@@ -176,7 +176,7 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
     body: [
       heroBlock({
         image: { src: '/images/hero-service-digital-presence-unique.webp', alt: 'Laptop on a desk showing a local search with map results' },
-        title: 'Digital marketing that brings enquiries.',
+        title: 'Digital marketing in Trivandrum that brings enquiries.',
         lead: 'People find a business on Google, maps, Instagram, AI answers or through a friend on WhatsApp. We plan all of these as one monthly programme, so each one sends customers to the same place: your phone, your website or your door.',
         button: { label: 'Plan your marketing', href: '/contact?interest=marketing#contact-form' },
       }),
@@ -223,8 +223,8 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What does a digital marketing company in Trivandrum do for a small business?', answer: 'It makes sure nearby customers can find you, trust you and contact you. Docking Station Technologies does this for businesses in Trivandrum through Google and maps, a clear website, videos and social media, reviews and WhatsApp replies, planned as one monthly programme with a plain report.' },
         { question: 'What should a new business spend on digital marketing?', answer: 'Start with what costs little and lasts: a complete Google profile, a good small website, real photos and reviews. Docking Station Technologies suggests paid promotion only once those are ready, and agrees a fixed monthly plan with you in writing before any work begins.' },
-        { question: 'How is digital marketing different from SEO?', answer: 'SEO is one part of it. SEO helps people find you on Google and in AI answers, while digital marketing also covers social media, videos, promotion, WhatsApp and reviews. Docking Station Technologies plans them together, because a customer often sees two or three before calling.' },
-        { question: 'Can Docking Station run marketing for a business outside Trivandrum?', answer: 'Yes. Docking Station Technologies runs marketing for businesses across Kerala and takes on projects from the rest of India. Search, design, posting and reporting are done from our Technopark office. Video shoots away from Trivandrum are planned in advance and included in the quote.' },
+        { question: 'How is digital marketing different from SEO?', answer: 'SEO is one part of it. SEO helps people find you on Google and in AI answers, while digital marketing also covers social media, videos, promotion, WhatsApp and reviews. We plan them together, because a customer often sees two or three before calling.' },
+        { question: 'Can Docking Station run marketing for a business outside Trivandrum?', answer: 'Yes. We run marketing for businesses across Kerala and take on projects from the rest of India. Search, design, posting and reporting are done from our Technopark office. Video shoots away from Trivandrum are planned in advance and included in the quote.' },
       ]),
     ].join(''),
   },
@@ -284,8 +284,8 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What does social media management include?', answer: 'It covers account setup, a monthly calendar, designed posts, reels, captions, publishing and a report. Docking Station Technologies handles all of these for businesses in Trivandrum and across Kerala, and you approve each piece before it goes out, so nothing appears that you haven’t seen.' },
         { question: 'Which social media platform should a new business start with?', answer: 'Choose the one your customers already use and you can keep active. For most local businesses that is Instagram or Facebook, with WhatsApp for replies. Docking Station Technologies looks at your trade and customers first, then suggests one or two accounts, not all of them.' },
-        { question: 'Can Docking Station post in Malayalam?', answer: 'Yes. Docking Station Technologies writes captions, designs posts and records voiceovers in Malayalam and English. Many Kerala businesses use both: Malayalam for families nearby, and English for visitors, companies or customers abroad. We agree the mix with you when we plan the month.' },
-        { question: 'What do you need from us each month?', answer: 'A short call, your offers or news, and time to approve the calendar. If you want real photos and reels, we also need a shoot day at your place. Docking Station Technologies prepares everything else, including ideas, designs, captions, editing and posting.' },
+        { question: 'Can Docking Station post in Malayalam?', answer: 'Yes. We write captions, design posts and record voiceovers in Malayalam and English. Many Kerala businesses use both: Malayalam for families nearby, and English for visitors, companies or customers abroad. We agree the mix with you when we plan the month.' },
+        { question: 'What do you need from us each month?', answer: 'A short call, your offers or news, and time to approve the calendar. If you want real photos and reels, we also need a shoot day at your place. We prepare everything else, including ideas, design, captions, editing and posting.' },
       ]),
     ].join(''),
   },

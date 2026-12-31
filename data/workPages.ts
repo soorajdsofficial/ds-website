@@ -90,7 +90,7 @@ export const WORK_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What did Docking Station build for DoctorVerse Health?', answer: 'Docking Station Technologies built DoctorVerse Health’s website, runs its search, AI visibility and social media work, and set up Nexus, our multi-speciality clinic management system, which runs the clinic’s OP, pharmacy, laboratory and home care in one place since December 2026.' },
         { question: 'Which clinic software does DoctorVerse Health use?', answer: 'DoctorVerse Health uses Nexus, the multi-speciality clinic management system built by Docking Station Technologies. Nurses, doctors, pharmacists, lab staff and directors all work in it daily, with patient messages sent from the clinic’s own WhatsApp and email.' },
-        { question: 'How do DoctorVerse Health patients get updates from the clinic?', answer: 'DoctorVerse Health patients get updates by WhatsApp and email, sent from the clinic’s own numbers. Docking Station Technologies set this up with Nexus, the multi-speciality clinic management system the clinic runs on, so patients can book and hear back without having to call the front desk.' },
+        { question: 'How do DoctorVerse Health patients get updates from the clinic?', answer: 'DoctorVerse Health patients get updates by WhatsApp and email, sent from the clinic’s own numbers. We set this up with Nexus, the multi-speciality clinic management system the clinic runs on, so patients can book and hear back without having to call the front desk.' },
       ]),
     ].join(''),
   },
@@ -116,7 +116,7 @@ export const WORK_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What does the KLP Residency website do?', answer: 'The KLP Residency website, built by Docking Station Technologies, presents corporate apartments near Technopark and a homestay for families and groups on separate pages, with rooms, facilities and nearby places, so guests choose the right stay before they enquire.' },
         { question: 'How do guests enquire about a stay at KLP Residency?', answer: 'Guests choose the type of stay, check facilities and location, then contact KLP Residency by form, phone or WhatsApp to discuss dates and requirements. Docking Station Technologies built the site so each step takes a tap or two on a phone.' },
-        { question: 'What kinds of stay does KLP Residency offer?', answer: 'KLP Residency offers corporate apartments near Technopark and a homestay for families and groups in Thiruvananthapuram. Docking Station Technologies gave each one its own page on the website, covering rooms, facilities and nearby places, so guests can compare the two and see which suits their trip.' },
+        { question: 'What kinds of stay does KLP Residency offer?', answer: 'KLP Residency offers corporate apartments near Technopark and a homestay for families and groups in Thiruvananthapuram. We gave each one its own page on the website, covering rooms, facilities and nearby places, so guests can compare the two and see which suits their trip.' },
       ]),
     ].join(''),
   },

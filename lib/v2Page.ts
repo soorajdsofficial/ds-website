@@ -225,7 +225,7 @@ export function mountV2Page(main: HTMLElement) {
     node.replaceWith(...parts);
   }
 
-  const drawnCards = '.ss-features .ss-feature, .ss-product, .ss-product-panel, .ss-work-drawn, .wm-map, .ap-panel, .sp-step';
+  const drawnCards = '.ss-features .ss-feature, .ss-product, .ss-product-panel, .ss-work-drawn, .wm-map, .ap-panel, .sp-step, .bc-card';
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -234,14 +234,14 @@ export function mountV2Page(main: HTMLElement) {
     }
   }, { rootMargin: '0px 0px 120px 0px', threshold: 0.01 });
   // Cards and pictures fade in. Headings, forms and long text pages show straight away, so they can be read at once
-  main.querySelectorAll('.card, .service-card, .case-card, article:not(.ss-article), figure:not(.hero-photo-frame), details, .product-feature, .sp-step').forEach(element => {
+  main.querySelectorAll('.card, .service-card, .case-card, article:not(.ss-article), figure:not(.hero-photo-frame), details, .product-feature, .sp-step, .bc-card').forEach(element => {
     if (reduced.matches || element.closest('.hero, .ds-rv') || element.getBoundingClientRect().top < innerHeight * .9) return;
     element.classList.add('ds-rv');
     // Feature cards and drawn project cards wait until they are on screen, so their staggered entrance is seen (see cardWatch)
     if (!element.matches(drawnCards)) reveal.observe(element);
   });
 
-  // Feature and product cards, drawn project cards, step cards, the Kerala map and the drawing panels: enter once, and run the drawing's motion only while the card is on screen
+  // Feature and product cards, drawn project cards, step cards, band cards, the Kerala map and the drawing panels: enter once, and run the drawing's motion only while the card is on screen
   const cardWatch = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting) target.classList.add('ds-on');

@@ -159,7 +159,7 @@ export default function Footer() {
                 We help you start, run <br />and grow <span>your business.</span>
               </p>
               <div className="ft-actions">
-                <Link className="ft-btn ft-btn-demo" href="/contact?interest=nexus#contact-form" scroll={false}>
+                <Link className="ft-btn ft-btn-demo" href="/contact#contact-form" scroll={false}>
                   Book a Demo
                   {arrow}
                 </Link>
@@ -179,7 +179,11 @@ export default function Footer() {
                   ))}
                 </svg>
               </span>
-              <p>{FOOTER_LINE}</p>
+              <p>
+                {FOOTER_LINE.before}
+                <Link href="/software-company-technopark">{FOOTER_LINE.link}</Link>
+                {FOOTER_LINE.after}
+              </p>
             </div>
           </div>
           <div className="ft-cols">

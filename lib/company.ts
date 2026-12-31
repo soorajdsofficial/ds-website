@@ -23,4 +23,8 @@ export const WHATSAPP_HREF = WHATSAPP_NUMBER
   : '';
 
 // Short version for the footer, where the tagline beside it already says what we do
-export const FOOTER_LINE = 'Founded in 2013 in Technopark, Thiruvananthapuram, with clients in India, the UAE, the USA, Ireland and across Europe.';
+export const FOOTER_LINE = {
+  before: 'Founded in 2013 in ',
+  link: 'Technopark, Thiruvananthapuram',
+  after: ', with clients in India, the UAE, the USA, Ireland and across Europe.',
+};

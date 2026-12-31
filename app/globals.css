@@ -441,7 +441,7 @@ p,small,label,input,textarea,select,button{font-size:var(--type-base)}
 .audit-balanced .check-status{color:var(--link);font-size:16px}
 .audit-balanced .check-status:empty,.audit-balanced .form-status:empty{display:none}
 .audit-balanced .form-card{display:flex;flex-direction:column}
-.audit-balanced .form-card h3{margin-bottom:24px}
+.audit-balanced .form-card :is(h2,h3){margin-bottom:24px}
 .audit-balanced .form-card .field{margin-bottom:20px}
 .audit-balanced .form-card .field label{display:block;margin-bottom:8px;line-height:1.5}
 .audit-balanced .form-card input{min-height:50px}
@@ -493,7 +493,7 @@ p,small,label,input,textarea,select,button{font-size:var(--type-base)}
 .audit-premium .checks input:checked{background:var(--action-blue);border-color:var(--action-blue)}
 .audit-premium .checks input:checked:after{content:"";position:absolute;left:5px;top:2px;width:6px;height:10px;border-right:2px solid white;border-bottom:2px solid white;transform:rotate(45deg)}
 .audit-premium .checks label:has(input:checked){background:#edf8fc;border-color:#afd7e7}
-.audit-premium .form-card h3{margin-bottom:26px}
+.audit-premium .form-card :is(h2,h3){margin-bottom:26px}
 .audit-premium .form-card .field{margin-bottom:22px}
 .audit-premium .field label{font-weight:500;color:var(--ink);transition:color .2s}
 .audit-input-wrap{position:relative}
@@ -1561,7 +1561,7 @@ html body section.audit .audit-section-intro{grid-column:1;grid-row:1;margin:0!i
 html body section.audit .audit-section-intro h2{font-size:clamp(36px,4vw,54px)!important;line-height:1.05!important;margin:10px 0 12px!important}
 html body section.audit .audit-section-intro p{margin:0!important}
 html body section.audit form{grid-column:1;grid-row:2;margin:0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px!important;padding:24px!important;align-self:start}
-html body section.audit form h3{grid-column:1/-1;margin:0 0 2px!important;font-size:20px!important}
+html body section.audit form :is(h2,h3){grid-column:1/-1;margin:0 0 2px!important;font-size:20px!important}
 html body section.audit form .field{margin:0!important}
 html body section.audit form .field label{font-size:13.5px!important;margin-bottom:6px!important}
 html body section.audit form .audit-input-wrap,html body section.audit form input{min-height:48px!important;height:48px}
@@ -1598,7 +1598,7 @@ html body section#audit:not(.au-block) .checks{margin-top:16px!important}
 }
 @media (min-width:1000px){
 html body section#audit:not(.au-block).audit>.container>.two-col>form.form-card{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 14px!important;padding:24px 26px!important}
-html body section#audit:not(.au-block) form.form-card>h3,html body section#audit:not(.au-block) form.form-card>.note,html body section#audit:not(.au-block) form.form-card>.form-status{grid-column:1/-1!important}
+html body section#audit:not(.au-block) form.form-card>:is(h2,h3),html body section#audit:not(.au-block) form.form-card>.note,html body section#audit:not(.au-block) form.form-card>.form-status{grid-column:1/-1!important}
 html body section#audit:not(.au-block) form.form-card>.field{grid-column:auto!important;width:auto!important}
 html body section#audit:not(.au-block) form.form-card>.ds-lux{grid-column:2!important;align-self:end!important;width:100%!important;max-width:none!important}
 html body section#audit:not(.au-block) form.form-card>.ds-lux .ds-lux-in{white-space:nowrap;padding:14px 16px!important}
@@ -1712,8 +1712,8 @@ html body section#audit:not(.au-block) .eyebrow::before{content:"";width:8px;hei
 html body section#audit:not(.au-block) .audit-section-intro>p{display:none}
 /* form */
 html body section#audit:not(.au-block) form.form-card{border-radius:26px!important;box-shadow:0 30px 60px -30px rgba(0,0,0,.55),inset 0 1px 0 #fff!important;position:relative}
-html body section#audit:not(.au-block) form.form-card>h3{display:flex!important;align-items:center;gap:10px}
-html body section#audit:not(.au-block) form.form-card>h3::before{content:"";width:34px;height:34px;border-radius:11px;flex:0 0 34px;background:#E6F6FD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300AEEF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/17px no-repeat}
+html body section#audit:not(.au-block) form.form-card>:is(h2,h3){display:flex!important;align-items:center;gap:10px}
+html body section#audit:not(.au-block) form.form-card>:is(h2,h3)::before{content:"";width:34px;height:34px;border-radius:11px;flex:0 0 34px;background:#E6F6FD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300AEEF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/17px no-repeat}
 html body section#audit:not(.au-block) form.form-card input{background:#F3F7F9!important;border:1px solid transparent!important;border-radius:14px!important}
 html body section#audit:not(.au-block) form.form-card input:focus{background:#fff!important;border-color:#00AEEF!important}
 html body section#audit:not(.au-block) form.form-card .audit-input-wrap{border:0!important;background:none!important}
@@ -3450,36 +3450,20 @@ html body #why.why-block .wd-stat .wd-art{left:auto;right:20px;top:16px;width:12
 #process.hw-block .hw-eyebrow{margin:0 0 clamp(16px,1.2vw,22.8px);font-size:clamp(14px,.945vw,18px);font-weight:700;line-height:1.2;letter-spacing:0;text-transform:uppercase;color:#1c667c}
 #process.hw-block .hw-title{max-width:960px;margin:0 auto;font-family:inherit!important;font-size:clamp(30px,2.625vw,50px)!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important;text-transform:uppercase;color:#000}
 #process.hw-block .hw-accent{background:linear-gradient(90deg,#0dafdf,#94ca4c);-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:transparent}
-#process.hw-block .hw-steps{display:grid;grid-template-columns:minmax(0,250.7fr) minmax(0,302.7fr) minmax(0,187.1fr) minmax(0,302.7fr) minmax(0,250.7fr);grid-template-rows:clamp(130px,9.66vw,184px);gap:clamp(16px,1.82vw,34.7px);margin:clamp(32px,2.835vw,54px) 0 0;padding:0;list-style:none}
-#process.hw-block .hw-steps::after{content:"";grid-column:3;grid-row:1;justify-self:center;align-self:center;height:100%;aspect-ratio:1;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12h17M15 6.5l5.5 5.5-5.5 5.5'/%3E%3C/svg%3E") 50% 50%/clamp(30px,2.4vw,46px) no-repeat,#8cc63e;box-shadow:0 14px 32px rgba(140,198,62,.38);animation:hwNudge 2.6s ease-in-out infinite}
-@keyframes hwNudge{0%,55%,100%{background-position:50% 50%,0 0}70%{background-position:calc(50% + 8px) 50%,0 0}}
-#process.hw-block .hw-step{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:0 clamp(14px,1.3vw,24px);overflow:hidden;border-radius:999px;text-align:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
-#process.hw-block .hw-s1{grid-column:1}#process.hw-block .hw-s2{grid-column:2}#process.hw-block .hw-s3{grid-column:4}#process.hw-block .hw-s4{grid-column:5}
-#process.hw-block .hw-txt{background:linear-gradient(145deg,#f6f8fa 0%,#e9eef1 55%,#e4eaee 100%);box-shadow:0 16px 32px rgba(20,46,64,.13),inset 0 1px 0 rgba(255,255,255,.9);color:#142e40}
-#process.hw-block .hw-img{background:#1d3142;box-shadow:0 16px 32px rgba(20,46,64,.2);color:#fff}
-#process.hw-block .hw-img::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,30,46,.5),rgba(12,30,46,.62))}
-#process.hw-block .hw-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-#process.hw-block .hw-grad{background:radial-gradient(circle at 30% 18%,#43c8f3 0%,rgba(67,200,243,0) 55%),linear-gradient(150deg,#16b4ec 0%,#00a2e2 60%,#0092d4 100%);box-shadow:0 14px 36px rgba(0,168,232,.42);color:#fff}
-#process.hw-block .hw-num{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#process.hw-block .hw-name{margin:0;font-family:inherit!important;font-size:clamp(24px,1.785vw,34px)!important;font-weight:500!important;line-height:1.2!important;letter-spacing:0!important;color:inherit}
-#process.hw-block .hw-text{max-width:9.4em;margin:7px 0 0;font-size:clamp(13px,.79vw,15px);font-weight:400;line-height:1.5;color:#3f5261}
-#process.hw-block :is(.hw-img,.hw-grad) .hw-text{font-weight:500;color:rgba(255,255,255,.94)}
-#process.hw-block .hw-s2 .hw-text{max-width:13.2em}
-#process.hw-block .hw-s3 .hw-text{max-width:11.4em}
-@media(hover:hover){#process.hw-block .hw-step:hover{transform:translateY(-5px)}#process.hw-block .hw-step:hover .hw-bg{transform:scale(1.06)}}
-@media(max-width:1100px){
-#process.hw-block .hw-steps{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(140px,auto);max-width:720px;margin-inline:auto}
-#process.hw-block :is(.hw-s1,.hw-s2,.hw-s3,.hw-s4){grid-column:auto}
-#process.hw-block .hw-steps::after{display:none}
-#process.hw-block .hw-step{padding:24px 32px}
-#process.hw-block .hw-text{max-width:15em}
-}
+/* four equal plain cards, numbered 1 to 4 (Audit 6) */
+#process.hw-block .hw-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.67vw,24px);margin:clamp(32px,2.835vw,54px) 0 0;padding:0;list-style:none}
+#process.hw-block .hw-step{display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:clamp(24px,2vw,32px);border:1px solid #dfe7ec;border-radius:20px;background:#fff;text-align:left}
+#process.hw-block .hw-num{display:grid;place-items:center;width:44px;height:44px;margin-bottom:20px;border-radius:50%;background:#e3f5fb;font-size:18px;font-weight:700;line-height:1;color:#1c667c}
+#process.hw-block .hw-name{margin:0;font-family:inherit!important;font-size:clamp(22px,1.6vw,28px)!important;font-weight:500!important;line-height:1.2!important;letter-spacing:0!important;color:#102f4c}
+#process.hw-block .hw-text{margin:10px 0 0;line-height:1.6;color:#3f5261}
+@media(max-width:1000px){#process.hw-block .hw-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
-#process.hw-block .hw-steps{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(124px,auto);gap:16px}
-#process.hw-block .hw-step{border-radius:62px}
+#process.hw-block .hw-steps{grid-template-columns:minmax(0,1fr);gap:12px}
+#process.hw-block .hw-step{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;padding:20px}
+#process.hw-block .hw-num{grid-row:1/3;margin:0}
+#process.hw-block .hw-text{margin-top:6px}
 }
 @media(max-width:480px){#process.hw-block .hw-inner{padding-inline:20px}}
-@media(prefers-reduced-motion:reduce){#process.hw-block .hw-steps::after{animation:none}#process.hw-block :is(.hw-step,.hw-bg){transition:none}#process.hw-block :is(.hw-step:hover,.hw-step:hover .hw-bg){transform:none}}
 
 /* Free Digital Audit: Figma "Docking Station_v1", section y9233–10304 ("image 12" flattened cards plus live heading and button). */
 #audit.au-block{--au-blue:#0dafdf;--au-green:#94ca4c;--section-start-gap:clamp(72px,9.87vw,188px);--section-end-gap:clamp(64px,8.27vw,157.5px);position:relative;display:block!important;min-height:0!important;overflow:hidden;margin:0;padding:var(--section-start-gap) 0 var(--section-end-gap);border-radius:0;background:radial-gradient(ellipse 55% 60% at 100% 0%,rgba(18,92,140,.45),rgba(18,92,140,0) 70%),linear-gradient(90deg,rgba(3,14,28,.35) 0%,rgba(3,14,28,0) 50%),var(--bg-au2) center/cover no-repeat,#061630!important;color:#fff;font-family:var(--body)}
@@ -3976,7 +3960,7 @@ html body main a.sp-cta-btn:focus-visible{outline:2px solid #102e43;outline-offs
 /* our approach */
 html body main section.sp-approach{--section-start-gap:clamp(64px,6.67vw,128px)!important;--section-end-gap:clamp(64px,6.67vw,128px)!important;background:#fff}
 html body main .sp-step-n{font-size:clamp(13px,.9vw,15px);font-weight:700;line-height:1.3;text-transform:uppercase;color:#4e6574}
-html body main .sp-step h3{margin:0!important;font-family:var(--body),Inter,sans-serif!important;font-size:clamp(20px,1.53vw,26px)!important;font-weight:600!important;line-height:1.3!important;letter-spacing:0!important;color:#102e43!important}
+html body main .sp-step h3{margin:0!important;font-family:var(--body),Inter,sans-serif!important;font-size:clamp(18px,1.39vw,24px)!important;font-weight:600!important;line-height:1.3!important;letter-spacing:0!important;color:#0d3a5c!important}
 html body main .sp-step p{margin:0!important;font-size:clamp(15px,1.04vw,18px)!important;line-height:1.6!important;color:#4e6574!important}
 @media(max-width:1100px){html body main .sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){html body main .sp-cta-inner{flex-direction:column;align-items:flex-start}}
@@ -4115,10 +4099,10 @@ html body main .ss-feature-grid .ss-feature-body h3{color:#0d3a5c!important}
 html body main .ss-feature-grid .ss-feature-body p{color:#000!important}
 html body main .ss-feature-grid .ss-feature-body a.sp-explore{color:#0d3a5c!important}
 
-/* ===== Home page: the same space above and below every section (120px desktop, 96px tablet, 72px mobile) ===== */
-:root{--home-gap:72px}
-@media(min-width:700px){:root{--home-gap:96px}}
-@media(min-width:1200px){:root{--home-gap:120px}}
+/* ===== Home page: the same space above and below every section (80px desktop, 64px tablet, 48px mobile) ===== */
+:root{--home-gap:48px}
+@media(min-width:700px){:root{--home-gap:64px}}
+@media(min-width:1200px){:root{--home-gap:80px}}
 html body main[data-page="index"]>section:is(#why,#services,#industries,#work,#testimonials,#products,#process,#audit,#faq),html body main[data-page="index"]~section.closing{--section-start-gap:var(--home-gap)!important;--section-end-gap:var(--home-gap)!important}
 /* the product cards leave 10px of clear space under their last line */
 html body main[data-page="index"]>section#products{--section-end-gap:calc(var(--home-gap) - 10px)!important}
@@ -4205,7 +4189,7 @@ html body main .ss-gallery-tile figcaption::before,.gallery-lightbox .gallery-li
 @media(max-width:480px){html body main .ss-gallery-strip{grid-template-columns:minmax(0,1fr)}}
 html body main .ss-lead.ss-intro{max-width:920px}
 html body section#audit:not(.au-block) .audit-scope{margin-top:24px}
-html body section#audit:not(.au-block) .audit-scope h3{margin:0 0 12px!important;font-size:18px!important;font-weight:600!important;line-height:1.4!important;color:#fff!important}
+html body section#audit:not(.au-block) .audit-scope :is(h2,h3){margin:0 0 12px!important;font-size:18px!important;font-weight:600!important;line-height:1.4!important;color:#fff!important}
 html body section#audit:not(.au-block) .audit-scope ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 html body section#audit:not(.au-block) .audit-scope li{position:relative;padding-left:26px;font-size:15px;line-height:1.5;color:#e9f3f7}
 html body section#audit:not(.au-block) .audit-scope li::before{content:"";position:absolute;left:3px;top:.32em;width:6px;height:11px;border:solid #8cc63e;border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -4375,13 +4359,13 @@ html body main .enquiry-form .form-status[data-state=success]{margin:16px 0!impo
 /* Long place names in a page heading stay inside the screen on phones */
 @media(max-width:480px){html body main section.sp-hero.sp-hero-long:has(.sp-hero-title) .sp-hero-title.sp-hero-title{font-size:min(6.6vw,28px)!important}}
 
-/* Inner pages on desktop: the same 120px section spacing as Home. When two sections in a row share a background,
-   the first gives up its bottom space, so there is one 120px space between them and not two */
+/* Inner pages on desktop: the same 80px section spacing as Home. When two sections in a row share a background,
+   the first gives up its bottom space, so there is one 80px space between them and not two */
 @media(min-width:1200px){
 html body main:not([data-page="index"])>section:is(.sp-what,.sp-approach,.sp-cta,#faq):not(.ss-utility),html body main:not([data-page="index"])~section.closing{--section-start-gap:var(--home-gap)!important;--section-end-gap:var(--home-gap)!important}
 html body main:not([data-page="index"])>section#audit:not(.au-block).audit{padding-block:var(--home-gap)!important}
 html body main:not([data-page="index"])>section:is(.ss-grey,.sp-cta:not(.ss-white)):not(#ds-a):has(+ :is(.ss-grey,.sp-cta:not(.ss-white))),html body main:not([data-page="index"])>section:is(.sp-what:not(.ss-grey),.sp-approach,.sp-cta.ss-white):not(#ds-a):has(+ :is(.sp-what:not(.ss-grey),.sp-approach,.sp-cta.ss-white)){--section-end-gap:0px!important}
-/* the FAQ has its own tinted background, so that 120px is shared equally on both sides of its edge */
+/* the FAQ has its own tinted background, so that 80px is shared equally on both sides of its edge */
 html body main:not([data-page="index"])>section:is(.ss-grey,.sp-cta:not(.ss-white)):not(#ds-a):has(+ #faq){--section-end-gap:calc(var(--home-gap) / 2)!important}
 html body main:not([data-page="index"])>section:is(.ss-grey,.sp-cta:not(.ss-white)) + section#faq.fq-block{--section-start-gap:calc(var(--home-gap) / 2)!important}
 }
@@ -4395,10 +4379,10 @@ body:not(#x#x#x) :is(.closing h2,.sp-title,.wd-title,.sv-title,.in-title,.pr-tit
 body:not(#x#x#x) .wd-num{font-size:28px!important}
 body:not(#x#x#x) #products.pr-block{--pr-name-size:clamp(24px,8vw,28px);--pr-space:12px}
 body:not(#x#x#x) :is(.in-name,.hw-name){font-size:21px!important}
-body:not(#x#x#x) :is(.in-tab-name,.fq-card-title,.sp-step h3,.ss-product-name){font-size:18px!important}
-body:not(#x#x#x) :is(.wd-reason h3,.wd-label,.au-block .form-card h3,.au-rtitle,.sp-card-body h3,.ss-feature-body h3,.ss-work-body h3,.ss-gallery-tile figcaption,.ss-contact-main,.ss-contact-main a){font-size:17px!important}
+body:not(#x#x#x) :is(.in-tab-name,.fq-card-title,.ss-product-name){font-size:18px!important}
+body:not(#x#x#x) :is(.wd-reason h3,.wd-label,.au-block .form-card h3,.au-rtitle,.sp-card-body h3,.ss-feature-body h3,.st-copy h3,.ss-work-body h3,.ss-gallery-tile figcaption,.ss-contact-main,.ss-contact-main a){font-size:17px!important}
 body:not(#x#x#x) :is(.hb-lead,.wd-about p,.in-solutions h4,.wb-text,.pr-text,.ss-mail){font-size:16px!important}
-body:not(#x#x#x) :is(.wd-reason p,.in-text,.pr-tag,.hw-num,.au-lead,.au-checks legend,.closing p,.ss-lead,.sp-cta-copy>p,.sp-hero-lead,.ss-contact .note,.contact-method p:not(.ss-contact-main),.ss-article :is(p,li)){font-size:15px!important}
+body:not(#x#x#x) :is(.wd-reason p,.in-text,.pr-tag,.au-lead,.au-checks legend,.closing p,.ss-lead,.sp-cta-copy>p,.sp-hero-lead,.ss-contact .note,.contact-method p:not(.ss-contact-main),.ss-article :is(p,li)){font-size:15px!important}
 body:not(#x#x#x) :is(.hb-cta,.hb-work,.wd-more,.sv-more,.wb-btn,.pr-more,.pr-explore,.fq-card-link)>span,body:not(#x#x#x) :is(.hb-cta,.wb-btn){font-size:15px!important}
 }
 
@@ -4955,8 +4939,6 @@ body:not(#x#x#x#x) .closing .contact-row :is(.contact-value,.contact-value-text)
 body:not(#x#x#x#x) footer.ft-block .ft-tagline{font-size:clamp(30px,2.62vw,44px);font-weight:600;line-height:1.2;letter-spacing:0} /* 18 */
 body:not(#x#x#x#x) footer.ft-block :is(.ft-note p,.ft-links a){font-size:16px} /* 18 */
 body:not(#x#x#x#x) #email-review h2{font-size:32px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important} /* 19 */
-@media(min-width:1101px) and (max-width:1399px){body:not(#x#x#x#x) main[data-page=index] .hw-text{font-size:14px}} /* 9: the round shapes are smallest here */
-@media(min-width:1400px){body:not(#x#x#x#x) main[data-page=index] :is(.hw-s1,.hw-s4) .hw-text{max-width:13.8em}} /* 9: wider lines, so nothing is tight in the round shapes */
 @media(max-width:1100px){body:not(#x#x#x#x) main[data-page=index] .sv-name{padding-right:1cqi;font-size:clamp(16px,6.62cqi,18px)!important}} /* 7: tablets */
 @media(max-width:640px){
 body:not(#x#x#x#x) :is(main[data-page=index] :is(.wb-title,.nb-title),.closing .closing-banner h2,footer.ft-block .ft-tagline){font-size:clamp(24px,7.2vw,27px)!important} /* 3, 17, 18 */
@@ -4981,8 +4963,8 @@ body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-hero-lead,.ss-lead,.sp-ct
 body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-eyebrow,.fq-eyebrow){font-size:clamp(14px,1.111vw,18px)!important;letter-spacing:0!important} /* 4 */
 body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-title,.ss-form-title){font-size:clamp(30px,2.62vw,50px)!important;line-height:1.2!important} /* 5, 16 */
 body:not(#x#x#x#x) main:not([data-page=index]) .ss-form-title{text-transform:uppercase} /* 16 */
-body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-card-body,.ss-feature-body,.ss-work-body) h3{font-size:clamp(19px,1.159vw,22px)!important;font-weight:500!important} /* 7 */
-body:not(#x#x#x#x) main:not([data-page=index]) :is(.ss-product-name,.sp-step h3,.ss-stage-link h3){font-weight:500!important} /* 7, 8 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-card-body,.ss-feature-body,.st-copy,.ss-work-body) h3{font-size:clamp(19px,1.159vw,22px)!important;font-weight:500!important} /* 7 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.ss-product-name,.ss-stage-link h3){font-weight:500!important} /* 7, 8 */
 body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-card-body p,.ss-feature-body p:not(.ss-product-name),.ss-work-body .ss-work-text,.sp-step p,.ss-stage-link p,.ss-table-sec :is(th,td)){font-size:clamp(16px,.945vw,18px)!important;line-height:1.6!important} /* 9 */
 body:not(#x#x#x#x) main:not([data-page=index]) .wm-copy li,body:not(#x#x#x#x) main:not([data-page=index]) .wm-copy li>span{font-weight:500!important} /* 10 */
 body:not(#x#x#x#x) main:not([data-page=index]) :is(.ss-work-tag,.sp-step-n,.sp-num,.ss-facts dt){font-size:clamp(14px,.79vw,15px)!important} /* 11 */
@@ -4996,7 +4978,7 @@ body:not(#x#x#x#x) main:not([data-page=index]) :is(.fq-call-title,.fq-call-num){
 body:not(#x#x#x#x) main:not([data-page=index]) :is(.ss-contact,.ss-audit) .field label{font-size:clamp(14px,.84vw,16px)!important} /* 16, 17 */
 body:not(#x#x#x#x) main:not([data-page=index]) :is(.ss-contact,.ss-audit) .label-optional{font-size:.9em!important} /* 16, 17 */
 body:not(#x#x#x#x) main:not([data-page=index]) .ss-contact .eyebrow{font-size:14px!important;letter-spacing:.5px!important} /* 16 */
-body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit :is(.form-card>h3,.report-head>b,.audit-scope>h3){font-size:clamp(18px,1.1vw,21px)!important;font-weight:500!important;letter-spacing:0!important} /* 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit :is(.form-card>:is(h2,h3),.report-head>b,.audit-scope>:is(h2,h3)){font-size:clamp(18px,1.1vw,21px)!important;font-weight:500!important;letter-spacing:0!important} /* 17 */
 body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit .form-card .note{font-size:clamp(13px,.8vw,15.4px)!important;line-height:1.54!important} /* 17 */
 body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit .audit-score-caption{font-size:clamp(15px,.945vw,18px)!important} /* 17 */
 body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit :is(.score>span,.audit-scope li,fieldset label>span){font-size:clamp(15px,.89vw,17px)!important} /* 17 */
@@ -5020,17 +5002,17 @@ body:not(#x#x#x#x#x) main:not([data-page=index]) .sp-hero-title{font-size:30px!i
 body:not(#x#x#x#x#x) main:is([data-page=clinic-management-software-thiruvananthapuram],[data-page=software-company-technopark]) .sp-hero-title{font-size:min(6.6vw,30px)!important} /* 1: the word Thiruvananthapuram fits */
 body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.sp-hero-lead,.ss-lead,.sp-cta-copy>p,.search-page-status){font-size:16px!important} /* 3, 6 */
 body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.sp-title,.ss-form-title){font-size:clamp(24px,7.2vw,27px)!important} /* 5, 16 */
-body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.sp-card-body,.ss-feature-body,.ss-work-body) h3{font-size:17px!important} /* 7 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.sp-card-body,.ss-feature-body,.st-copy,.ss-work-body) h3{font-size:17px!important} /* 7 */
 body:not(#x#x#x#x#x) main:not([data-page=index]) :is(:is(.sp-card-body p,.ss-feature-body p:not(.ss-product-name),.ss-work-body .ss-work-text,.sp-step p,.ss-stage-link p,.ss-table-sec :is(th,td)),.fq-item p,.ss-gallery-tile figcaption){font-size:15px!important} /* 9, 15, 20 */
 body:not(#x#x#x#x#x) main:not([data-page=index]) :is(:is(a.sp-cta-btn,button.sp-flat,button.sp-flat .inner),:is(a.sp-explore,a.ss-all:not(.ss-mail))){font-size:15px!important} /* 12, 13 */
 body:not(#x#x#x#x#x) main:not([data-page=index]) .fq-item summary{font-size:16px!important} /* 15 */
-body:not(#x#x#x#x#x) main:not([data-page=index]) .ss-audit :is(.form-card>h3,.report-head>b,.audit-scope>h3){font-size:17px!important} /* 17 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) .ss-audit :is(.form-card>:is(h2,h3),.report-head>b,.audit-scope>:is(h2,h3)){font-size:17px!important} /* 17 */
 body:not(#x#x#x#x#x) main:not([data-page=index]) .ss-audit .audit-score-value strong{font-size:19px!important} /* 17 */
 body:not(#x#x#x#x#x) main:not([data-page=index]) .ss-audit fieldset>legend{font-size:15px!important} /* 17 */
 body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.ss-article h2,.cr-grid h2.sp-title){font-size:21px!important} /* 18, 19 */
 body:not(#x#x#x#x#x) main:not([data-page=index]) a.sp-cta-btn{padding-inline:14px} /* 14 */
 body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.wm-copy,.ss-start) a.sp-cta-btn{gap:8px;padding-inline:8px} /* 14 */
-body:not(#x#x#x#x#x) main:not([data-page=index]) .ss-proof .sp-title{font-size:min(6.6vw,27px)!important} /* 1: Thiruvananthapuram fits in this heading too */
+body:not(#x#x#x#x#x) main:not([data-page=index]) .bc-card #local-use.sp-title{font-size:min(5.4vw,27px)!important} /* 1: Thiruvananthapuram fits inside this card */
 }
 @media(max-width:380px){
 body:not(#x#x#x#x#x) main:not([data-page=index]) a.sp-cta-btn.sp-cta-btn{font-size:14px!important;letter-spacing:.2px!important;padding-inline:8px} /* 14: long buttons stay on one line on small phones */
@@ -5218,3 +5200,85 @@ html body main .sp-step:hover::before,html body main .sp-step:hover .st-card,.sp
 @keyframes st-fill{from{transform:scaleY(0)}}
 @keyframes st-light{0%{transform:translateY(-101%)}26%,to{transform:translateY(101%)}}
 }
+
+/* Band cards: "In daily use since", "Work close to home" and "Not sure where to start?" (bandCard in lib/blocks.ts).
+   A white framed card on the grey band, with the text beside a drawing that moves only while the card is on screen */
+html body main .bc-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:10px;padding:10px;border:1px solid #dfe8ee;border-radius:24px;background:#fff;transition:border-color .25s ease,box-shadow .25s ease}
+html body main .bc-card .sp-cta-copy{justify-content:center;max-width:none;padding:clamp(28px,3.4vw,60px) clamp(24px,3vw,56px)}
+html body main .bc-card .sp-cta-copy p{text-wrap:pretty}
+html body main .bc-card .bc-point{display:flex;gap:12px}
+html body main .bc-card .bc-point::before{content:"";flex:none;width:26px;height:26px;margin-top:.15em;border-radius:50%;background:#e9f5d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d9a1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/15px no-repeat}
+html body main .bc-card :is(a.ss-all,.ds-cta-row){align-self:flex-start;margin-top:14px}
+html body main .bc-card .ss-feature-media{display:flex;align-items:center;justify-content:center;height:auto;min-height:clamp(260px,23vw,400px);margin:0;overflow:hidden;border-radius:16px;background:linear-gradient(145deg,#e0f3fa,#eff8e4)}
+html body main .bc-card .ss-feature-art{width:92%;height:auto;max-width:none}
+html body main .bc-card .ss-feature-art.bc-small{width:66%}
+@media(hover:hover){
+html body main .bc-card:hover{border-color:#8cc63e;box-shadow:0 24px 44px -30px rgba(16,47,76,.5)}
+.bc-card:hover .ss-feature-art .fa-slide{transform:translateX(5px)}
+.bc-card:hover .ss-feature-art .fa-lift{transform:translateY(-4px)}
+}
+@media(max-width:980px){
+html body main .bc-card{grid-template-columns:minmax(0,1fr)}
+html body main .bc-card .ss-feature-media{order:-1;min-height:0;padding-block:28px}
+}
+@media(max-width:640px){
+html body main .bc-card .sp-cta-copy{padding:18px 12px 20px}
+html body main .bc-card .ss-feature-media{padding-block:18px}
+}
+@media(prefers-reduced-motion:no-preference){html body main .bc-card.ds-rv.ds-on{animation:fa-enter .75s cubic-bezier(.2,.8,.2,1) backwards}}
+@media(prefers-reduced-motion:reduce){html body main .bc-card{transition:none}.bc-card:hover .ss-feature-art .fa-move{transform:none!important}}
+
+/* ===== Audit 6, 31 Dec 2026 ===== */
+/* Home uses the same side margins and content width as the inner pages (72px each side at 1440) */
+:root{--page-pad:clamp(20px,5vw,80px)}
+html body main[data-page="index"] :is(.hb-inner,.wd-inner,.sv-inner,.nb-inner,.in-inner,.wb-inner,.pr-inner,.hw-inner,.au-inner,.fq-inner):not(#x#x){max-width:calc(1430px + 2 * var(--page-pad));padding-inline:var(--page-pad)}
+html body main[data-page="index"] #products :is(.pr-list,.pr-tiles){max-width:none}
+/* Privacy and Terms: a short plain heading, no photo */
+html body main section.sp-hero.ss-hero-plain{min-height:200px}
+html body main section.sp-hero.ss-hero-plain .sp-hero-inner{padding-block:40px}
+/* The company's Technopark page, linked from the footer note */
+footer.ft-block .ft-note p a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px}
+footer.ft-block .ft-note p a:hover{text-decoration-color:currentColor}
+/* Home products on phones: product names below the section heading in size, Nexus, Hospital and PharmaSense in full,
+   the other products as a short list without a second demo button */
+@media(max-width:640px){
+body:not(#x#x#x#x) #products.pr-block{--pr-name-size:22px}
+body:not(#x#x#x#x) #products.pr-block .pr-tile-name{font-size:19px!important}
+#products.pr-block .pr-tiles{gap:12px;margin-top:12px}
+#products.pr-block .pr-list{gap:12px}
+#products.pr-block .pr-tile{gap:6px;padding:18px}
+#products.pr-block .pr-tile-main{flex-direction:row;gap:14px}
+#products.pr-block .pr-tile-icon{width:48px;height:48px;border-radius:14px}
+#products.pr-block .pr-tile-icon svg{width:30px;height:30px}
+#products.pr-block .pr-tile-text{margin-top:6px}
+#products.pr-block .pr-tile .pr-actions{margin-top:0;padding:0 0 0 62px;border-top:0}
+#products.pr-block .pr-tile .pr-btn{display:none}
+#products.pr-block .pr-short{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 14px;padding:18px;background:#fff}
+#products.pr-block .pr-short :is(.pr-tag,.pr-chips,.pr-photo img,.pr-caption,.pr-btn){display:none}
+#products.pr-block .pr-short .pr-photo::after{display:none}
+#products.pr-block .pr-short .pr-side{display:contents}
+#products.pr-block .pr-short .pr-photo{grid-area:1/1;width:48px;height:48px;aspect-ratio:auto;border-radius:14px;background:linear-gradient(145deg,#e3f5fb,#f0f8e6)}
+#products.pr-block .pr-short .pr-orb{inset:0;width:48px;height:48px;background:none;box-shadow:none}
+#products.pr-block .pr-short .pr-copy{grid-area:1/2;align-self:start}
+body:not(#x#x#x#x) #products.pr-block .pr-short .pr-name{max-width:none;margin:0;font-size:19px!important;line-height:1.2!important}
+body:not(#x#x#x#x) #products.pr-block .pr-short .pr-text{margin-top:6px;font-size:15px!important;line-height:1.6}
+#products.pr-block .pr-short .pr-actions{grid-area:2/2;margin:0}
+}
+/* Audit page: the two box titles are now H2 for the right heading order, and keep their previous look */
+html body main section#audit:not(.au-block):not(#x#x) :is(.form-card,.audit-scope)>h2{max-width:none!important;line-height:1.35!important;letter-spacing:0!important}
+html body main section#audit:not(.au-block):not(#x#x) .form-card>h2{margin-bottom:0!important}
+
+/* ===== Section spacing, 31 Dec 2026: every section on every page has the same space above and below =====
+   80px on desktop, 64px on tablets, 48px on phones (--home-gap). When two sections in a row share a background there is
+   no visible edge between them, so the first gives up its bottom space and the gap stays one 80px, not 160px.
+   The FAQ is not part of that: its blue glow starts at a visible line, so the section above it keeps its own bottom space.
+   Photo headers (.sp-hero) centre their text instead. :not(#x...) only adds weight, so this wins over every rule above. */
+html body :is(main>section:not(.sp-hero),main~section.closing):not(#x#x#x#x#x){--section-start-gap:var(--home-gap)!important;--section-end-gap:var(--home-gap)!important;padding-top:var(--home-gap)!important;padding-bottom:var(--home-gap)!important}
+html body main>section:is(.sp-what:not(.ss-grey),.sp-approach,.sp-cta.ss-white,.sp-cta.ss-start):has(+ :is(.sp-what:not(.ss-grey),.sp-approach,.sp-cta.ss-white,.sp-cta.ss-start)):not(#x#x#x#x#x),
+html body main>section:is(.ss-grey,.sp-cta:not(.ss-white,.ss-start)):has(+ :is(.ss-grey,.sp-cta:not(.ss-white,.ss-start))):not(#x#x#x#x#x),
+html body main>section.nb-block:not(#x#x#x#x#x){--section-end-gap:0px!important;padding-bottom:0!important}
+/* the product cards leave 10px of clear space under their last line */
+html body main>section#products:not(#x#x#x#x#x){padding-bottom:calc(var(--home-gap) - 10px)!important}
+@media(max-width:1199px){html body main>section#products:not(#x#x#x#x#x){padding-bottom:calc(var(--home-gap) - 12px)!important}}
+/* the audit intro shows no text, but on phones its empty row still added 32px above the form */
+@media(max-width:767px){html body main>section.ss-audit#audit:not(#x) .audit-section-intro{display:none}}

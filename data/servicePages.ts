@@ -16,7 +16,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       heroBlock({
         image: { src: '/images/ds-service-digital-presence-hero.webp', alt: 'Street of lit shopfronts and palm trees at dusk' },
         title: 'Be the business people find, on Google and in AI answers.',
-        lead: 'Customers now ask Google, maps and AI assistants like ChatGPT which clinic, shop or studio to choose. We make sure your details are right everywhere, your reviews are answered, and the answers they get point to you.',
+        lead: 'Customers in Trivandrum now ask Google, maps and AI assistants like ChatGPT which clinic, shop or studio to choose. We make sure your details are right everywhere, your reviews are answered, and the answers they get point to you.',
+        button: { label: 'Talk about your visibility', href: '/contact?interest=growth#contact-form' },
       }),
       featureGrid({
         ...TILES,
@@ -42,8 +43,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'What is AI search visibility, or AEO and GEO?', answer: 'AI search visibility means making sure assistants like ChatGPT, Gemini and Google’s AI answers describe your business correctly and recommend it. AEO (answer engine optimisation) and GEO (generative engine optimisation) are the methods. Docking Station Technologies writes clear pages, FAQs and structured data that these assistants can read and quote.' },
         { question: 'How is local SEO different from AI search optimisation?', answer: 'Local SEO helps you rank on Google Search and Maps when nearby customers search. AI search optimisation helps assistants choose and quote you in a written answer. They overlap: correct listings, reviews and clear pages help both. Docking Station Technologies works on both together, so you appear wherever customers ask.' },
-        { question: 'How soon do search and AI visibility results show?', answer: 'Fixes to your Google Business Profile and listings often show within a few weeks. Rankings and AI answers build over several months of steady work on pages, reviews and content. Docking Station Technologies reports progress every month, so you can see what is moving and what comes next.' },
-        { question: 'Does Docking Station manage Google Business Profiles and reviews?', answer: 'Yes. Docking Station Technologies sets up or corrects your Google Business Profile, chooses the right categories, keeps hours and photos current, posts updates and replies to reviews. We also help you ask happy customers for reviews at the right moment, usually on WhatsApp after a visit.' },
+        { question: 'How soon do search and AI visibility results show?', answer: 'Fixes to your Google Business Profile and listings often show within a few weeks. Rankings and AI answers build over several months of steady work on pages, reviews and content. We report progress every month, so you can see what is moving and what comes next.' },
+        { question: 'Does Docking Station manage Google Business Profiles and reviews?', answer: 'Yes. We set up or correct your Google Business Profile, choose the right categories, keep hours and photos current, post updates and reply to reviews. We also help you ask happy customers for reviews at the right moment, usually on WhatsApp after a visit.' },
       ]),
     ].join(''),
   },
@@ -55,8 +56,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     body: [
       heroBlock({
         image: { src: '/images/hero-careers-unique.webp', alt: 'Studio workbench with a drawing tablet, notebooks, headphones and electronics' },
-        title: 'Look the part, and stay in front of your customers.',
-        lead: 'A clear brand, regular videos and useful posts keep your business in people’s minds between visits. We plan, shoot, edit and post, so your team can focus on the work.',
+        title: 'Branding, video and social content in Trivandrum.',
+        lead: 'Look the part, and stay in front of your customers. A clear brand, regular videos and useful posts keep your business in people’s minds between visits. We plan, shoot, edit and post, so your team can focus on the work.',
         button: { label: 'Plan your content with us', href: '/contact?interest=content#contact-form' },
       }),
       featureGrid({
@@ -84,8 +85,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Does Docking Station shoot videos on location?', answer: 'Yes. Docking Station Technologies plans and shoots videos at your clinic, shop, studio or property, with a story script agreed in advance. We handle filming, editing, music, captions and voiceovers in Malayalam or English, so the finished video is ready to post.' },
         { question: 'What are AI-made videos, and when do they make sense?', answer: 'AI-made videos are built with AI tools for visuals and voice instead of a camera shoot. Docking Station Technologies uses them for offers, explainers and quick updates where speed matters. For your space, your team and real customers, we still recommend a proper shoot, and most plans mix both.' },
-        { question: 'How many videos and posts does a monthly content plan include?', answer: 'It depends on your goals and season. A typical Docking Station Technologies plan includes several videos and around twenty posts a month across Instagram, Facebook and YouTube. We agree the counts, shoot days and calendar before the month starts, so there are no surprises.' },
-        { question: 'Can Docking Station design our logo and brand kit?', answer: 'Yes. Docking Station Technologies designs logos and full brand kits: colours, fonts, post templates, signboards and print material. We often do this for new businesses before opening day, so the board, the website and the first posts all look like one brand.' },
+        { question: 'How many videos and posts does a monthly content plan include?', answer: 'It depends on your goals and season. A typical plan includes several videos and around twenty posts a month across Instagram, Facebook and YouTube. We agree the counts, shoot days and calendar before the month starts, so there are no surprises.' },
+        { question: 'Can Docking Station design our logo and brand kit?', answer: 'Yes. We design logos and full brand kits: colours, fonts, post templates, signboards and print material. We often do this for new businesses before opening day, so the board, the website and the first posts all look like one brand.' },
       ]),
     ].join(''),
   },
@@ -97,8 +98,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     body: [
       heroBlock({
         image: { src: '/images/ds-service-websites-portals-hero.webp', alt: 'Open glass doors leading into a bright office lobby' },
-        title: 'A better front door to your business.',
-        lead: 'Your website is often the first thing a customer sees. We build sites that answer their questions, work well on a phone, and make it easy to call, book or ask for a quote, in English, Malayalam or any language your customers use.',
+        title: 'Website development in Trivandrum that brings enquiries.',
+        lead: 'A better front door to your business. Your website is often the first thing a customer sees. We build sites that answer their questions, work well on a phone, and make it easy to call, book or ask for a quote, in English, Malayalam or any language your customers use.',
+        button: { label: 'Talk about your website', href: '/contact?interest=website#contact-form' },
       }),
       featureGrid({
         ...TILES,
@@ -141,9 +143,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Can Docking Station build our website in Malayalam and English?', answer: 'Yes. Docking Station Technologies builds bilingual websites in Malayalam and English, and in other languages where needed. Each language gets properly written pages rather than a rough translation, and visitors can switch with one tap. Our hardware and driving school clients both use bilingual sites.' },
         { question: 'What is a customer or partner portal?', answer: 'A portal is a private area of your website where customers, dealers or partners sign in to see their own orders, documents, bookings or status updates. Docking Station Technologies builds portals that connect to your business software, so the information is always current without your staff sending it by hand.' },
-        { question: 'Will our new website work well on phones?', answer: 'Yes. Most of your visitors arrive on a phone, so Docking Station Technologies designs every page for small screens first. Pages load quickly, buttons are easy to tap, and calling, messaging on WhatsApp or asking for a quote takes one or two taps.' },
-        { question: 'Can we update our website ourselves after launch?', answer: 'Yes, where you need to. Docking Station Technologies can include an admin panel to add products, prices, offers or news yourself. If you would rather not, our team makes the changes for you as part of looking after the site.' },
-        { question: 'Does Docking Station handle hosting and domains?', answer: 'Yes. Tell Docking Station Technologies what you already use and what you need. We can set up hosting and your domain, or work with the ones you have, and we agree who is responsible for what as part of the project scope.' },
+        { question: 'Will our new website work well on phones?', answer: 'Yes. Most of your visitors arrive on a phone, so we design every page for small screens first. Pages load quickly, buttons are easy to tap, and calling, messaging on WhatsApp or asking for a quote takes one or two taps.' },
+        { question: 'Can we update our website ourselves after launch?', answer: 'Yes, where you need to. We can include an admin panel to add products, prices, offers or news yourself. If you would rather not, our team makes the changes for you as part of looking after the site.' },
+        { question: 'Does Docking Station handle hosting and domains?', answer: 'Yes. Tell us what you already use and what you need. We can set up hosting and your domain, or work with the ones you have, and we agree who is responsible for what as part of the project scope.' },
       ]),
     ].join(''),
   },
@@ -155,8 +157,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     body: [
       heroBlock({
         image: { src: '/images/hero-tech-mobile.webp', alt: 'Two phones showing an online store and an appointment booking calendar' },
-        title: 'An app your customers keep, and your team actually uses.',
-        lead: 'We build apps for booking, ordering, records and field work, and connect them to the systems you already run, so nothing has to be typed twice.',
+        title: 'Mobile app development in Trivandrum, for customers and staff.',
+        lead: 'An app your customers keep, and your team actually uses. We build apps for booking, ordering, records and field work, and connect them to the systems you already run, so nothing has to be typed twice.',
         button: { label: 'Discuss your app', href: '/contact?interest=mobile-app#contact-form' },
       }),
       featureGrid({
@@ -195,8 +197,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Does Docking Station build Android and iPhone apps?', answer: 'Yes. Docking Station Technologies builds apps for Android and iPhone, for customers and for staff. Our apps connect to the same database as your website and business software, so bookings, orders and records stay in one place. We help you decide whether a store app or an installable web app suits you better.' },
         { question: 'What is an installable web app, and when is it enough?', answer: 'An installable web app opens from a phone’s home screen like an app, but runs from your website, so there is no app store approval or download. Docking Station Technologies recommends one for staff tools and early versions, and a store app when customers need it in their app store.' },
-        { question: 'Can a new app connect to the software we already use?', answer: 'Usually, yes. Docking Station Technologies connects apps to your existing website, billing or clinic software through a shared database or an API, so bookings, orders and records appear in one place. We check what your current system allows before we plan the app.' },
-        { question: 'Who publishes the app and keeps it updated?', answer: 'Docking Station Technologies publishes the app on Google Play and the App Store under your business account, then keeps it updated as Android, iOS and store rules change. New features are added in planned releases, so your users always have a working, current app.' },
+        { question: 'Can a new app connect to the software we already use?', answer: 'Usually, yes. We connect apps to your existing website, billing or clinic software through a shared database or an API, so bookings, orders and records appear in one place. We check what your current system allows before we plan the app.' },
+        { question: 'Who publishes the app and keeps it updated?', answer: 'We publish the app on Google Play and the App Store under your business account, then keep it updated as Android, iOS and store rules change. New features are added in planned releases, so your users always have a working, current app.' },
       ]),
     ].join(''),
   },
@@ -208,8 +210,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     body: [
       heroBlock({
         image: { src: '/images/ds-service-booking-commerce-hero.webp', alt: 'Reception counter with a tablet, card payment terminal and service bell' },
-        title: 'Make the next booking or purchase easier.',
-        lead: 'Customers want to book a slot, reserve a seat or place an order the moment they decide, even at midnight. We build the path from “I want this” to “confirmed”, and send the details straight to your team.',
+        title: 'Online booking and e-commerce websites in Kerala.',
+        lead: 'Make the next booking or purchase easier. Customers want to book a slot, reserve a seat or place an order the moment they decide, even at midnight. We build the path from “I want this” to “confirmed”, and send the details straight to your team.',
+        button: { label: 'Talk about online booking', href: '/contact?interest=booking#contact-form' },
       }),
       featureGrid({
         ...TILES,
@@ -228,15 +231,15 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'Connect It to Your Team', text: 'With confirmations on WhatsApp and the booking in your system.', art: 'messages' },
       ]),
       projectsLikeThis([
-        { title: 'Print and Signage Studio, Attingal', text: 'An online storefront with hundreds of products, options and online payment, with WhatsApp afterwards for names, dates and photos.', icon: 10, art: 'printStorefront', href: '/work/drona' },
+        { title: 'Print and Signage Studio, Kerala', text: 'An online storefront with hundreds of products, options and online payment, with WhatsApp afterwards for names, dates and photos.', icon: 10, art: 'printStorefront', href: '/work/drona' },
         { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Patients book free slots from the website or WhatsApp straight into the clinic’s system.', icon: 7, art: 'clinicBooking', href: '/work/doctorverse' },
         { title: 'Driving School, Thiruvananthapuram', text: 'Learners compare courses and reserve a seat online before visiting.', icon: 5, art: 'drivingSchool', href: '/work/medayil' },
       ]),
       faqBlock([
         { question: 'Can customers book and pay online on our website?', answer: 'Yes. Docking Station Technologies builds booking and checkout flows where customers pick a service, slot or product, pay online where it suits you, and get a confirmation straight away. You choose what needs full payment, a deposit, or payment at your counter.' },
         { question: 'Do online bookings reach our team straight away?', answer: 'Yes. Each booking or order goes into your system the moment it is made, and your team can get a WhatsApp or email alert. Docking Station Technologies connects it to the software you use, so nobody copies details from one screen to another.' },
-        { question: 'Can Docking Station build an online store for our products?', answer: 'Yes. Docking Station Technologies builds online stores with clear categories, product options, search and online payment. For shops with large ranges we organise hundreds of products into easy categories, and connect the store to your billing and stock so prices and availability stay right.' },
-        { question: 'Can customers ask for a quote instead of a fixed-price order?', answer: 'Yes. For custom work like printing, hardware material lists or interiors, Docking Station Technologies builds quote flows: customers choose options or upload their list, and your team receives a ready-to-price request on WhatsApp or email, then replies with the final price.' },
+        { question: 'Can Docking Station build an online store for our products?', answer: 'Yes. We build online stores with clear categories, product options, search and online payment. For shops with large ranges we organise hundreds of products into easy categories, and connect the store to your billing and stock so prices and availability stay right.' },
+        { question: 'Can customers ask for a quote instead of a fixed-price order?', answer: 'Yes. For custom work like printing, hardware material lists or interiors, we build quote flows: customers choose options or upload their list, and your team receives a ready-to-price request on WhatsApp or email, then replies with the final price.' },
       ]),
     ].join(''),
   },
@@ -248,8 +251,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     body: [
       heroBlock({
         image: { src: '/images/ds-service-customer-engagement-hero.webp', alt: 'Café with outdoor tables and warm lights in the evening' },
-        title: 'Reply on time, every time, on the app your customers already use.',
-        lead: 'Most customers would rather send a WhatsApp message than call. We connect WhatsApp to your business so bookings are confirmed, reminders go out and reviews are requested, without anyone typing the same message all day.',
+        title: 'WhatsApp and customer messages for businesses in Kerala.',
+        lead: 'Reply on time, every time, on the app your customers already use. Most customers would rather send a WhatsApp message than call. We connect WhatsApp to your business so bookings are confirmed, reminders go out and reviews are requested, without anyone typing the same message all day.',
+        button: { label: 'Talk about WhatsApp', href: '/contact?interest=engagement#contact-form' },
       }),
       featureGrid({
         ...TILES,
@@ -269,8 +273,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       faqBlock([
         { question: 'Can customer messages go out from our own WhatsApp number?', answer: 'Yes. Docking Station Technologies sets up WhatsApp on your own business number, so customers see your name and can reply to you directly. Confirmations, reminders and updates are sent from that number automatically, and your team can still chat with customers in the usual way.' },
         { question: 'Is it allowed to send offers to customers on WhatsApp?', answer: 'Yes, to customers who have agreed to hear from you, using message templates that WhatsApp approves. Docking Station Technologies sets up opt-in, approved templates and an easy way to stop messages, so your offers reach the right people and your number stays in good standing.' },
-        { question: 'How do automatic review requests work?', answer: 'A day or two after a visit or order, the customer gets a short, friendly WhatsApp message with a direct link to leave a Google review. Docking Station Technologies times it so it arrives while the experience is fresh, and never ties it to a discount.' },
-        { question: 'How do we keep customers coming back after their first visit?', answer: 'Remind them at the right time and make the next step easy. Docking Station Technologies sets up follow-ups such as refill, service or check-up reminders, seasonal updates and one-tap rebooking, all sent automatically on WhatsApp, so returning takes less effort than going elsewhere.' },
+        { question: 'How do automatic review requests work?', answer: 'A day or two after a visit or order, the customer gets a short, friendly WhatsApp message with a direct link to leave a Google review. We time it so it arrives while the experience is fresh, and never tie it to a discount.' },
+        { question: 'How do we keep customers coming back after their first visit?', answer: 'Remind them at the right time and make the next step easy. We set up follow-ups such as refill, service or check-up reminders, seasonal updates and one-tap rebooking, all sent automatically on WhatsApp, so returning takes less effort than going elsewhere.' },
       ]),
     ].join(''),
   },
@@ -282,8 +286,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     body: [
       heroBlock({
         image: { src: '/images/ds-service-business-software-hero.webp', alt: 'Stockroom desk with a computer, barcode scanner and parcels' },
-        title: 'Software shaped around the way you work.',
+        title: 'Business software in Kerala, shaped around the way you work.',
         lead: 'If your team copies the same details into three places, or the owner learns the day’s numbers only at month end, software can help. We build tools around how your business already works, then keep improving them as you grow.',
+        button: { label: 'Talk about your software', href: '/contact?interest=software#contact-form' },
       }),
       featureGrid({
         ...TILES,
@@ -325,14 +330,14 @@ export const SERVICE_PAGES: Record<string, PageData> = {
       ]),
       projectsLikeThis([
         { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'Nexus runs OP, pharmacy, laboratory and home care, with daily figures for the directors.', icon: 7, art: 'clinicNexus', href: '/work/doctorverse' },
-        { title: 'Print and Signage Studio, Attingal', text: 'Billing with stock that reduces against the product master.', icon: 10, art: 'printBilling', href: '/work/drona' },
+        { title: 'Print and Signage Studio, Kerala', text: 'Billing with stock that reduces against the product master.', icon: 10, art: 'printBilling', href: '/work/drona' },
       ]),
       guideBand,
       faqBlock([
         { question: 'When does a business need custom software?', answer: 'When your team copies the same details between notebooks, spreadsheets and apps, when mistakes cost money, or when the owner can’t see today’s numbers today. Docking Station Technologies builds software around how your business already works, so those steps disappear instead of moving to a new screen.' },
         { question: 'Should we choose custom software or a ready-made product?', answer: 'If one of our products already fits, such as Nexus by Docking Station, PharmaSense or our store management system, start there: it is quicker and proven. Docking Station Technologies builds custom software when your work is different enough that a ready-made system would force your team to work around it.' },
-        { question: 'Can Docking Station automate AMC visits, quotations and invoices?', answer: 'Yes. Docking Station Technologies has built service software that schedules AMC visits with reminders, turns the problems found on site into quotations, and turns accepted quotations into invoices from a master price list. It cuts manual typing and the errors that come with it.' },
-        { question: 'Can our existing data move into the new software?', answer: 'Yes, in most cases. Docking Station Technologies moves customers, products, stock, bills and history from spreadsheets or your old software, checks it, and keeps a record of what was moved. We plan the switch so daily work carries on while the move happens.' },
+        { question: 'Can Docking Station automate AMC visits, quotations and invoices?', answer: 'Yes. We have built service software that schedules AMC visits with reminders, turns the problems found on site into quotations, and turns accepted quotations into invoices from a master price list. It cuts manual typing and the errors that come with it.' },
+        { question: 'Can our existing data move into the new software?', answer: 'Yes, in most cases. We move customers, products, stock, bills and history from spreadsheets or your old software, check it, and keep a record of what was moved. We plan the switch so daily work carries on while the move happens.' },
       ]),
     ].join(''),
   },
@@ -344,8 +349,8 @@ export const SERVICE_PAGES: Record<string, PageData> = {
     body: [
       heroBlock({
         image: { src: '/images/hero-work-local-unique.webp', alt: 'Rugged tablet showing a checklist beside tools in a plant room' },
-        title: 'Know it will work before you build it.',
-        lead: 'A new product, branch or business is a big decision. We look at the idea from every side, the customers, the space, the rules, the numbers and the software, and give you a plain report you can act on.',
+        title: 'Business feasibility reports in Kerala, before you spend.',
+        lead: 'Know it will work before you build it. A new product, branch or business is a big decision. We look at the idea from every side, the customers, the space, the rules, the numbers and the software, and give you a plain report you can act on.',
         button: { label: 'Talk through your idea', href: '/contact?interest=feasibility#contact-form' },
       }),
       featureGrid({
@@ -395,16 +400,16 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         { title: 'You Get the Report', text: 'We go through it with you and agree the first step.', art: 'growthReport' },
       ]),
       projectsLikeThis([
-        { title: 'Vehicle Care and Leisure Centre, Near Attingal', text: 'A feasibility report covering bays, parking, approvals and the software the site would need, from number-plate entry onwards.', icon: 15, art: 'vehicleCentre' },
+        { title: 'Vehicle Care and Leisure Centre, Kerala', text: 'A feasibility report covering bays, parking, approvals and the software the site would need, from number-plate entry onwards.', icon: 15, art: 'vehicleCentre' },
         { title: 'Young Software Company, UAE', text: 'A review of its website and tools with a clear, prioritised list of fixes.', icon: 11, art: 'softwareReview' },
       ]),
       guideBand,
       faqBlock([
         { question: 'What is a business feasibility study?', answer: 'A business feasibility study checks whether a new product, branch or business is worth building before you spend on it. Docking Station Technologies looks at demand, competitors, the physical setup, approvals, running costs and the software needed, then gives you a plain report with a clear recommendation.' },
         { question: 'What does a Docking Station feasibility report include?', answer: 'A Docking Station Technologies feasibility report covers the idea, the market and competitors, the layout and daily operations, licences and approvals to plan for, the software and hardware needed, the main risks, and a recommended first step. It is written in plain English for owners and investors.' },
-        { question: 'Who is a feasibility study for?', answer: 'It suits owners planning a new venture, a second branch or a new product line, and anyone weighing several proposals. Docking Station Technologies is independent of builders and suppliers, so the report focuses only on whether the idea works and what it will really take.' },
-        { question: 'Can Docking Station do a feasibility study outside Trivandrum?', answer: 'Yes, for ideas anywhere in Kerala. Docking Station Technologies studies demand, costs, approvals and the software plan from our Technopark office, with you on calls, and agrees a visit first when the location needs one. For businesses elsewhere in India, we help with the website, software and marketing.' },
-        { question: 'Can Docking Station review our existing website or software?', answer: 'Yes. Docking Station Technologies runs technical reviews of existing websites and software, covering speed, security basics, structure and how easily customers and AI assistants can find you. You get a prioritised fix list in plain English, whether we do the fixes or your own team does.' },
+        { question: 'Who is a feasibility study for?', answer: 'It suits owners planning a new venture, a second branch or a new product line, and anyone weighing several proposals. We are independent of builders and suppliers, so the report focuses only on whether the idea works and what it will really take.' },
+        { question: 'Can Docking Station do a feasibility study outside Trivandrum?', answer: 'Yes, for ideas anywhere in Kerala. We study demand, costs, approvals and the software plan from our Technopark office, with you on calls, and agree a visit first when the location needs one. For businesses elsewhere in India, we help with the website, software and marketing.' },
+        { question: 'Can Docking Station review our existing website or software?', answer: 'Yes. We run technical reviews of existing websites and software, covering speed, security basics, structure and how easily customers and AI assistants can find you. You get a prioritised fix list in plain English, whether we do the fixes or your own team does.' },
       ]),
     ].join(''),
   },
@@ -474,7 +479,7 @@ export const SERVICE_CARDS = [
 export const SERVICES_FAQ = faqBlock([
   { question: 'Which Docking Station service should we start with?', answer: 'Start where the business is losing the most. If customers can’t find you, begin with search and AI visibility. If your team spends hours on paperwork, begin with business software. If you’re not sure, the free Digital Audit from Docking Station Technologies shows what to fix first.' },
   { question: 'Can one team handle our website, marketing and software together?', answer: 'Yes. Docking Station Technologies plans websites, marketing, videos and software together, so they work as one system. Enquiries from your website reach your software, your WhatsApp messages use the same customer details, and one team answers for all of it.' },
-  { question: 'Does Docking Station look after projects after launch?', answer: 'Yes. The Docking Station Technologies team that builds your project stays on to look after it, with updates, fixes and new features when you need them. Many clients also have us run monthly search, content and social media work after launch.' },
-  { question: 'How does Docking Station price a project?', answer: 'Docking Station Technologies prices each project on what it needs to do: the pages, features, integrations and any monthly work. After a short conversation we send a clear written quote, so you know the full scope and cost before anything starts.' },
-  { question: 'How long does a Docking Station project take?', answer: 'It depends on the scope, the content and the systems it connects to. Docking Station Technologies agrees the milestones with you before development begins, so you know what will be ready and when, and what we need from you at each stage.' },
+  { question: 'Does Docking Station look after projects after launch?', answer: 'Yes. The team that builds your project stays on to look after it, with updates, fixes and new features when you need them. Many clients also have us run monthly search, content and social media work after launch.' },
+  { question: 'How does Docking Station price a project?', answer: 'We price each project on what it needs to do: the pages, features, integrations and any monthly work. After a short conversation we send a clear written quote, so you know the full scope and cost before anything starts.' },
+  { question: 'How long does a Docking Station project take?', answer: 'It depends on the scope, the content and the systems it connects to. We agree the milestones with you before development begins, so you know what will be ready and when, and what we need from you at each stage.' },
 ]);

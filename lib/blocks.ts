@@ -160,8 +160,8 @@ const faqCall = `<div class="fq-call"><div class="fq-call-in"><div class="fq-cal
 export const withoutCallCard = (body: string) => body.replaceAll(faqCall, '');
 
 /** Page FAQ. The page template turns it into FAQPage structured data, and llms-full.txt includes it.
- * Rules: buyer's words, first sentence answers on its own, 40 to 60 words, company or product
- * name in every answer, and no question on more than one page. */
+ * Rules: buyer's words, first sentence answers on its own, 40 to 60 words, the company name in
+ * two answers at most ("we" after that), and no question on more than one page. */
 export function faqBlock(items: Array<{ question: string; answer: string }>) {
   const entries = items.map(({ question, answer }, index) =>
     `<details class="fq-item" name="docking-faq"${index === 0 ? ' open' : ''}><summary>${escape(question)}<span class="ds-faq-x" aria-hidden="true"></span></summary><p>${escape(answer)}</p></details>`);
@@ -189,11 +189,22 @@ export function productIntro({ lead, actions, name, icon: iconIndex, art, ...hea
   return `<section class="sp-what ss-split-sec" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack"><div class="ss-split"><div class="ss-split-copy">${head(heading).replace(/<\/div>$/, `<p class="ss-lead">${escape(lead)}</p></div>`)}${actions}</div><div class="ss-feature ss-product-panel">${cardMedia(art, iconIndex, 1)}<div class="ss-feature-body"><p class="ss-product-name">${escape(name)}</p></div></div></div></div></section>`;
 }
 
+type BandArt = keyof typeof PROJECT_ART | FeatureArt;
+
+/** Framed card on a grey band: heading, text and one action beside an animated drawing. After the first line, each line of text has a tick. */
+export function bandCard({ id, title, accent, text, action, art }: Heading & { text: string[]; action: string; art: BandArt }) {
+  const [lead, ...points] = text;
+  const drawing = art in PROJECT_ART
+    ? `<svg class="ss-feature-art" viewBox="0 0 520 176" fill="none" aria-hidden="true">${PROJECT_ART[art as keyof typeof PROJECT_ART]}</svg>`
+    : `<svg class="ss-feature-art bc-small" viewBox="0 -6 240 132" fill="none" aria-hidden="true">${FEATURE_ART[art as FeatureArt]}</svg>`;
+  return `<section class="sp-cta ss-proof" aria-labelledby="${id}"><div class="sp-wrap"><div class="bc-card"><div class="sp-cta-copy"><h2 id="${id}" class="sp-title">${escape(title)} <span class="sp-c-leaf">${escape(accent ?? '')}</span></h2><p>${escape(lead)}</p>${points.map((line) => `<p class="bc-point">${escape(line)}</p>`).join('')}${action}</div><div class="ss-feature-media">${drawing}</div></div></div></section>`;
+}
+
 /** Where the product is in use, with the case study link once that client is in LINKED_CASE_STUDIES. */
-export function proofBand({ text, href, ...heading }: Heading & { text: string[]; href: string }) {
-  const link = LINKED_CASE_STUDIES.has(href)
+export function proofBand({ href, art = 'clinicNexus', ...band }: Heading & { text: string[]; href: string; art?: BandArt }) {
+  const action = LINKED_CASE_STUDIES.has(href)
     ? `<a class="ss-all" href="${href}">Read the case study${arrow}</a>` : '';
-  return `<section class="sp-cta ss-proof" aria-labelledby="${heading.id}"><div class="sp-wrap sp-cta-inner"><div class="sp-cta-copy"><h2 id="${heading.id}" class="sp-title">${escape(heading.title)} <span class="sp-c-leaf">${escape(heading.accent ?? '')}</span></h2>${text.map((line) => `<p>${escape(line)}</p>`).join('')}</div>${link}</div></section>`;
+  return bandCard({ ...band, action, art });
 }
 
 /** Three short points on a white band: who a product is for, or what to bring to a demo. */
@@ -418,7 +429,7 @@ export function stageList(heading: Heading, stages: Array<{ title: string; text:
   return `<section class="sp-what ss-stages-sec ss-grey" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<ol class="ss-stages">${items}</ol></div></section>`;
 }
 
-/** Short band with one button, for pointing to a related page. */
-export function linkBand({ text, button, ...heading }: Heading & { text: string; button: { label: string; href: string } }) {
-  return `<section class="sp-cta ss-start" aria-labelledby="${heading.id}"><div class="sp-wrap sp-cta-inner"><div class="sp-cta-copy"><h2 id="${heading.id}" class="sp-title">${escape(heading.title)} <span class="sp-c-leaf">${escape(heading.accent ?? '')}</span></h2><p>${escape(text)}</p></div><div class="ds-cta-row"><a class="sp-cta-btn" href="${button.href}">${escape(button.label)}</a></div></div></section>`;
+/** Short band with one button, or two, for pointing to related pages. */
+export function linkBand({ text, button, second, ...heading }: Heading & { text: string; button: { label: string; href: string }; second?: { label: string; href: string } }) {
+  return `<section class="sp-cta ss-start" aria-labelledby="${heading.id}"><div class="sp-wrap sp-cta-inner"><div class="sp-cta-copy"><h2 id="${heading.id}" class="sp-title">${escape(heading.title)} <span class="sp-c-leaf">${escape(heading.accent ?? '')}</span></h2><p>${escape(text)}</p></div><div class="ds-cta-row"><a class="sp-cta-btn" href="${button.href}">${escape(button.label)}</a>${second ? `<a class="sp-cta-btn" href="${second.href}">${escape(second.label)}</a>` : ''}</div></div></section>`;
 }
