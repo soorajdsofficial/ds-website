@@ -3176,7 +3176,7 @@ main .hero-banner{padding:48px 0 88px}
 main .hero-banner .hb-inner{grid-template-columns:1fr;gap:72px}
 main .hero-banner .hb-copy{margin-top:0}
 main .hero-banner .hb-title{font-size:clamp(34px,7.055vw,56px)!important}
-main .hero-banner .hb-visual{justify-self:start;max-width:min(663px,calc(100% - 8px))}
+main .hero-banner .hb-visual{justify-self:center;max-width:720px}
 }
 @media(max-width:480px){
 main .hero-banner .hb-inner{padding-inline:20px}
@@ -3642,7 +3642,7 @@ html body section.closing{--section-start-gap:clamp(72px,8.94vw,171.6px)!importa
 @media(min-width:1840px){html body section.closing>.container{zoom:1.096}}
 @media(min-width:1900px){html body section.closing>.container{zoom:1.1152}}
 
-/* Footer: logo, tagline and buttons on top, four link columns, a glowing wave, then the legal bar.
+/* Footer: logo, tagline and buttons on top, the grouped links, a glowing wave, then the legal bar.
    Backgrounds: footer-bg (desktop and tablet), footer-bg-mobile (phones, 720px and below). */
 footer.ft-block{--ft-line:rgba(255,255,255,.12);--ft-text:#cfdbe1;--ft-blue:#22b1e8;--ft-green:#8cc63e;position:relative;isolation:isolate;overflow:hidden;margin:0;padding:80px 0 0;background:#04283a url("./assets/footer-bg.webp") center/cover no-repeat;color:var(--ft-text);font-family:var(--body)}
 footer.ft-block .ft-inner{width:min(1430px,calc(100% - 8.75vw));margin:0 auto}
@@ -3665,15 +3665,35 @@ footer.ft-block .ft-note{display:flex;align-items:flex-start;align-self:start;ga
 footer.ft-block .ft-note-icon{display:grid;flex:none;place-items:center;width:52px;height:52px;margin-top:4px;border:1.5px solid rgba(34,177,232,.6);border-radius:12px;color:var(--ft-blue)}
 footer.ft-block .ft-note-icon svg{width:24px;height:24px}
 footer.ft-block .ft-note p{max-width:460px;margin:0;font-size:15.5px;font-weight:400;line-height:27px;color:inherit}
-footer.ft-block .ft-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:57px 0 128px}
+/* --ft-gap is the space after a divider */
+footer.ft-block .ft-cols{--ft-gap:28px;display:grid;padding:57px 0 128px}
 footer.ft-block .ft-col{min-width:0}
-footer.ft-block .ft-col:nth-child(n+2){padding-left:37px}
+footer.ft-block :is(.ft-col-services,.ft-col-products){display:grid;row-gap:14px;align-content:start}
+footer.ft-block .ft-head{display:flex;flex-wrap:wrap;grid-column:1/-1;align-items:center;gap:0 28px}
+footer.ft-block .ft-group{position:relative;min-width:0;padding-left:var(--ft-gap)}
+footer.ft-block .ft-head+.ft-group{padding-left:0}
+footer.ft-block .ft-subheading{margin:0;font-family:inherit!important;font-size:18px!important;font-weight:600!important;line-height:34px!important;letter-spacing:0!important;color:#fff!important}
+footer.ft-block .ft-all{display:inline-flex;align-items:center;gap:10px;margin-block:-5px;padding-block:9px;font-size:16px;font-weight:600;line-height:26px;color:var(--ft-green);text-decoration:none}
+footer.ft-block .ft-all svg{flex:none;width:18px;height:18px;transition:transform .2s ease}
+footer.ft-block .ft-all:hover svg{transform:translateX(3px)}
+footer.ft-block .ft-toggle{display:none}
 footer.ft-block .ft-heading{display:flex;align-items:center;gap:14px;margin:0;font-family:inherit!important;font-size:22px!important;font-weight:700!important;line-height:34px!important;letter-spacing:0!important;color:#fff!important}
 footer.ft-block .ft-heading svg{flex:none;width:34px;height:34px;color:var(--ft-blue)}
-footer.ft-block .ft-links{position:relative;margin:16px 0 0;padding:0;list-style:none}
-footer.ft-block .ft-col:nth-child(n+2) .ft-links::before{content:"";position:absolute;inset:2px auto 2px -37px;width:1px;background:var(--ft-line)}
+footer.ft-block .ft-links{position:relative;margin:8px 0 0;padding:0;list-style:none}
+footer.ft-block .ft-group::before{content:"";position:absolute;inset:4px auto 4px 0;width:1px;background:var(--ft-line)}
+footer.ft-block .ft-head+.ft-group::before{content:none}
 footer.ft-block .ft-links li{margin:0;padding:0;font-size:16px;font-weight:400;line-height:26px}
 footer.ft-block .ft-links a{display:flex;align-items:flex-start;gap:16px;padding-block:6px;color:var(--ft-text);text-decoration:none;transition:color .2s ease}
+@media(min-width:1280px){
+/* desktop: one five-column grid. Services takes three columns and Products two,
+   so every divider and list lines up. The column widths follow the longest link in each group */
+footer.ft-block .ft-cols{grid-template-columns:2.55fr 2.45fr 2.2fr 1.75fr 2.15fr}
+footer.ft-block :is(.ft-col-services,.ft-col-products){grid-template-columns:subgrid}
+footer.ft-block .ft-col-services{grid-column:span 3}
+footer.ft-block .ft-col-products{position:relative;grid-column:span 2;padding-left:var(--ft-gap)}
+footer.ft-block .ft-col-products::before{content:"";position:absolute;inset:0 auto 4px 0;width:1px;background:var(--ft-line)}
+footer.ft-block .ft-links a{gap:12px}
+}
 footer.ft-block .ft-links svg{flex:none;width:16px;height:16px;margin-top:5px;color:var(--ft-blue);transition:transform .2s ease}
 footer.ft-block .ft-links a:hover svg{transform:translateX(3px)}
 /* the wave runs edge to edge and sits on the line above the legal bar */
@@ -3688,10 +3708,17 @@ footer.ft-block .ft-social{display:flex;margin:-4px 0 -4px -12px}
 footer.ft-block .ft-social a{display:grid;place-items:center;width:56px;height:48px;color:var(--ft-text);transition:color .2s ease}
 footer.ft-block .ft-social a:hover{color:var(--ft-green)}
 footer.ft-block .ft-social svg{width:35px;height:35px;stroke-width:1.8}
-footer.ft-block :is(.ft-links a,.ft-legal-links>a):hover{color:#fff;text-decoration:underline;text-decoration-color:var(--ft-green);text-underline-offset:5px}
+footer.ft-block :is(.ft-links a,.ft-all,.ft-legal-links>a):hover{color:#fff;text-decoration:underline;text-decoration-color:var(--ft-green);text-underline-offset:5px}
 footer.ft-block a:focus-visible{outline:2px solid var(--ft-green);outline-offset:3px;border-radius:4px}
 footer.ft-block :is(.ft-btn,.ft-logo):focus-visible{border-radius:12px}
-/* tablets: the founding note moves under the buttons, the lists sit two by two */
+/* small laptops and tablets: Services shows three groups in a row, with the two Products groups under them */
+@media(max-width:1279px){
+footer.ft-block .ft-cols{grid-template-columns:minmax(0,1fr);row-gap:38px}
+footer.ft-block .ft-col-services{padding-bottom:38px;border-bottom:1px solid var(--ft-line)}
+footer.ft-block .ft-col-services{grid-template-columns:repeat(3,minmax(0,1fr))}
+footer.ft-block .ft-col-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* tablets: the founding note moves under the buttons */
 @media(max-width:1199px){
 footer.ft-block{padding-top:57px}
 footer.ft-block .ft-top{grid-template-columns:159px minmax(0,1fr);row-gap:28px;padding-bottom:45px}
@@ -3699,14 +3726,10 @@ footer.ft-block .ft-main{padding-left:30px}
 footer.ft-block .ft-tagline{max-width:15em;font-size:31px;line-height:36px}
 footer.ft-block .ft-tagline br{display:none}
 footer.ft-block .ft-note{grid-column:2;margin:0;padding-left:30px}
-footer.ft-block .ft-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:38px;padding:42px 0 94px}
-footer.ft-block .ft-col:nth-child(3){padding-left:0}
-footer.ft-block .ft-col:nth-child(3) .ft-links::before{content:none}
-footer.ft-block .ft-col:nth-child(2n){padding-left:28px}
-footer.ft-block .ft-col:nth-child(2n) .ft-links::before{left:-28px}
+footer.ft-block .ft-cols{--ft-gap:24px;padding:42px 0 94px}
 footer.ft-block .ft-wave{bottom:calc(100% - 5px)}
 }
-/* phones: one column on top, lists stay two by two */
+/* phones: one column. Each group shows its title only and opens with a tap (FooterGroup.tsx); without scripts every list stays open */
 @media(max-width:720px){
 footer.ft-block{padding-top:44px;background-image:url("./assets/footer-bg-mobile.webp")}
 footer.ft-block .ft-inner{width:calc(100% - 40px)}
@@ -3714,23 +3737,34 @@ footer.ft-block .ft-top{grid-template-columns:minmax(0,1fr);row-gap:0;padding-bo
 footer.ft-block .ft-logo{width:116px;height:82px;padding:6px 10px;border-radius:12px}
 footer.ft-block .ft-main{margin-top:24px;padding:0;border:0}
 footer.ft-block .ft-tagline{max-width:none;font-size:clamp(25px,7.7vw,30px);line-height:1.17}
-footer.ft-block .ft-tagline span{display:block}
 footer.ft-block .ft-actions{gap:12px;margin-top:25px}
 footer.ft-block .ft-btn{flex:1 1 240px}
 footer.ft-block .ft-note{grid-column:1;gap:16px;margin-top:28px;padding:0;border:0}
-footer.ft-block .ft-cols{column-gap:clamp(12px,calc(28vw - 75px),34px);row-gap:32px;padding:42px 0 118px}
-footer.ft-block .ft-col:nth-child(n){padding-left:0}
-footer.ft-block .ft-col:nth-child(n) .ft-links::before{content:none}
+footer.ft-block .ft-cols{display:block;padding:30px 0 104px}
+footer.ft-block :is(.ft-col-services,.ft-col-products){display:block;padding:0;border:0}
+footer.ft-block .ft-col-services{margin-bottom:28px}
+footer.ft-block .ft-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:8px}
+footer.ft-block .ft-group:nth-child(n){padding-left:0;border-top:1px solid var(--ft-line)}
+footer.ft-block .ft-group:nth-child(n)::before{content:none}
+footer.ft-block .ft-group:last-child{border-bottom:1px solid var(--ft-line)}
+footer.ft-block .ft-group>:is(.ft-heading,.ft-subheading){position:relative;display:flex;align-items:center;min-height:52px}
+footer.ft-block .ft-subheading{font-size:16.5px!important}
+footer.ft-block .ft-toggle{display:flex;align-items:center;justify-content:flex-end;position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;background:none;color:var(--ft-blue);cursor:pointer}
+footer.ft-block .ft-heading .ft-toggle svg,footer.ft-block .ft-toggle svg{width:22px;height:22px;color:inherit;transition:transform .2s ease}
+footer.ft-block .ft-group.open .ft-toggle svg{transform:rotate(180deg)}
 footer.ft-block .ft-heading{gap:10px;font-size:18px!important;line-height:26px!important}
 footer.ft-block .ft-heading svg{width:24px;height:24px}
-footer.ft-block .ft-links{margin-top:17px}
+footer.ft-block .ft-links{margin:0;padding-bottom:12px}
+@media(scripting:enabled){footer.ft-block .ft-group:not(.open) .ft-links{display:none}}
+@media(scripting:none){footer.ft-block .ft-toggle{display:none}}
 footer.ft-block .ft-links li{font-size:15.5px}
 footer.ft-block .ft-links a{gap:10px;padding-block:9px}
+footer.ft-block .ft-all{font-size:15.5px}
 footer.ft-block .ft-wave{bottom:100%;height:67px}
 footer.ft-block .ft-legal{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 0 16px}
 footer.ft-block .ft-legal-links{gap:28px;padding:0;border:0}
 }
-@media(prefers-reduced-motion:reduce){footer.ft-block :is(a,.ft-links svg){transition:none}footer.ft-block .ft-links a:hover svg{transform:none}}
+@media(prefers-reduced-motion:reduce){footer.ft-block :is(a,.ft-links svg,.ft-all svg,.ft-toggle svg){transition:none}footer.ft-block :is(.ft-links a,.ft-all):hover svg{transform:none}}
 
 /* Footer icon motion: every loop starts and ends on the resting icon, and is paused unless the footer is on screen
    (ft-play, FooterMotion.tsx). Only transform and opacity move. The link arrows loop on the path, so the hover shift on the svg stays free. */
@@ -3738,27 +3772,19 @@ footer.ft-block .ft-legal-links{gap:28px;padding:0;border:0}
 footer.ft-block .ft-note-icon{position:relative}
 footer.ft-block .ft-note-icon::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;box-shadow:0 0 18px rgba(34,177,232,.6),inset 0 0 12px rgba(34,177,232,.35);opacity:0;pointer-events:none}
 footer.ft-block :is(.ft-heading,.ft-note-icon,.ft-links) svg{overflow:visible}
-footer.ft-block :is(.fi-tile,.fi-day){transform-box:fill-box;transform-origin:center}
-footer.ft-block :where(.fi-layer-top,.fi-layer-low,.fi-cube,.fi-cube-edge,.fi-tile,.fi-person,.fi-person-back,.fi-day,.ft-links path,.ft-note-icon svg),footer.ft-block .ft-note-icon::after{animation:2.6s ease-in-out var(--fi-wait,0s) infinite paused}
-footer.ft-block.ft-play :is(.fi-layer-top,.fi-layer-low,.fi-cube,.fi-cube-edge,.fi-tile,.fi-person,.fi-person-back,.fi-day,.ft-links path,.ft-note-icon svg),footer.ft-block.ft-play .ft-note-icon::after{animation-play-state:running}
+footer.ft-block .fi-day{transform-box:fill-box;transform-origin:center}
+footer.ft-block :where(.fi-layer-top,.fi-layer-low,.fi-cube,.fi-cube-edge,.fi-day,.ft-links path,.ft-note-icon svg),footer.ft-block .ft-note-icon::after{animation:2.6s ease-in-out var(--fi-wait,0s) infinite paused}
+footer.ft-block.ft-play :is(.fi-layer-top,.fi-layer-low,.fi-cube,.fi-cube-edge,.fi-day,.ft-links path,.ft-note-icon svg),footer.ft-block.ft-play .ft-note-icon::after{animation-play-state:running}
 footer.ft-block.ft-play :is(.ft-heading svg,.ft-note-icon svg,.ft-links svg){will-change:transform}
 footer.ft-block .fi-layer-top{animation-name:fi-rise}
 footer.ft-block .fi-layer-low{animation-name:fi-sink}
 footer.ft-block .fi-cube{animation-name:fi-float}
 footer.ft-block .fi-cube-edge{animation-name:fi-dim}
-footer.ft-block .fi-tile{animation-name:fi-tile}
-footer.ft-block .fi-person{animation-name:fi-lean}
-footer.ft-block .fi-person-back{animation-name:fi-join}
 footer.ft-block .ft-note-icon svg{animation-name:fi-float-soft}
 footer.ft-block .ft-note-icon::after{animation-name:fi-glow}
 footer.ft-block .fi-day{animation-name:fi-day}
 footer.ft-block .ft-links path{animation-name:fi-nudge}
 footer.ft-block .ft-col:nth-child(2){--fi-wait:.18s}
-footer.ft-block .ft-col:nth-child(3){--fi-wait:.36s}
-footer.ft-block .ft-col:nth-child(4){--fi-wait:.55s}
-footer.ft-block .fi-tile:nth-child(2){animation-delay:calc(var(--fi-wait,0s) + .09s)}
-footer.ft-block .fi-tile:nth-child(4){animation-delay:calc(var(--fi-wait,0s) + .19s)}
-footer.ft-block .fi-tile:nth-child(3){animation-delay:calc(var(--fi-wait,0s) + .28s)}
 footer.ft-block .fi-day:nth-of-type(4){animation-delay:.08s}
 footer.ft-block .fi-day:nth-of-type(5){animation-delay:.16s}
 footer.ft-block .fi-day:nth-of-type(6){animation-delay:.23s}
@@ -3768,7 +3794,7 @@ footer.ft-block .ft-links li:nth-child(1) path{animation-delay:calc(var(--fi-wai
 footer.ft-block .ft-links li:nth-child(2) path{animation-delay:calc(var(--fi-wait,0s) + .33s)}
 footer.ft-block .ft-links li:nth-child(3) path{animation-delay:calc(var(--fi-wait,0s) + .41s)}
 footer.ft-block .ft-links li:nth-child(4) path{animation-delay:calc(var(--fi-wait,0s) + .48s)}
-footer.ft-block .ft-links li:nth-child(5) path{animation-delay:calc(var(--fi-wait,0s) + .55s)}
+footer.ft-block .ft-links li:nth-child(n+5) path{animation-delay:calc(var(--fi-wait,0s) + .55s)}
 }
 /* Footer wave arrow: the arrowhead rides the still wave, timed like the arrow over the Services cards. The stops of fw-ride are points
    on the wave path in Footer.tsx (even steps along the line). --fw-h is the wave height; --fw-turn steepens the tilt where phones squeeze the wave. */
@@ -3825,9 +3851,6 @@ footer.ft-block.ft-play .ft-wave-arrow{animation-play-state:running;will-change:
 @keyframes fi-float{0%,100%{transform:none}50%{transform:translateY(-2.4px)}}
 @keyframes fi-float-soft{0%,100%{transform:none}50%{transform:translateY(-2px)}}
 @keyframes fi-dim{0%,100%{opacity:1}50%{opacity:.4}}
-@keyframes fi-tile{0%,32%,100%{transform:none;opacity:1}16%{transform:scale(.68);opacity:.45}}
-@keyframes fi-lean{0%,60%,100%{transform:none}30%{transform:translateX(-1.2px)}}
-@keyframes fi-join{0%,60%,100%{transform:none;opacity:1}30%{transform:translateX(1.8px);opacity:.5}}
 @keyframes fi-glow{0%,100%{opacity:0}50%{opacity:1}}
 @keyframes fi-day{0%,30%,100%{opacity:1}15%{opacity:.15}}
 @keyframes fi-nudge{0%,26%,100%{transform:none}13%{transform:translateX(5px)}}
@@ -3952,15 +3975,12 @@ html body main a.sp-cta-btn:hover{background:#006a8d;box-shadow:0 12px 24px -14p
 html body main a.sp-cta-btn:focus-visible{outline:2px solid #102e43;outline-offset:3px}
 /* our approach */
 html body main section.sp-approach{--section-start-gap:clamp(64px,6.67vw,128px)!important;--section-end-gap:clamp(64px,6.67vw,128px)!important;background:#fff}
-html body main ol.sp-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.67vw,32px);margin:0;padding:0;list-style:none}
-html body main .sp-step{display:flex;flex-direction:column;gap:8px;margin:0;padding:clamp(18px,1.39vw,26px) 0 0;border-top:3px solid #0b9fd0}
-html body main .sp-step-g{border-top-color:#8cc63e}
 html body main .sp-step-n{font-size:clamp(13px,.9vw,15px);font-weight:700;line-height:1.3;text-transform:uppercase;color:#4e6574}
 html body main .sp-step h3{margin:0!important;font-family:var(--body),Inter,sans-serif!important;font-size:clamp(20px,1.53vw,26px)!important;font-weight:600!important;line-height:1.3!important;letter-spacing:0!important;color:#102e43!important}
 html body main .sp-step p{margin:0!important;font-size:clamp(15px,1.04vw,18px)!important;line-height:1.6!important;color:#4e6574!important}
 @media(max-width:1100px){html body main .sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){html body main ol.sp-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}html body main .sp-cta-inner{flex-direction:column;align-items:flex-start}}
-@media(max-width:640px){html body main .sp-grid,html body main ol.sp-steps{grid-template-columns:minmax(0,1fr)}html body main section.sp-hero{min-height:420px}html body main section.sp-hero .sp-hero-shade{background:linear-gradient(90deg,rgba(11,39,59,.95) 0%,rgba(11,39,59,.82) 70%,rgba(11,39,59,.55) 100%)}html body main a.sp-cta-btn{width:100%;white-space:normal;text-align:center}}
+@media(max-width:900px){html body main .sp-cta-inner{flex-direction:column;align-items:flex-start}}
+@media(max-width:640px){html body main .sp-grid{grid-template-columns:minmax(0,1fr)}html body main section.sp-hero{min-height:420px}html body main section.sp-hero .sp-hero-shade{background:linear-gradient(90deg,rgba(11,39,59,.95) 0%,rgba(11,39,59,.82) 70%,rgba(11,39,59,.55) 100%)}html body main a.sp-cta-btn{width:100%;white-space:normal;text-align:center}}
 @media(prefers-reduced-motion:reduce){html body main :is(.sp-card,.sp-card-media img,.sp-arrow){transition:none}html body main .sp-card:hover,html body main .sp-card:hover .sp-card-media img,html body main a.sp-explore:hover .sp-arrow{transform:none}}
 
 /* ===== Service sub-pages in the new Services design (reuses the sp-* blocks above) ===== */
@@ -3975,8 +3995,6 @@ html body main .ss-feature:hover .ss-feature-icon{transform:translateY(-3px)}
 html body main .ss-feature-body{display:flex;flex:1;flex-direction:column;gap:10px;margin-top:clamp(12px,.97vw,18px);padding:clamp(20px,1.53vw,28px);border-radius:clamp(12px,.97vw,18px);background:linear-gradient(135deg,#0d3a5c,#0b273b)}
 html body main .ss-feature-body h3{margin:0!important;font-family:var(--body),Inter,sans-serif!important;font-size:clamp(18px,1.39vw,24px)!important;font-weight:600!important;line-height:1.3!important;letter-spacing:0!important;color:#fff!important}
 html body main .ss-feature-body p{margin:0!important;font-size:clamp(15px,1.04vw,18px)!important;line-height:1.6!important;color:#c6d6e0!important}
-/* "start with clarity": grey band with the step rules */
-html body main section.ss-clarity ol.ss-scope{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* related work */
 html body main .ss-head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
 html body main a.ss-all{display:inline-flex;align-items:center;gap:10px;font-size:clamp(13px,.97vw,16px);font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#102e43!important}
@@ -3997,7 +4015,6 @@ html body main .ss-delivered-label{margin:0!important;font-size:clamp(12px,.83vw
 html body main ul.ss-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 html body main ul.ss-chips li{margin:0;padding:6px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.08);font-size:clamp(12px,.83vw,14px);font-weight:500;line-height:1.3;color:#e3edf3}
 @media(max-width:1100px){html body main :is(.ss-feature-grid,.ss-work-grid){grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){html body main section.ss-clarity ol.ss-scope{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){html body main :is(.ss-feature-grid,.ss-work-grid){grid-template-columns:minmax(0,1fr)}html body main .ss-head-row{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){html body main :is(.ss-feature,.ss-work-card,.ss-feature-icon,.ss-work-photo img){transition:none}html body main :is(.ss-feature:hover,.ss-work-card:hover,.ss-feature:hover .ss-feature-icon,.ss-work-card:hover .ss-work-photo img){transform:none}}
 
@@ -4040,9 +4057,6 @@ html body main .ss-facts dt{display:flex;align-items:center;gap:10px;font-size:c
 html body main .ss-facts dd{margin:0;font-size:clamp(17px,1.25vw,22px);font-weight:600;line-height:1.35;color:#fff}
 html body main .ss-fact-icon{display:inline-flex;width:20px;height:20px}
 html body main .ss-fact-icon svg{width:100%;height:100%}
-html body main .ss-step-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:4px;border-radius:12px;background:#fff;color:#0b8fbd;box-shadow:0 10px 20px -16px rgba(16,46,67,.5)}
-html body main .sp-step-g .ss-step-icon{color:#5d9a1c}
-html body main .ss-step-icon svg{width:22px;height:22px}
 /* leadership initials */
 /* careers */
 html body main .ss-careers{align-items:start}
@@ -4392,18 +4406,15 @@ body:not(#x#x#x) :is(.hb-cta,.hb-work,.wd-more,.sv-more,.wb-btn,.pr-more,.pr-exp
 :is(#audit-form,#contact-form){scroll-margin-top:28px}
 @media(max-width:640px){:is(#audit-form,#contact-form){scroll-margin-top:-46px}}
 @media(min-width:1000px){html body section#audit:not(.au-block).audit>.container>.two-col>form.form-card{grid-area:1/1/3/2!important}}
-/* Industry tabs on phones: all four sit together above the content, one per line, and stay under the header while it is read */
+/* Industry tabs on phones: all four sit together above the content, one per line, and scroll with the page */
 @media(max-width:760px){
-#industries.in-block .in-browser{row-gap:10px;scroll-margin-top:-17px}
-#industries.in-block .in-tabs{position:sticky;top:87px;z-index:5;gap:6px;margin-inline:-20px;padding:8px 20px;background:#fefeff}
+#industries.in-block .in-browser{row-gap:10px}
+#industries.in-block .in-tabs{gap:6px;padding:8px 0}
 #industries.in-block .in-tab{min-height:44px!important;padding:4px 16px;border-radius:12px}
 #industries.in-block .in-tab[aria-selected=true]{box-shadow:none}
 #industries.in-block .in-tab-go{display:none}
 body:not(#x#x#x) #industries .in-tab-name{font-size:15px!important;line-height:1.3}
 }
-@media(max-width:640px){#industries.in-block .in-browser{scroll-margin-top:-65px}}
-/* On a phone held sideways there is no room to keep them in view */
-@media(max-width:760px) and (max-height:600px){#industries.in-block .in-tabs{position:static;top:auto}}
 /* Audit page on tablets: the form comes first, then the checks beside the example report */
 @media(760px < width < 1000px){
 html body section#audit:not(.au-block).audit>.container>.two-col>form.form-card{grid-area:1/1/2/-1!important}
@@ -4946,18 +4957,264 @@ body:not(#x#x#x#x) footer.ft-block :is(.ft-note p,.ft-links a){font-size:16px} /
 body:not(#x#x#x#x) #email-review h2{font-size:32px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important} /* 19 */
 @media(min-width:1101px) and (max-width:1399px){body:not(#x#x#x#x) main[data-page=index] .hw-text{font-size:14px}} /* 9: the round shapes are smallest here */
 @media(min-width:1400px){body:not(#x#x#x#x) main[data-page=index] :is(.hw-s1,.hw-s4) .hw-text{max-width:13.8em}} /* 9: wider lines, so nothing is tight in the round shapes */
+@media(max-width:1100px){body:not(#x#x#x#x) main[data-page=index] .sv-name{padding-right:1cqi;font-size:clamp(16px,6.62cqi,18px)!important}} /* 7: tablets */
 @media(max-width:640px){
 body:not(#x#x#x#x) :is(main[data-page=index] :is(.wb-title,.nb-title),.closing .closing-banner h2,footer.ft-block .ft-tagline){font-size:clamp(24px,7.2vw,27px)!important} /* 3, 17, 18 */
 body:not(#x#x#x#x) :is(main[data-page=index] :is(.wd-about p,.nb-text,.au-lead),.closing .closing-banner p){font-size:16px!important} /* 4 */
-body:not(#x#x#x#x) main[data-page=index] .sv-name{font-size:14px!important} /* 7 */
+body:not(#x#x#x#x) main[data-page=index] .sv-name{min-height:calc(3.705em + 4.4cqi);padding-right:4cqi;font-size:16px!important} /* 7: room for three lines, so every label is the same height */
 body:not(#x#x#x#x) main[data-page=index] :is(.wd-reason p,.in-text,.in-solutions p,.pr-tile-text,.fq-item p){font-size:15px!important} /* 8, 15 */
 body:not(#x#x#x#x) :is(main[data-page=index] :is(.nb-btn,.au-btn,.au-btn .inner,.in-btn,.pr-tile .pr-more,.pr-tile .pr-more>span),.closing .actions :is(.flat-btn,.btn-light .inner),footer.ft-block .ft-btn,.site-header .nav-mobile-cta .btn,#email-review .actions .btn .inner){font-size:15px!important} /* 10 to 14, 19 */
 body:not(#x#x#x#x) main[data-page=index] .fq-item summary{font-size:16px!important} /* 15 */
 body:not(#x#x#x#x) #email-review h2{font-size:22px!important} /* 19 */
 }
+@media(max-width:340px){body:not(#x#x#x#x) main[data-page=index] .sv-name{font-size:15px!important}} /* 7: the longest words reach the label edge at 16 */
 @media(max-width:360px){
-body:not(#x#x#x#x) main[data-page=index] .sv-name{font-size:13px!important} /* 7: long names fill the label at 14 */
 body:not(#x#x#x#x#x) .closing .actions .btn-light .inner{font-size:14px!important;letter-spacing:0!important;white-space:nowrap!important} /* 13: keeps the number on one line */
 body:not(#x#x#x#x) main[data-page=index] .nb-btn{padding-inline:12px!important} /* 10: keeps the button on one line */
 body:not(#x#x#x#x) .closing .contact-row :is(.contact-value,.contact-value-text){letter-spacing:-.025em!important} /* 17: original spacing on the smallest phones */
+}
+
+/* Inner page type scale: brings every inner page to the home page text sizes above. The number on each line matches the
+   approved inner page list of 31 Dec 2026. :not(#x#x#x#x) only adds weight, as above. */
+body:not(#x#x#x#x) main:not([data-page=index]) .sp-hero-title{font-size:clamp(40px,3.34vw,60px)!important;line-height:1.16!important} /* 2 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-hero-lead,.ss-lead,.sp-cta-copy>p,.search-page-status){font-size:clamp(17px,1.05vw,20px)!important;line-height:1.7!important} /* 3, 6 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-eyebrow,.fq-eyebrow){font-size:clamp(14px,1.111vw,18px)!important;letter-spacing:0!important} /* 4 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-title,.ss-form-title){font-size:clamp(30px,2.62vw,50px)!important;line-height:1.2!important} /* 5, 16 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-form-title{text-transform:uppercase} /* 16 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-card-body,.ss-feature-body,.ss-work-body) h3{font-size:clamp(19px,1.159vw,22px)!important;font-weight:500!important} /* 7 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.ss-product-name,.sp-step h3,.ss-stage-link h3){font-weight:500!important} /* 7, 8 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.sp-card-body p,.ss-feature-body p:not(.ss-product-name),.ss-work-body .ss-work-text,.sp-step p,.ss-stage-link p,.ss-table-sec :is(th,td)){font-size:clamp(16px,.945vw,18px)!important;line-height:1.6!important} /* 9 */
+body:not(#x#x#x#x) main:not([data-page=index]) .wm-copy li,body:not(#x#x#x#x) main:not([data-page=index]) .wm-copy li>span{font-weight:500!important} /* 10 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.ss-work-tag,.sp-step-n,.sp-num,.ss-facts dt){font-size:clamp(14px,.79vw,15px)!important} /* 11 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.ss-delivered-label,.ss-chips li){font-size:14px!important} /* 11 */
+body:not(#x#x#x#x) main:not([data-page=index]) .sp-crumbs :is(a,span){font-size:clamp(14px,.84vw,16px)!important} /* 11 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(:is(a.sp-cta-btn,button.sp-flat,button.sp-flat .inner),:is(a.sp-explore,a.ss-all:not(.ss-mail))){font-size:16px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:1px!important;text-transform:uppercase!important} /* 12, 13 */
+body:not(#x#x#x#x) main:not([data-page=index]) .fq-item summary{font-size:clamp(17px,1.05vw,20px)!important} /* 15 */
+body:not(#x#x#x#x) main:not([data-page=index]) .fq-item p{font-size:clamp(16px,.945vw,18px)!important;line-height:1.6!important} /* 15 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.fq-call-title,.fq-call-num){font-size:clamp(17px,1.05vw,20px)} /* 15 */
+@container (min-height:190px){body:not(#x#x#x#x) main:not([data-page=index]) .fq-call-title{font-size:clamp(20px,1.26vw,24px)}body:not(#x#x#x#x) main:not([data-page=index]) .fq-call-num{font-size:clamp(19px,1.15vw,22px)}} /* 15 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.ss-contact,.ss-audit) .field label{font-size:clamp(14px,.84vw,16px)!important} /* 16, 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) :is(.ss-contact,.ss-audit) .label-optional{font-size:.9em!important} /* 16, 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-contact .eyebrow{font-size:14px!important;letter-spacing:.5px!important} /* 16 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit :is(.form-card>h3,.report-head>b,.audit-scope>h3){font-size:clamp(18px,1.1vw,21px)!important;font-weight:500!important;letter-spacing:0!important} /* 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit .form-card .note{font-size:clamp(13px,.8vw,15.4px)!important;line-height:1.54!important} /* 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit .audit-score-caption{font-size:clamp(15px,.945vw,18px)!important} /* 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit :is(.score>span,.audit-scope li,fieldset label>span){font-size:clamp(15px,.89vw,17px)!important} /* 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit .audit-score-value strong{font-size:22px!important} /* 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit .audit-score-value small{font-size:13px!important} /* 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit .score>b{font-size:15px!important} /* 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-audit fieldset>legend{font-size:clamp(16px,.89vw,17px)!important;font-weight:700!important} /* 17 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-article h2{font-size:clamp(24px,1.8vw,30px)!important} /* 18 */
+body:not(#x#x#x#x) main:not([data-page=index]) .cr-grid h2.sp-title{font-size:clamp(24px,1.95vw,34px)!important} /* 19 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-filters .filter-btn{font-size:15px!important} /* 20 */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-gallery-tile figcaption{font-size:clamp(16px,.945vw,18px)!important} /* 20 */
+body:not(#x#x#x#x) main:not([data-page=index]) .site-search-result strong{font-weight:600!important} /* 20 */
+body:not(#x#x#x#x) main:not([data-page=index]) .site-search-result small{font-size:15px!important;line-height:1.6!important} /* 20 */
+@media(min-width:901px){
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-product-actions{gap:14px} /* 12, 13: keeps the button and link on one line */
+body:not(#x#x#x#x) main:not([data-page=index]) .ss-product-actions a.sp-cta-btn{padding-inline:16px} /* 12 */
+body:not(#x#x#x#x#x) main .ss-product-actions a.sp-explore{font-size:clamp(14px,.79vw,15px)!important;letter-spacing:.3px!important} /* 13: long product names stay beside the button */
+}
+@media(max-width:640px){
+body:not(#x#x#x#x#x) main:not([data-page=index]) .sp-hero-title{font-size:30px!important} /* 2 */
+body:not(#x#x#x#x#x) main:is([data-page=clinic-management-software-thiruvananthapuram],[data-page=software-company-technopark]) .sp-hero-title{font-size:min(6.6vw,30px)!important} /* 1: the word Thiruvananthapuram fits */
+body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.sp-hero-lead,.ss-lead,.sp-cta-copy>p,.search-page-status){font-size:16px!important} /* 3, 6 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.sp-title,.ss-form-title){font-size:clamp(24px,7.2vw,27px)!important} /* 5, 16 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.sp-card-body,.ss-feature-body,.ss-work-body) h3{font-size:17px!important} /* 7 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) :is(:is(.sp-card-body p,.ss-feature-body p:not(.ss-product-name),.ss-work-body .ss-work-text,.sp-step p,.ss-stage-link p,.ss-table-sec :is(th,td)),.fq-item p,.ss-gallery-tile figcaption){font-size:15px!important} /* 9, 15, 20 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) :is(:is(a.sp-cta-btn,button.sp-flat,button.sp-flat .inner),:is(a.sp-explore,a.ss-all:not(.ss-mail))){font-size:15px!important} /* 12, 13 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) .fq-item summary{font-size:16px!important} /* 15 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) .ss-audit :is(.form-card>h3,.report-head>b,.audit-scope>h3){font-size:17px!important} /* 17 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) .ss-audit .audit-score-value strong{font-size:19px!important} /* 17 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) .ss-audit fieldset>legend{font-size:15px!important} /* 17 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.ss-article h2,.cr-grid h2.sp-title){font-size:21px!important} /* 18, 19 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) a.sp-cta-btn{padding-inline:14px} /* 14 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) :is(.wm-copy,.ss-start) a.sp-cta-btn{gap:8px;padding-inline:8px} /* 14 */
+body:not(#x#x#x#x#x) main:not([data-page=index]) .ss-proof .sp-title{font-size:min(6.6vw,27px)!important} /* 1: Thiruvananthapuram fits in this heading too */
+}
+@media(max-width:380px){
+body:not(#x#x#x#x#x) main:not([data-page=index]) a.sp-cta-btn.sp-cta-btn{font-size:14px!important;letter-spacing:.2px!important;padding-inline:8px} /* 14: long buttons stay on one line on small phones */
+}
+
+/* ===== UX and responsive audit, 31 Dec 2026 ===== */
+/* Tablets: the header button matches the site's other buttons */
+@media(min-width:561px) and (max-width:1199px){
+html body header.site-header a.header-cta:not(#x#x#x){border-radius:5px!important;padding:0 16px!important;min-height:46px!important}
+html body header.site-header a.header-cta:not(#x#x#x),html body header.site-header a.header-cta:not(#x#x#x)>.inner{font-size:15px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:1px!important;text-transform:uppercase!important}
+html body header.site-header a.header-cta:not(#x#x#x)>.inner{padding:0!important;border-radius:0!important}
+}
+/* Tablets and small laptops: the back-to-top button has its own space beside the footer's last row */
+@media(min-width:721px) and (max-width:1399px){footer.ft-block .ft-legal{padding-right:56px}}
+@media(min-width:721px) and (max-width:900px){footer.ft-block .ft-legal{gap:16px}footer.ft-block .ft-legal-links{gap:22px;padding-left:22px}}
+/* Phones and tablets: links are at least 44px tall to tap */
+@media(max-width:1199px){
+body:not(#x#x#x) main :is(a.sp-explore,a.ss-all,a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore){min-height:44px}
+body:not(#x#x#x) main .sv-go{min-width:44px!important;min-height:44px!important}
+body:not(#x#x#x) main .sp-crumbs a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-block:-11px}
+body:not(#x#x#x) main .note-call a{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+body:not(#x#x#x) main .ss-contact .contact-method a:is([href^="tel:"],[href^="mailto:"]){display:inline-flex;align-items:center;min-height:44px;margin-block:0;padding-block:0}
+body:not(#x#x#x) main td>a{display:inline-flex;align-items:center;min-height:44px}
+html body:not(#x#x#x) section.closing a.contact-value:is([href^="tel:"],[href^="mailto:"]){min-height:44px!important;margin-block:0!important;padding-block:0!important}
+}
+
+/* ===== One button style for the whole site, 31 Dec 2026 =====
+   Type 1, main buttons: 16px bold capitals (15px on phones), 1px spacing, 5px corners, 53px tall, lift on hover.
+   Type 2, text links with an arrow: the same lettering, a 39px round arrow that slides on hover.
+   Colours stay in the rules above. :not(#x...) only adds weight, as above. A new button only needs adding to these lists. */
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a),body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a)>.inner,body:not(#x#x#x#x#x#x#x) :is(main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore),footer.ft-block .ft-all,.search-view-all),body:not(#x#x#x#x#x#x#x) :is(main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore),footer.ft-block .ft-all,.search-view-all)>span:first-child:not([aria-hidden]){font-family:var(--body),Inter,system-ui,sans-serif!important;font-size:16px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:1px!important;text-transform:uppercase!important}
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a){min-height:53px!important;border-radius:5px!important;box-shadow:none!important;text-align:center;transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease,transform .25s ease,scale .25s ease!important}
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a)>.inner{border-radius:3px!important}
+body:not(#x#x#x#x#x#x#x) :is(main :is(.hb-cta,.in-btn,.pr-btn,.wb-btn,.nb-btn,a.sp-cta-btn),main button.sp-flat:not(.au-btn),.closing .actions a.flat-btn,footer.ft-block .ft-btn){padding-inline:28px!important}
+body:not(#x#x#x#x#x#x#x) main :is(a.sp-cta-btn,button.sp-flat){padding-block:10px!important}
+body:not(#x#x#x#x#x#x#x) .closing .actions a.btn{height:auto!important}
+body:not(#x#x#x#x#x#x#x) .closing .actions a.btn-light{align-items:stretch!important}
+body:not(#x#x#x#x#x#x#x) .site-header a.header-cta>.inner{white-space:nowrap}
+@media(hover:hover){
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a):hover{transform:translateY(-2px)!important;box-shadow:0 10px 20px -8px rgba(6,50,80,.5)!important;filter:none!important}
+body:not(#x#x#x#x#x#x#x) .action-bar-audit:hover{background-color:#0b98c3}
+body:not(#x#x#x#x#x#x#x) main #audit .au-btn:hover{background:#0b98c3!important}
+}
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a):active{transform:none!important;scale:.98!important}
+body:not(#x#x#x#x#x#x#x) :is(main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore),footer.ft-block .ft-all,.search-view-all){gap:14px;text-decoration:none!important}
+body:not(#x#x#x#x#x#x#x) main :is(.sp-arrow,.hb-arrow,.wd-arrow,.sv-arrow,.pr-arrow){flex:none;width:39px;height:39px;margin:0;transition:transform .25s ease,background-color .25s ease!important}
+body:not(#x#x#x#x#x#x#x) main :is(.sp-arrow,.hb-arrow,.wd-arrow,.sv-arrow,.pr-arrow) svg{width:24px;height:24px}
+body:not(#x#x#x#x#x#x#x) main .sp-arrow svg{width:32px;height:32px;stroke-width:1.5} /* this drawing is smaller inside its box: the arrow comes out the same size */
+body:not(#x#x#x#x#x#x#x) footer.ft-block .ft-all{gap:10px;min-height:44px}
+body:not(#x#x#x#x#x#x#x) footer.ft-block .ft-all svg{transition:transform .25s ease!important}
+body:not(#x#x#x#x#x#x#x) :is(main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore),footer.ft-block .ft-all,.search-view-all):hover :is(.sp-arrow,.hb-arrow,.wd-arrow,.sv-arrow,.pr-arrow),body:not(#x#x#x#x#x#x#x) footer.ft-block .ft-all:hover svg{transform:translateX(4px)!important}
+body:not(#x#x#x#x#x#x#x) main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore):hover :is(.sp-arrow,.hb-arrow,.wd-arrow,.sv-arrow,.pr-arrow){background-color:#7ab32f}
+body:not(#x#x#x#x#x#x#x) .ss-product-actions{gap:14px}
+body:not(#x#x#x#x#x#x#x) .ss-product-actions a.sp-cta-btn{flex:none}
+body:not(#x#x#x#x#x#x#x) .ss-product-actions a.sp-explore{min-width:0}
+body:not(#x#x#x#x#x#x#x) .ss-product-actions a.sp-explore:hover{color:#0d3a5c!important}
+body:not(#x#x#x#x#x#x#x) #email-review .actions a.btn{padding-inline:28px!important;background:#0dafdf!important}
+body:not(#x#x#x#x#x#x#x) #email-review .actions a.btn:hover{background:#0b98c3!important}
+body:not(#x#x#x#x#x#x#x) #email-review .actions a.btn>.inner{padding:0!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
+body:not(#x#x#x#x#x#x#x) #email-review .dialog-close{flex:none;width:46px;height:46px}
+body:not(#x#x#x#x#x#x#x) #email-review .actions a.btn>.inner::before,body:not(#x#x#x#x#x#x#x) #email-review .actions a.btn>.inner::after,body:not(#x#x#x#x#x#x#x) #email-review .actions a.btn::before,body:not(#x#x#x#x#x#x#x) #email-review .actions a.btn::after{display:none!important}
+@media(min-width:901px){body:not(#x#x#x#x#x#x#x) .ss-product-actions{flex-wrap:nowrap}} /* long product names take two lines beside the button */
+body:not(#x#x#x#x#x#x#x) .closing .actions a.btn-light{padding:0 14px!important;border:1px solid rgb(255 255 255/.35)!important;background:rgb(255 255 255/.18)!important} /* the phone version's colours at every size: the number stays readable */
+body:not(#x#x#x#x#x#x#x) .closing .actions a.btn-light>.inner{padding:0!important;background:none!important;backdrop-filter:none!important;white-space:nowrap}
+@media(max-width:640px){
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a),body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a)>.inner,body:not(#x#x#x#x#x#x#x) :is(main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore),footer.ft-block .ft-all,.search-view-all),body:not(#x#x#x#x#x#x#x) :is(main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore),footer.ft-block .ft-all,.search-view-all)>span:first-child:not([aria-hidden]){font-size:15px!important}
+body:not(#x#x#x#x#x#x#x) :is(main :is(.hb-cta,.in-btn,.pr-btn,.wb-btn,.nb-btn,a.sp-cta-btn),main button.sp-flat:not(.au-btn),.closing .actions a.flat-btn,footer.ft-block .ft-btn){padding-inline:14px!important}
+}
+@media(max-width:560px){body:not(#x#x#x#x#x#x#x) .action-bar{grid-template-columns:auto 1fr;padding-inline:16px}body:not(#x#x#x#x#x#x#x) .action-bar a{padding-inline:14px}footer.ft-block.ft-block{padding-bottom:calc(73px + env(safe-area-inset-bottom))}}
+@media(max-width:340px){body:not(#x#x#x#x#x#x#x) .closing .actions a.btn-light>.inner::before{display:none!important}} /* the number stays on one line on the smallest phones */
+@media(prefers-reduced-motion:reduce){
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a),body:not(#x#x#x#x#x#x#x) main :is(.sp-arrow,.hb-arrow,.wd-arrow,.sv-arrow,.pr-arrow),body:not(#x#x#x#x#x#x#x) footer.ft-block .ft-all svg{transition:none!important}
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a):hover,body:not(#x#x#x#x#x#x#x) :is(main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore),footer.ft-block .ft-all,.search-view-all):hover :is(.sp-arrow,.hb-arrow,.wd-arrow,.sv-arrow,.pr-arrow),body:not(#x#x#x#x#x#x#x) footer.ft-block .ft-all:hover svg{transform:none!important}
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a):active{scale:1!important}
+}
+
+/* ===== Flash of light across a button while the pointer or keyboard focus is on it, 31 Dec 2026 =====
+   A soft slanted band behind the words crosses from left to right, rests for a moment, then repeats.
+   Not on touch screens, and not for visitors who ask for reduced motion. Delete this block to remove the effect. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a),body:not(#x#x#x#x#x#x#x) main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore) :is(.sp-arrow,.hb-arrow,.wd-arrow,.sv-arrow,.pr-arrow){--flash:46px;position:relative;isolation:isolate;overflow:hidden}
+body:not(#x#x#x#x#x#x#x) main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore) :is(.sp-arrow,.hb-arrow,.wd-arrow,.sv-arrow,.pr-arrow){--flash:15px}
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a)::before,body:not(#x#x#x#x#x#x#x) main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore) :is(.sp-arrow,.hb-arrow,.wd-arrow,.sv-arrow,.pr-arrow)::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(110deg,rgb(255 255 255/0) calc(50% - var(--flash)),rgb(255 255 255/.42) 50%,rgb(255 255 255/0) calc(50% + var(--flash)))!important;box-shadow:none!important;filter:none!important;opacity:1!important;pointer-events:none;transform:none!important;translate:-101% 0;transition:none!important}
+body:not(#x#x#x#x#x#x#x) :is(.site-header a.header-cta,.site-header .nav-mobile-cta a.btn,main .hb-cta,main .in-btn,main .pr-btn,main .wb-btn,main .nb-btn,main a.sp-cta-btn,main button.sp-flat,.closing .actions a.btn,footer.ft-block .ft-btn,#email-review .actions a.btn,.action-bar a):is(:hover,:focus-visible)::before,body:not(#x#x#x#x#x#x#x) main :is(a.sp-explore,a.ss-all:not(.ss-mail),a.hb-work,a.wd-more,a.sv-more,a.pr-more,a.pr-explore):is(:hover,:focus-visible) :is(.sp-arrow,.hb-arrow,.wd-arrow,.sv-arrow,.pr-arrow)::before{animation:ds-flash 1.4s ease-in-out infinite!important}
+}
+@keyframes ds-flash{0%{translate:-101% 0}70%,to{translate:101% 0}}
+
+/* Step cards: "How we start" and every section like it (stepCards in lib/blocks.ts).
+   st-steps: done in order, so numbered points sit on a line that fills from blue to green, centred over the card below.
+   st-numbers and st-ticks: a plain list, so the number or tick sits on the card and there is no line.
+   900px and below: one column, and the line runs down the left side.
+   The drawing's motion comes from the feature card rules (fa-*, an-*) and runs only while the card is on screen */
+html body main ol.sp-steps{--st-dot:52px;--st-gap:clamp(16px,1.67vw,32px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--st-gap);margin:0;padding:0;list-style:none;counter-reset:st}
+html body main ol.sp-steps.st-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body main .sp-step{--st-ink:#00678a;--st-edge:#0dafdf;position:relative;display:flex;flex-direction:column;min-width:0;margin:0;padding:0;counter-increment:st}
+html body main .sp-step:last-child{--st-ink:#46720f;--st-edge:#8cc63e}
+html body main .sp-step:nth-child(2){--fa-wait:.18s}
+html body main .sp-step:nth-child(3){--fa-wait:.36s}
+html body main .sp-step:nth-child(4){--fa-wait:.54s}
+html body main .sp-step::before{content:counter(st);z-index:1;display:flex;flex:none;align-items:center;justify-content:center;width:var(--st-dot);height:var(--st-dot);box-sizing:border-box;border:2px solid var(--st-edge);border-radius:50%;background:#fff;font-size:18px;font-weight:700;line-height:1;color:var(--st-ink);transition:transform .3s ease}
+html body main .st-card{position:relative;display:flex;flex:1;flex-direction:column;box-sizing:border-box;padding:10px;border:1px solid #dfe8ee;border-radius:24px;background:#fff;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+html body main .st-card .ss-feature-media{display:flex;align-items:center;justify-content:center;height:clamp(136px,10.4vw,184px);margin:0;overflow:hidden;border-radius:16px;background:linear-gradient(145deg,#e0f3fa,#eff8e4)}
+html body main .st-copy{display:flex;flex-direction:column;gap:8px;padding:clamp(18px,1.53vw,26px) clamp(12px,1.11vw,20px) clamp(16px,1.39vw,24px)}
+html body main .st-copy h3{text-wrap:balance}
+html body main .st-copy p{text-wrap:pretty}
+html body main .st-rail{display:none}
+/* the line, its point and the small pointer on each card */
+html body main .st-steps .sp-step::before{align-self:center}
+html body main .st-steps .st-card{margin-top:22px}
+html body main .st-steps .st-card::before{content:"";position:absolute;top:-8px;left:calc(50% - 7px);width:14px;height:14px;box-sizing:border-box;border:solid #dfe8ee;border-width:1px 0 0 1px;border-radius:3px 0 0;background:#fff;transform:rotate(45deg);transition:border-color .25s ease}
+html body main .st-steps .sp-step:not(:last-child) .st-rail{position:absolute;top:calc(var(--st-dot)/2 - 1.5px);left:calc(50% + var(--st-dot)/2 + 10px);right:calc(var(--st-dot)/2 + 10px - 50% - var(--st-gap));display:block;height:3px;overflow:hidden;border-radius:3px;background:#d5e3ea}
+html body main .st-rail::before,html body main .st-rail::after{content:"";position:absolute;inset:0;border-radius:3px}
+html body main .st-rail::before{background:#0dafdf;transform-origin:0 0}
+html body main .sp-step:nth-last-child(2) .st-rail::before{background:linear-gradient(90deg,#0dafdf,#8cc63e)}
+html body main .st-rail::after{background:linear-gradient(90deg,rgb(255 255 255/0) 36%,rgb(255 255 255/.7) 50%,rgb(255 255 255/0) 64%);transform:translateX(-101%)}
+/* plain lists */
+html body main ol.sp-steps:is(.st-numbers,.st-ticks){--st-dot:40px}
+html body main :is(.st-numbers,.st-ticks) .sp-step::before{position:absolute;top:20px;left:20px;pointer-events:none}
+html body main .st-ticks .sp-step{--st-edge:#8cc63e}
+html body main .st-ticks .sp-step::before{content:"";background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d9a1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/20px no-repeat}
+@media(hover:hover){
+html body main .sp-step:hover .st-card{transform:translateY(-4px);border-color:var(--st-edge);box-shadow:0 24px 44px -30px rgba(16,47,76,.5)}
+html body main .st-steps .sp-step:hover .st-card::before{border-color:var(--st-edge)}
+html body main .st-steps .sp-step:hover::before{transform:scale(1.08)}
+html body main :is(.st-numbers,.st-ticks) .sp-step:hover::before{transform:translateY(-4px)}
+.sp-step:hover .ss-feature-art .fa-slide{transform:translateX(5px)}
+.sp-step:hover .ss-feature-art .fa-lift{transform:translateY(-4px)}
+}
+@media(max-width:1199px) and (min-width:901px){html body main ol.sp-steps.st-4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}html body main .st-4 .sp-step:nth-child(2) .st-rail{display:none}}
+@media(max-width:900px){
+html body main ol.sp-steps.st-steps{--st-dot:44px}
+html body main ol.sp-steps,html body main ol.sp-steps.st-4{--st-gap:20px;grid-template-columns:minmax(0,1fr)}
+html body main .sp-step{--fa-wait:0s!important}
+html body main .st-steps .sp-step{padding-left:calc(var(--st-dot) + 18px)}
+html body main .st-steps .sp-step::before{position:absolute;top:0;left:0}
+html body main .st-steps .st-card{margin-top:0}
+html body main .st-steps .st-card::before{top:15px;left:-8px;border-width:0 0 1px 1px;border-radius:0 0 0 3px}
+html body main .st-steps .sp-step:not(:last-child) .st-rail{top:calc(var(--st-dot) + 8px);right:auto;bottom:calc(8px - var(--st-gap));left:calc(var(--st-dot)/2 - 1.5px);width:3px;height:auto}
+html body main .sp-step:nth-last-child(2) .st-rail::before{background:linear-gradient(#0dafdf,#8cc63e)}
+html body main .st-rail::after{background:linear-gradient(rgb(255 255 255/0) 36%,rgb(255 255 255/.7) 50%,rgb(255 255 255/0) 64%);transform:translateY(-101%)}
+}
+@media(min-width:641px) and (max-width:900px){
+html body main ol.sp-steps.st-steps{grid-auto-rows:1fr}
+html body main .st-steps .sp-step::before{top:calc(50% - var(--st-dot)/2)}
+html body main .st-steps .st-card::before{top:calc(50% - 7px)}
+html body main .st-steps .sp-step:not(:last-child) .st-rail{top:calc(50% + var(--st-dot)/2 + 8px);bottom:calc(var(--st-dot)/2 + 8px - 50% - var(--st-gap))}
+html body main .st-card{flex-direction:row;align-items:center}
+html body main .st-card .ss-feature-media{flex:0 0 36%;align-self:stretch;height:auto;min-height:140px}
+html body main .st-card .ss-feature-art{height:auto;width:88%}
+html body main .st-copy{flex:1;padding:16px 14px 16px 24px}
+}
+@media(max-width:640px){
+html body main ol.sp-steps.st-steps{--st-dot:36px}
+html body main .st-steps .sp-step{padding-left:calc(var(--st-dot) + 14px)}
+html body main .st-steps .sp-step::before{font-size:16px}
+html body main .st-steps .st-card::before{top:11px}
+html body main .st-card .ss-feature-media{height:128px}
+html body main .st-copy{padding:16px 10px 14px}
+}
+/* entrance: the point, then the line to the next one, then the card. The list items themselves stay put */
+html body main .sp-step.ds-rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+html body main .sp-step.ds-rv:not(.ds-on)::before,html body main .sp-step.ds-rv:not(.ds-on) .st-card{opacity:0}
+html body main .sp-step.ds-rv:not(.ds-on) .st-rail{opacity:0}
+html body main .sp-step.ds-rv.ds-on::before{animation:st-dot .5s cubic-bezier(.3,1.5,.5,1) var(--fa-wait,0s) backwards}
+html body main .sp-step.ds-rv.ds-on .st-card{animation:fa-enter .75s cubic-bezier(.2,.8,.2,1) var(--fa-wait,0s) backwards}
+html body main .sp-step.ds-rv.ds-on .st-rail::before{animation:st-fill .8s ease-out calc(.3s + var(--fa-wait,0s)) backwards}
+/* lines in these drawings fade in, so everything here moves by transform and opacity only */
+.sp-step.fa-play .ss-feature-art :is(.an-draw,.an-trace){stroke-dasharray:none;animation-name:st-line}
+.sp-step.fa-play .ss-feature-art .an-trace{animation-name:st-trace}
+.sp-step.fa-play .ss-feature-art .an-flow{animation:st-flow 2.4s ease-in-out infinite}
+html body main .fa-play .st-rail::after{animation:st-light 5.4s ease-in-out calc(1.6s + var(--fa-wait,0s)*4) infinite}
+}
+@media(prefers-reduced-motion:reduce){
+html body main :is(.sp-step::before,.st-card,.st-card::before){transition:none!important}
+html body main .sp-step:hover::before,html body main .sp-step:hover .st-card,.sp-step:hover .ss-feature-art .fa-move{transform:none!important}
+}
+@keyframes st-line{0%,22%,to{opacity:1}6%,9%{opacity:0}}
+@keyframes st-trace{0%,to{opacity:0}30%,84%{opacity:1}}
+@keyframes st-flow{50%{opacity:.35}}
+@keyframes st-dot{from{opacity:0;transform:scale(.6)}}
+@keyframes st-fill{from{transform:scaleX(0)}}
+@keyframes st-light{0%{transform:translateX(-101%)}26%,to{transform:translateX(101%)}}
+@media(max-width:900px){
+@keyframes st-fill{from{transform:scaleY(0)}}
+@keyframes st-light{0%{transform:translateY(-101%)}26%,to{transform:translateY(101%)}}
 }

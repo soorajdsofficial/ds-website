@@ -5,7 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import Analytics from '@/components/Analytics';
-import { NAV_SECTIONS } from '@/lib/navigation';
+import { COMPANY_PAGES, NAV_SECTIONS } from '@/lib/navigation';
 import { PAGES } from '@/data/pages';
 import { socialPreview } from '@/lib/siteMetadata';
 import { absoluteUrl, SITE_NOINDEX, SITE_URL } from '@/lib/site';
@@ -76,7 +76,7 @@ export default function RootLayout({
         <a className="skip" href="#main-content">
           Skip to content
         </a>
-        <Header pageGroups={pageGroups} sections={NAV_SECTIONS} />
+        <Header pageGroups={pageGroups} sections={NAV_SECTIONS} company={COMPANY_PAGES} />
         {children}
         <Footer />
         <WhatsAppButton />

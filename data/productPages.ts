@@ -1,14 +1,14 @@
 // Product pages (content plan, version 2, phase 4). Only Nexus and PharmaSense have brand names.
 // No product shows a price; every product leads to a demo.
 import type { PageData } from './pages';
-import { answerBlock, ctaButtons, demoChecklist, faqBlock, featureGrid, heroBlock, howWeStart, linkBand, productCards, productIntro, proofBand, tableBlock, type ProductCard } from '@/lib/blocks';
+import { answerBlock, ctaButtons, demoChecklist, faqBlock, featureGrid, heroBlock, howWeStart, linkBand, productCards, productIntro, proofBand, tableBlock, type ProductCard, type Step } from '@/lib/blocks';
 
 const demo = (interest: string) => ({ label: 'Book a demo', href: `/contact?interest=${interest}#contact-form` });
 
-const DEMO_STEPS = [
-  { title: 'Your Current Setup', text: 'Existing tools, team size and the workflows you want to improve.' },
-  { title: 'Your Must-Have Requirements', text: 'The tasks and connections that matter to your operation.' },
-  { title: 'Your Questions', text: 'Pricing, access, support, onboarding and the handling of your existing data.' },
+const DEMO_STEPS: Step[] = [
+  { title: 'Your Current Setup', text: 'Existing tools, team size and the workflows you want to improve.', art: 'connectedSystems' },
+  { title: 'Your Must-Have Requirements', text: 'The tasks and connections that matter to your operation.', art: 'approvals' },
+  { title: 'Your Questions', text: 'Pricing, access, support, onboarding and the handling of your existing data.', art: 'guestEnquiries' },
 ];
 
 export const PRODUCT_PAGES: Record<string, PageData> = {
@@ -72,7 +72,7 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         href: '/work/doctorverse',
       }),
       demoChecklist({ id: 'demo', title: 'What to bring', accent: 'to the demo.' }, DEMO_STEPS),
-      linkBand({ id: 'local', title: 'Running a clinic in', accent: 'Trivandrum?', text: 'See how Nexus by Docking Station fits a clinic in Thiruvananthapuram, and three things to ask before you choose any system.', button: { label: 'Clinic software in Thiruvananthapuram', href: '/clinic-management-software-thiruvananthapuram' } }),
+      linkBand({ id: 'local', title: 'Running a clinic in', accent: 'Trivandrum?', text: 'See how Nexus by Docking Station fits a clinic in Thiruvananthapuram, and three things to ask before you choose any system.', button: { label: 'See clinic software', href: '/clinic-management-software-thiruvananthapuram' } }),
       faqBlock([
         { question: 'What is Nexus multi-speciality clinic management software?', answer: 'Nexus is a multi-speciality clinic management system built by Docking Station Technologies in Kerala. It runs registration, consultations, prescriptions, pharmacy billing and stock, laboratory results and home care in one system, and shows owners the day’s revenue and department performance as it happens.' },
         { question: 'Can Nexus handle several specialities in one clinic?', answer: 'Yes. In Nexus, each speciality has its own doctors, OP timings, tokens and consultation fee, while the patient keeps one file across the whole clinic. Docking Station Technologies sets up your departments before you start. A clinic with only one speciality can use Nexus too.' },
@@ -187,10 +187,10 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         note: 'Not sure which side you fall on? Tell us how many beds you have and we’ll suggest one.',
       }),
       demoChecklist({ id: 'how-we-start', title: 'How we', accent: 'start.' }, [
-        { title: 'Walk Through It Together', text: 'A guided demo with made-up patients, one department at a time.' },
-        { title: 'Choose Your Departments', text: 'Decide which parts you want and which come first. We suggest starting where the work is still done on paper.' },
-        { title: 'Set Up and Train', text: 'We set it up with your own staff, prices and machines, test it together, and train each person on their part before the first real patient.' },
-      ]),
+        { title: 'Walk Through It Together', text: 'A guided demo with made-up patients, one department at a time.', art: 'nexus' },
+        { title: 'Choose Your Departments', text: 'Decide which parts you want and which come first. We suggest starting where the work is still done on paper.', art: 'roadmap' },
+        { title: 'Set Up and Train', text: 'We set it up with your own staff, prices and machines, test it together, and train each person on their part before the first real patient.', art: 'engineeringTeam' },
+      ], 'steps'),
       faqBlock([
         { question: 'What does the Docking Station hospital management system cover?', answer: 'It covers out-patients, emergency, wards, nursing, theatre, intensive care records, dialysis, pharmacy, laboratory, X-ray, billing, insurance, medical records, stores and staff duty. Docking Station Technologies built it as one system, so each department works on the same patient record and a hospital can choose the parts it needs.' },
         { question: 'What is the difference between Nexus and the hospital management system?', answer: 'Nexus by Docking Station is a multi-speciality clinic management system, for clinics where patients go home the same day. The hospital management system is for small hospitals that admit patients. It adds beds, wards, nursing, emergency, theatre, intensive care records, stay bills, insurance claims and duty rosters.' },
@@ -230,14 +230,14 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         ],
       }),
       howWeStart([
-        { title: 'At the Desk', text: 'Register, bill and hand over a token. The mobile number is optional, so nobody is turned away for not having one.' },
-        { title: 'In the Lab', text: 'Collect, label and send the tubes. The bench list shows what is waiting, oldest first.' },
-        { title: 'Back to the Patient', text: 'Print the report, save it as a PDF, or share a link on WhatsApp that opens with the last four digits of the patient’s mobile.' },
+        { title: 'At the Desk', text: 'Register, bill and hand over a token. The mobile number is optional, so nobody is turned away for not having one.', art: 'frontDesk' },
+        { title: 'In the Lab', text: 'Collect, label and send the tubes. The bench list shows what is waiting, oldest first.', art: 'laboratories' },
+        { title: 'Back to the Patient', text: 'Print the report, save it as a PDF, or share a link on WhatsApp that opens with the last four digits of the patient’s mobile.', art: 'sendReports' },
       ], { id: 'one-morning', title: 'One morning', accent: 'at the lab.' }),
       demoChecklist({ id: 'demo', title: 'What to bring', accent: 'to the demo.' }, [
-        { title: 'Your Test List', text: 'Tests, packages and prices, in whatever form you keep them today.' },
-        { title: 'A Sample Report', text: 'With the patient’s details removed, so we can talk about layout and ranges.' },
-        { title: 'Your Branches', text: 'Where samples are collected, where they are tested and who signs.' },
+        { title: 'Your Test List', text: 'Tests, packages and prices, in whatever form you keep them today.', art: 'feesBySpeciality' },
+        { title: 'A Sample Report', text: 'With the patient’s details removed, so we can talk about layout and ranges.', art: 'report' },
+        { title: 'Your Branches', text: 'Where samples are collected, where they are tested and who signs.', art: 'multiLocation' },
       ]),
       faqBlock([
         { question: 'What does the Docking Station laboratory management system do?', answer: 'It runs a diagnostic lab from the front desk to the report. The laboratory management system from Docking Station Technologies covers registration, billing, tokens, sample collection, results, signed reports, home visits, tests sent to other labs and reagent stock, and shows the owner how each branch is doing.' },
@@ -286,9 +286,9 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         ],
       }),
       demoChecklist({ id: 'made-for', title: 'Made for shops and stores', accent: 'of every kind.' }, [
-        { title: 'Store Owners', text: 'Who want a clearer view of how the business is doing, what to reorder, and which customers to call.' },
-        { title: 'Store Staff', text: 'Who handle billing through the day with a simple staff sign-in.' },
-        { title: 'A Day’s Bills Hold More Than a Day’s Total', text: 'Every bill says something about the business—the software that records your sales should also help you grow them.' },
+        { title: 'Store Owners', text: 'Who want a clearer view of how the business is doing, what to reorder, and which customers to call.', art: 'ownerView' },
+        { title: 'Store Staff', text: 'Who handle billing through the day with a simple staff sign-in.', art: 'deskBilling' },
+        { title: 'A Day’s Bills Hold More Than a Day’s Total', text: 'Every bill says something about the business—the software that records your sales should also help you grow them.', art: 'figuresBySpeciality' },
       ]),
       faqBlock([
         { question: 'What is the Docking Station store management system?', answer: 'The store management system from Docking Station Technologies keeps track of stock, purchases, suppliers and customers for shops and stores. It updates stock with every sale and purchase, flags items running low, and shows owners what sells and what sits on the shelf.' },
@@ -341,12 +341,12 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
           { icon: 'wallet', text: 'Money received by cash, card, UPI and bank' },
           { icon: 'sheet', text: 'The month’s GST figures in Excel, ready for your accountant to check' },
         ],
-        link: { href: '/services/business-analytics', label: 'More about business analytics' },
+        link: { href: '/services/business-analytics', label: 'See business analytics' },
       }),
       demoChecklist({ id: 'demo', title: 'What to bring', accent: 'to the demo.' }, [
-        { title: 'A Few Recent Bills', text: 'So we can show the same sale on our screen.' },
-        { title: 'Your Item List', text: 'A spreadsheet or an export from your present software is enough.' },
-        { title: 'One Question You Can’t Answer Today', text: 'Which items earn the most, perhaps, or where the cash went last month.' },
+        { title: 'A Few Recent Bills', text: 'So we can show the same sale on our screen.', art: 'counterShop' },
+        { title: 'Your Item List', text: 'A spreadsheet or an export from your present software is enough.', art: 'exports' },
+        { title: 'One Question You Can’t Answer Today', text: 'Which items earn the most, perhaps, or where the cash went last month.', art: 'guestEnquiries' },
       ]),
       linkBand({ id: 'store', title: 'Need stock and', accent: 'purchases too?', text: 'The store management system adds suppliers, purchase entries, stock counts and reorder lists to the same counter.', button: { label: 'See store management', href: '/products/store-management' } }),
       faqBlock([
@@ -387,14 +387,14 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         ],
       }),
       howWeStart([
-        { title: 'The Customer Asks for a Price', text: 'Two thousand brochures, both sides, matt lamination. The quotation is ready while they wait.' },
-        { title: 'The Press Gets a Job Card', text: 'Size, paper, sheets, plates and finishing are printed on it, so nobody has to walk back and ask.' },
-        { title: 'The Order Goes Out', text: 'Tell the customer on WhatsApp that it is ready, hand it over with a challan and collect the balance.' },
+        { title: 'The Customer Asks for a Price', text: 'Two thousand brochures, both sides, matt lamination. The quotation is ready while they wait.', art: 'feesBySpeciality' },
+        { title: 'The Press Gets a Job Card', text: 'Size, paper, sheets, plates and finishing are printed on it, so nobody has to walk back and ask.', art: 'orderList' },
+        { title: 'The Order Goes Out', text: 'Tell the customer on WhatsApp that it is ready, hand it over with a challan and collect the balance.', art: 'orderUpdates' },
       ], { id: 'one-order', title: 'One order,', accent: 'start to finish.' }),
       demoChecklist({ id: 'demo', title: 'What to bring', accent: 'to the demo.' }, [
-        { title: 'Three Recent Jobs', text: 'An easy one, a big one and one that went wrong.' },
-        { title: 'Your Paper and Machine List', text: 'The sheet sizes you buy and the sizes your machines take.' },
-        { title: 'How You Price Today', text: 'A rate card, a spreadsheet or the rule in your head.' },
+        { title: 'Three Recent Jobs', text: 'An easy one, a big one and one that went wrong.', art: 'printDesign' },
+        { title: 'Your Paper and Machine List', text: 'The sheet sizes you buy and the sizes your machines take.', art: 'printSignage' },
+        { title: 'How You Price Today', text: 'A rate card, a spreadsheet or the rule in your head.', art: 'interestRules' },
       ]),
       faqBlock([
         { question: 'What does the print shop management system do?', answer: 'It follows every print job from the first quotation to delivery. The print shop management system from Docking Station Technologies handles quotations, orders, job cards, design approval, paper and plate stock, outside work, challans, advances and GST bills, and shows the owner what each job earned.' },
@@ -501,10 +501,10 @@ export const PRODUCT_PAGES: Record<string, PageData> = {
         ],
       }),
       demoChecklist({ id: 'how-we-build', title: 'How we', accent: 'build it.' }, [
-        { title: 'Go Through Your Rules', text: 'We sit with your team over your loan register, your forms and the way you work out interest.' },
-        { title: 'Agree the Plan', text: 'You get a written list of the screens and reports, and we start building once you’re happy with it.' },
-        { title: 'Test on Closed Loans', text: 'We run loans you have already closed through the system to check the interest against your own books, then train your staff.' },
-      ]),
+        { title: 'Go Through Your Rules', text: 'We sit with your team over your loan register, your forms and the way you work out interest.', art: 'documents' },
+        { title: 'Agree the Plan', text: 'You get a written list of the screens and reports, and we start building once you’re happy with it.', art: 'signedReport' },
+        { title: 'Test on Closed Loans', text: 'We run loans you have already closed through the system to check the interest against your own books, then train your staff.', art: 'audit' },
+      ], 'steps'),
       linkBand({
         id: 'website',
         title: 'Customers checking',

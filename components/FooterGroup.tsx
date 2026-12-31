@@ -1,22 +1,25 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import { useId, useState } from 'react';
 import Link from 'next/link';
+import type { NavLink } from '@/lib/navigation';
 
-export interface FooterLink {
-  path: string;
-  label: string;
-}
+/** One titled list of footer links. On phones the title opens and closes the list; the links are always in the page. */
+export default function FooterGroup({ title, links }: { title: string; links: NavLink[] }) {
+  const [open, setOpen] = useState(false);
+  const listId = useId();
 
-/** One titled list of footer links. `icon` holds the shapes of a 24×24 outline icon. */
-export default function FooterGroup({ title, icon, links }: { title: string; icon: ReactNode; links: FooterLink[] }) {
   return (
-    <nav className="ft-col" aria-label={title}>
-      <h3 className="ft-heading">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          {icon}
-        </svg>
+    <div className={`ft-group${open ? ' open' : ''}`}>
+      <h4 className="ft-subheading">
         {title}
-      </h3>
-      <ul className="ft-links">
+        <button className="ft-toggle" type="button" aria-label={`${title} links`} aria-expanded={open} aria-controls={listId} onClick={() => setOpen(!open)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </h4>
+      <ul className="ft-links" id={listId}>
         {links.map(({ path, label }) => (
           <li key={path}>
             <Link href={`/${path}`}>
@@ -28,6 +31,6 @@ export default function FooterGroup({ title, icon, links }: { title: string; ico
           </li>
         ))}
       </ul>
-    </nav>
+    </div>
   );
 }

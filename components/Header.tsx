@@ -7,17 +7,17 @@ import { searchHref, useSiteSearch } from '@/lib/useSiteSearch';
 import { mountPressFeedback } from '@/lib/v2Press';
 import { imagePath } from '@/lib/htmlPaths';
 import { sitePath } from '@/lib/site';
-import type { NavSection } from '@/lib/navigation';
+import type { NavLink, NavSection } from '@/lib/navigation';
 
 /** pageGroups maps a page to its menu item. The layout passes it and the menu so page content stays out of this script. */
-export default function Header({ pageGroups, sections }: { pageGroups: Record<string, string>; sections: NavSection[] }) {
+export default function Header({ pageGroups, sections, company }: { pageGroups: Record<string, string>; sections: NavSection[]; company: NavLink[] }) {
   const pathname = usePathname();
   useEffect(mountPressFeedback, []);
   const slug = pathname.split('/').filter(Boolean).join('/') || 'index';
-  return <SiteHeader key={pathname} sections={sections} group={Object.hasOwn(pageGroups, slug) ? pageGroups[slug] : undefined} />;
+  return <SiteHeader key={pathname} sections={sections} company={company} group={Object.hasOwn(pageGroups, slug) ? pageGroups[slug] : undefined} />;
 }
 
-function SiteHeader({ group, sections }: { group?: string; sections: NavSection[] }) {
+function SiteHeader({ group, sections, company }: { group?: string; sections: NavSection[]; company: NavLink[] }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -214,18 +214,15 @@ function SiteHeader({ group, sections }: { group?: string; sections: NavSection[
             );
           })}
 
-          <Link className="nav-link" href="/work" data-nav="work" aria-current={group === 'work' ? 'page' : undefined}>
-            Our work
-          </Link>
-          <Link className="nav-link" href="/about" data-nav="about" aria-current={group === 'about' ? 'page' : undefined}>
-            About
-          </Link>
-          <Link className="nav-link nav-link-drawer" href="/careers" aria-current={onCareers ? 'page' : undefined}>
-            Careers
-          </Link>
-          <Link className="nav-link" href="/contact" data-nav="contact" aria-current={group === 'contact' ? 'page' : undefined}>
-            Contact
-          </Link>
+          {company.map(({ path, label }) => path === 'careers' ? (
+            <Link key={path} className="nav-link nav-link-drawer" href="/careers" aria-current={onCareers ? 'page' : undefined}>
+              {label}
+            </Link>
+          ) : (
+            <Link key={path} className="nav-link" href={`/${path}`} data-nav={path} aria-current={group === path ? 'page' : undefined}>
+              {label}
+            </Link>
+          ))}
           <div className="nav-mobile-cta">
             <Link className="btn flat-btn" href="/audit#audit-form" scroll={false}>
               Free Digital Audit

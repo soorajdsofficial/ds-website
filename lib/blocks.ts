@@ -90,11 +90,27 @@ export function featureGrid({ items, grey, ...heading }: Heading & { items: Feat
   return `<section class="sp-what ss-features${grey ? ' ss-grey' : ''}" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<div class="ss-feature-grid${items.length === 4 ? ' ss-feature-grid-4' : ''}">${tiles.join('')}</div></div></section>`;
 }
 
+export interface Step {
+  title: string;
+  text?: string;
+  art: FeatureArt;
+  /** Small line above the title, such as "Step 1". */
+  label?: string;
+}
+
+/** steps: done in order, joined by a line. numbers and ticks: a plain list, with no line. */
+type StepKind = 'steps' | 'numbers' | 'ticks';
+
+/** Step cards with a drawing. The numbers, the line and the motion (st-*) are in globals.css. */
+export function stepCards(steps: Step[], kind: StepKind = 'steps') {
+  const items = steps.map(({ title, text, art, label }) =>
+    `<li class="sp-step"><span class="st-rail" aria-hidden="true"></span><div class="st-card">${cardMedia(art, 0, 1)}<div class="st-copy">${label ? `<span class="sp-step-n">${escape(label)}</span>` : ''}<h3>${escape(title)}</h3>${text ? `<p>${escape(text)}</p>` : ''}</div></div></li>`);
+  return `<ol class="sp-steps st-${kind}${steps.length === 4 ? ' st-4' : ''}">${items.join('')}</ol>`;
+}
+
 /** "How we start": the three steps for one service. */
-export function howWeStart(steps: Array<{ title: string; text?: string }>, heading: Heading = { id: 'how-we-start', title: 'How we', accent: 'start.' }) {
-  const items = steps.map(({ title, text }, index) =>
-    `<li class="sp-step sp-step-${index === steps.length - 1 ? 'g' : 'b'}"><h3>${escape(title)}</h3>${text ? `<p>${escape(text)}</p>` : ''}</li>`);
-  return `<section class="sp-cta ss-clarity" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}<ol class="sp-steps ss-scope">${items.join('')}</ol></div></section>`;
+export function howWeStart(steps: Step[], heading: Heading = { id: 'how-we-start', title: 'How we', accent: 'start.' }, kind?: StepKind) {
+  return `<section class="sp-cta ss-clarity" aria-labelledby="${heading.id}"><div class="sp-wrap sp-stack">${head(heading)}${stepCards(steps, kind)}</div></section>`;
 }
 
 /** Case studies whose client has agreed to be named. Add an address here to switch on its links. */
@@ -181,8 +197,8 @@ export function proofBand({ text, href, ...heading }: Heading & { text: string[]
 }
 
 /** Three short points on a white band: who a product is for, or what to bring to a demo. */
-export function demoChecklist(heading: Heading, points: Array<{ title: string; text: string }>) {
-  return howWeStart(points, heading).replace('ss-clarity"', 'ss-clarity ss-white"');
+export function demoChecklist(heading: Heading, points: Step[], kind: StepKind = 'ticks') {
+  return howWeStart(points, heading, kind).replace('ss-clarity"', 'ss-clarity ss-white"');
 }
 
 /** Finished products offer a demo; software built to order starts with a conversation. */
@@ -213,11 +229,6 @@ const factIcons = [
   '<span class="ss-fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M12 7v4M10 9h4"/></svg></span>',
   '<span class="ss-fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>',
 ];
-const stepIcons = [
-  '<span class="ss-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>',
-  '<span class="ss-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M7.5 10.5l2.5 2.5 6-6"/></svg></span>',
-  '<span class="ss-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>',
-];
 
 interface Client {
   name: string;
@@ -230,12 +241,10 @@ interface Client {
 const chips = (items: string[]) => `<ul class="ss-chips">${items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>`;
 
 /** Case study: photo with the facts, then the need, the scope and the result. */
-export function caseStudy({ name, tag, delivered, photo }: Client, { lead, steps }: { lead?: string; steps: Array<{ title: string; text: string }> }) {
+export function caseStudy({ name, tag, delivered, photo }: Client, { lead, steps }: { lead?: string; steps: Step[] }) {
   const facts = [['Sector', escape(tag)], ['Client', escape(name)], ['What We Delivered', chips(delivered)]]
     .map(([label, value], index) => `<div><dt>${factIcons[index]}${label}</dt><dd>${value}</dd></div>`).join('');
-  const items = steps.map(({ title, text }, index) =>
-    `<li class="sp-step sp-step-${index === steps.length - 1 ? 'g' : 'b'}">${stepIcons[index]}<h3>${escape(title)}</h3><p>${escape(text)}</p></li>`).join('');
-  return `<section class="sp-what ss-case"><div class="sp-wrap sp-stack"><div class="ss-case-card"><figure class="ss-case-photo"><img class="project-case-photo" src="${photo.src}" alt="${escape(photo.alt)}" loading="eager" width="${photo.width}" height="${photo.height}" decoding="async"></figure><dl class="ss-facts">${facts}</dl></div></div></section><section class="sp-cta ss-clarity" aria-labelledby="inside"><div class="sp-wrap sp-stack"><div class="sp-head"><h2 id="inside" class="sp-title">Inside <span class="sp-c-blue">the project.</span></h2>${lead ? `<p class="ss-lead">${escape(lead)}</p>` : ''}</div><ol class="sp-steps ss-scope">${items}</ol></div></section>`;
+  return `<section class="sp-what ss-case"><div class="sp-wrap sp-stack"><div class="ss-case-card"><figure class="ss-case-photo"><img class="project-case-photo" src="${photo.src}" alt="${escape(photo.alt)}" loading="eager" width="${photo.width}" height="${photo.height}" decoding="async"></figure><dl class="ss-facts">${facts}</dl></div></div></section><section class="sp-cta ss-clarity" aria-labelledby="inside"><div class="sp-wrap sp-stack"><div class="sp-head"><h2 id="inside" class="sp-title">Inside <span class="sp-c-blue">the project.</span></h2>${lead ? `<p class="ss-lead">${escape(lead)}</p>` : ''}</div>${stepCards(steps)}</div></section>`;
 }
 
 /** Client cards on Our work, with a filter for each sector that has a card. */

@@ -1,86 +1,33 @@
 import React from 'react';
 import Link from 'next/link';
 import CopyrightYear from './CopyrightYear';
-import FooterGroup, { type FooterLink } from './FooterGroup';
+import FooterGroup from './FooterGroup';
 import FooterMotion from './FooterMotion';
 import { talkCurve, talkRings } from '@/lib/v2Artwork';
 import { socialLinksHtml } from '@/lib/socialLinks';
 import { imagePath } from '@/lib/htmlPaths';
 import { FOOTER_LINE } from '@/lib/company';
+import { FOOTER_SECTIONS } from '@/lib/navigation';
 
-// The footer shows a short list per group with short names. The menu (lib/navigation.ts) has every page.
+// The links and their groups come from lib/navigation.ts, the same list the menu uses.
 // The fi-* classes mark the parts of each icon that move (globals.css, "Footer icon motion").
-const GROUPS: { title: string; icon: React.ReactNode; links: FooterLink[] }[] = [
-  {
-    title: 'Services',
-    icon: (
-      <>
-        <path className="fi-layer-top" d="m12 2.5 9.5 4.75L12 12 2.5 7.25z" />
-        <path d="m2.5 12 9.5 4.75L21.5 12" />
-        <path className="fi-layer-low" d="m2.5 16.75 9.5 4.75 9.5-4.75" />
-      </>
-    ),
-    links: [
-      { path: 'services/websites-portals', label: 'Websites' },
-      { path: 'services/business-software', label: 'Software' },
-      { path: 'services/mobile-apps', label: 'Mobile Apps' },
-      { path: 'services/digital-marketing', label: 'Digital Marketing' },
-      { path: 'services/brand-video-content', label: 'Brand & Video' },
-    ],
-  },
-  {
-    title: 'Products',
-    icon: (
-      <>
-        <g className="fi-cube">
-          <path d="m12 2 9 5v10l-9 5-9-5V7z" />
-          <path className="fi-cube-edge" d="m3.3 7.2 8.7 4.9 8.7-4.9M12 22V12" />
-        </g>
-      </>
-    ),
-    links: [
-      { path: 'products/nexus', label: 'Nexus' },
-      { path: 'products/hospital-management', label: 'Hospital' },
-      { path: 'products/pharmasense', label: 'PharmaSense' },
-      { path: 'products/billing-software', label: 'Billing' },
-    ],
-  },
-  {
-    title: 'Industries',
-    icon: (
-      <>
-        <rect className="fi-tile" x="3" y="3" width="7" height="7" rx="1.2" />
-        <rect className="fi-tile" x="14" y="3" width="7" height="7" rx="1.2" />
-        <rect className="fi-tile" x="3" y="14" width="7" height="7" rx="1.2" />
-        <rect className="fi-tile" x="14" y="14" width="7" height="7" rx="1.2" />
-      </>
-    ),
-    links: [
-      { path: 'industries/healthcare', label: 'Healthcare' },
-      { path: 'industries/retail', label: 'Retail' },
-      { path: 'industries/hospitality', label: 'Hospitality' },
-      { path: 'industries/professional-services', label: 'Professional Services' },
-    ],
-  },
-  {
-    title: 'Company',
-    icon: (
-      <>
-        <g className="fi-person">
-          <circle cx="9" cy="7" r="4" />
-          <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" />
-        </g>
-        <path className="fi-person-back" d="M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87" />
-      </>
-    ),
-    links: [
-      { path: 'work', label: 'Our Work' },
-      { path: 'about', label: 'About' },
-      { path: 'careers', label: 'Careers' },
-      { path: 'contact', label: 'Contact' },
-    ],
-  },
-];
+const ICONS = {
+  services: (
+    <>
+      <path className="fi-layer-top" d="m12 2.5 9.5 4.75L12 12 2.5 7.25z" />
+      <path d="m2.5 12 9.5 4.75L21.5 12" />
+      <path className="fi-layer-low" d="m2.5 16.75 9.5 4.75 9.5-4.75" />
+    </>
+  ),
+  products: (
+    <>
+      <g className="fi-cube">
+        <path d="m12 2 9 5v10l-9 5-9-5V7z" />
+        <path className="fi-cube-edge" d="m3.3 7.2 8.7 4.9 8.7-4.9M12 22V12" />
+      </g>
+    </>
+  ),
+};
 
 const arrow = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -209,7 +156,7 @@ export default function Footer() {
             </Link>
             <div className="ft-main">
               <p className="ft-tagline">
-                Software, websites and <br />digital growth <span>for businesses.</span>
+                We help you start, run <br />and grow <span>your business.</span>
               </p>
               <div className="ft-actions">
                 <Link className="ft-btn ft-btn-demo" href="/contact?interest=nexus#contact-form" scroll={false}>
@@ -236,8 +183,24 @@ export default function Footer() {
             </div>
           </div>
           <div className="ft-cols">
-            {GROUPS.map((group) => (
-              <FooterGroup key={group.title} {...group} />
+            {FOOTER_SECTIONS.map(({ id, label, all, groups }) => (
+              <nav key={id} className={`ft-col ft-col-${id}`} aria-label={label}>
+                <div className="ft-head">
+                  <h3 className="ft-heading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {ICONS[id]}
+                    </svg>
+                    {label}
+                  </h3>
+                  <Link className="ft-all" href={`/${id}`}>
+                    {all}
+                    {arrow}
+                  </Link>
+                </div>
+                {groups.map((group) => (
+                  <FooterGroup key={group.title} {...group} />
+                ))}
+              </nav>
             ))}
           </div>
           <div className="ft-bottom">

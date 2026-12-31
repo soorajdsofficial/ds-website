@@ -30,9 +30,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         ],
       }),
       howWeStart([
-        { title: 'Free Digital Audit', text: 'We score how you appear on Google, maps, AI answers and your website.' },
-        { title: 'Fix the Basics', text: 'Correct listings, categories, hours and contact details everywhere.' },
-        { title: 'Grow Every Month', text: 'Pages, posts and reviews that keep you ahead of nearby competitors.' },
+        { title: 'Free Digital Audit', text: 'We score how you appear on Google, maps, AI answers and your website.', art: 'report' },
+        { title: 'Fix the Basics', text: 'Correct listings, categories, hours and contact details everywhere.', art: 'accountSetup' },
+        { title: 'Grow Every Month', text: 'Pages, posts and reviews that keep you ahead of nearby competitors.', art: 'movers' },
       ]),
       projectsLikeThis([
         { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Website, Google profiles for the clinic and its 24-hour pharmacy, and monthly search work for local searches such as “dermatologist near me”.', icon: 7, art: 'clinicSearch', href: '/work/doctorverse' },
@@ -71,9 +71,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         ],
       }),
       howWeStart([
-        { title: 'Get to Know You', text: 'Your customers, your season and what makes you different.' },
-        { title: 'Agree a Monthly Plan', text: 'Shoot days, video count and post calendar, set out in advance.' },
-        { title: 'Create and Post', text: 'You approve each piece, we publish and report what worked.' },
+        { title: 'Get to Know You', text: 'Your customers, your season and what makes you different.', art: 'customerView' },
+        { title: 'Agree a Monthly Plan', text: 'Shoot days, video count and post calendar, set out in advance.', art: 'contentCalendar' },
+        { title: 'Create and Post', text: 'You approve each piece, we publish and report what worked.', art: 'publishing' },
       ]),
       projectsLikeThis([
         { title: 'Architecture Studio, Kollam District', text: 'Story-led video shoots and a monthly plan of videos and posts across Instagram, Facebook and YouTube.', icon: 10, art: 'studioShoot' },
@@ -128,9 +128,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         note: 'Every site we build in Trivandrum starts with phone visitors in mind, because that is how most people will first see it.',
       }),
       howWeStart([
-        { title: 'Map What Customers Ask', text: 'The questions they have before they call you.' },
-        { title: 'Design the Key Pages', text: 'You see and approve the layout before we build.' },
-        { title: 'Build, Launch and Look After It', text: 'With updates whenever you need them.' },
+        { title: 'Map What Customers Ask', text: 'The questions they have before they call you.', art: 'guestEnquiries' },
+        { title: 'Design the Key Pages', text: 'You see and approve the layout before we build.', art: 'designApproval' },
+        { title: 'Build, Launch and Look After It', text: 'With updates whenever you need them.', art: 'websitesPortals' },
       ]),
       projectsLikeThis([
         { title: 'Hardware Showroom, Varkala', text: 'An English and Malayalam catalogue where customers browse by brand, build a quote list or send their own materials list on WhatsApp.', icon: 0, art: 'hardwareCatalogue', href: '/work/city-hardwares' },
@@ -183,9 +183,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         ],
       }),
       howWeStart([
-        { title: 'Agree What It Must Do', text: 'The two or three things people will open it for.' },
-        { title: 'Try the Screens', text: 'You tap through the design on your own phone before we build.' },
-        { title: 'Build, Test and Publish', text: 'Then keep it updated as phones change.' },
+        { title: 'Agree What It Must Do', text: 'The two or three things people will open it for.', art: 'marketingPlan' },
+        { title: 'Try the Screens', text: 'You tap through the design on your own phone before we build.', art: 'mobileApps' },
+        { title: 'Build, Test and Publish', text: 'Then keep it updated as phones change.', art: 'review' },
       ]),
       projectsLikeThis([
         { title: 'Home Care Doctors, Thiruvananthapuram', text: 'A phone app the visiting doctor installs from the browser to see the visit, record care and bill on the spot.', icon: 7, art: 'homeDoctorApp' },
@@ -223,9 +223,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         ],
       }),
       howWeStart([
-        { title: 'Walk Through Your Bookings or Orders Today' },
-        { title: 'Design the Shortest Path for the Customer' },
-        { title: 'Connect It to Your Team', text: 'With confirmations on WhatsApp and the booking in your system.' },
+        { title: 'Walk Through Your Bookings or Orders Today', art: 'orderList' },
+        { title: 'Design the Shortest Path for the Customer', art: 'reservationPath' },
+        { title: 'Connect It to Your Team', text: 'With confirmations on WhatsApp and the booking in your system.', art: 'messages' },
       ]),
       projectsLikeThis([
         { title: 'Print and Signage Studio, Attingal', text: 'An online storefront with hundreds of products, options and online payment, with WhatsApp afterwards for names, dates and photos.', icon: 10, art: 'printStorefront', href: '/work/drona' },
@@ -319,9 +319,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         link: { href: '/products', label: 'See our products' },
       }),
       howWeStart([
-        { title: 'Sit With Your Team for a Day', text: 'See the real work, not just the org chart.' },
-        { title: 'Fix the Costliest Step First', text: 'One working module before the next.' },
-        { title: 'Grow It With You', text: 'New features as the business changes.' },
+        { title: 'Sit With Your Team for a Day', text: 'See the real work, not just the org chart.', art: 'engineeringTeam' },
+        { title: 'Fix the Costliest Step First', text: 'One working module before the next.', art: 'startWithTrade' },
+        { title: 'Grow It With You', text: 'New features as the business changes.', art: 'businessSoftware' },
       ]),
       projectsLikeThis([
         { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'Nexus runs OP, pharmacy, laboratory and home care, with daily figures for the directors.', icon: 7, art: 'clinicNexus', href: '/work/doctorverse' },
@@ -390,9 +390,9 @@ export const SERVICE_PAGES: Record<string, PageData> = {
         note: 'This report helps you decide. A bank may also ask for a detailed project report with its own format, which your chartered accountant prepares.',
       }),
       howWeStart([
-        { title: 'Tell Us the Idea', text: 'The place, the budget you have in mind and what you already know.' },
-        { title: 'We Check It', text: 'Demand, competitors, approvals, costs and the systems it needs.' },
-        { title: 'You Get the Report', text: 'We go through it with you and agree the first step.' },
+        { title: 'Tell Us the Idea', text: 'The place, the budget you have in mind and what you already know.', art: 'lookBeyond' },
+        { title: 'We Check It', text: 'Demand, competitors, approvals, costs and the systems it needs.', art: 'audit' },
+        { title: 'You Get the Report', text: 'We go through it with you and agree the first step.', art: 'growthReport' },
       ]),
       projectsLikeThis([
         { title: 'Vehicle Care and Leisure Centre, Near Attingal', text: 'A feasibility report covering bays, parking, approvals and the software the site would need, from number-plate entry onwards.', icon: 15, art: 'vehicleCentre' },

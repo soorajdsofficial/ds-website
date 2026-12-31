@@ -31,10 +31,10 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         ],
       }),
       howWeStart([
-        { title: 'Can every department use it?', text: 'Ask to see the front desk, doctor, pharmacy and lab screens, not just billing.' },
-        { title: 'Who holds the patient data?', text: 'In Nexus, each clinic has its own database, and staff see only what their role needs.' },
-        { title: 'Will your old records move?', text: 'Patients, bills, stock and lab history should come across and be checked during setup.' },
-      ], { id: 'choose', title: 'Three things to ask', accent: 'before you choose.' }),
+        { title: 'Can every department use it?', text: 'Ask to see the front desk, doctor, pharmacy and lab screens, not just billing.', art: 'departments' },
+        { title: 'Who holds the patient data?', text: 'In Nexus, each clinic has its own database, and staff see only what their role needs.', art: 'privateNotes' },
+        { title: 'Will your old records move?', text: 'Patients, bills, stock and lab history should come across and be checked during setup.', art: 'exports' },
+      ], { id: 'choose', title: 'Three things to ask', accent: 'before you choose.' }, 'numbers'),
       proofBand({
         id: 'local-use',
         title: 'Used in Thiruvananthapuram since',
@@ -76,10 +76,10 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         ],
       }),
       howWeStart([
-        { title: 'Does it check purchases?', text: 'Wrong HSN and tax entries cause trouble at audit time, so they should be caught at entry.' },
-        { title: 'Does it warn before expiry?', text: 'You need the warning while there is still time to act on the stock.' },
-        { title: 'Can it grow with you?', text: 'A second outlet should join without disturbing the first.' },
-      ], { id: 'choose', title: 'Three things to ask', accent: 'before you choose.' }),
+        { title: 'Does it check purchases?', text: 'Wrong HSN and tax entries cause trouble at audit time, so they should be caught at entry.', art: 'buying' },
+        { title: 'Does it warn before expiry?', text: 'You need the warning while there is still time to act on the stock.', art: 'reminders' },
+        { title: 'Can it grow with you?', text: 'A second outlet should join without disturbing the first.', art: 'multiLocation' },
+      ], { id: 'choose', title: 'Three things to ask', accent: 'before you choose.' }, 'numbers'),
       faqBlock([
         { question: 'Which pharmacy billing software is made in Kerala?', answer: 'PharmaSense is made in Kerala by Docking Station Technologies, at Technopark in Thiruvananthapuram. It handles GST billing, stock, batches, expiry, purchases and supplier records for retail pharmacies, and shows owners which medicines sell, which stay on the shelf and where money is tied up.' },
         { question: 'Should a clinic pharmacy use PharmaSense or Nexus?', answer: 'A standalone pharmacy or a group of outlets should start with PharmaSense. A pharmacy inside a clinic usually fits Nexus by Docking Station better, because its pharmacy is linked to each prescription. Hospitals with beds have a system of their own. Docking Station Technologies builds both and will help you choose on a short call.' },
@@ -114,10 +114,10 @@ export const SEARCH_PAGES: Record<string, PageData> = {
         ],
       }),
       howWeStart([
-        { title: 'Have they run their own software?', text: 'A team that supports its own products knows what happens after launch.' },
-        { title: 'Who looks after it later?', text: 'Ask whether the people who build it will also support it.' },
-        { title: 'Can you see similar work?', text: 'Look for a project close to your trade, not just a list of logos.' },
-      ], { id: 'choose', title: 'Three things to ask', accent: 'any software company.' }),
+        { title: 'Have they run their own software?', text: 'A team that supports its own products knows what happens after launch.', art: 'ownProducts' },
+        { title: 'Who looks after it later?', text: 'Ask whether the people who build it will also support it.', art: 'afterLaunch' },
+        { title: 'Can you see similar work?', text: 'Look for a project close to your trade, not just a list of logos.', art: 'lookBeyond' },
+      ], { id: 'choose', title: 'Three things to ask', accent: 'any software company.' }, 'numbers'),
       proofBand({
         id: 'local-work',
         title: 'Work close',

@@ -188,7 +188,7 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
     main.addEventListener('click', handleLinkClick);
 
     // 2. Scroll reveal observer
-    const revealEls = main.querySelectorAll<HTMLElement>('.section-head, .stat-bricks, .service-grid, .client-grid, .product-grid, .process-grid');
+    const revealEls = main.querySelectorAll<HTMLElement>('.stat-bricks, .service-grid, .client-grid, .product-grid, .process-grid');
     let observer: IntersectionObserver | null = null;
     if (revealEls.length > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       observer = new IntersectionObserver(
@@ -210,11 +210,9 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
       if (!tabs.length) return;
       const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
       const industryLinks = main.querySelectorAll<HTMLElement>('[data-industry-panel]');
-      const phone = matchMedia('(max-width: 760px)');
       let selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true') ?? tabs[0];
 
       function selectTab(tab: HTMLElement) {
-        const changed = tab !== selected;
         selected = tab;
         tabs.forEach((item, index) => {
           const active = item === selected;
@@ -226,11 +224,6 @@ export default function PageEnhancer({ page }: PageEnhancerProps) {
             if (link.dataset.industryPanel === panel?.id) link.hidden = !active;
           });
         });
-        // On phones the tabs stay in view while reading, so a new tab's content opens from its start
-        const browser = group.closest<HTMLElement>('.in-browser');
-        if (changed && browser && phone.matches && browser.getBoundingClientRect().top < parseFloat(getComputedStyle(group).top)) {
-          browser.scrollIntoView({ behavior: 'instant' });
-        }
       }
 
       selectTab(selected);

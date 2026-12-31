@@ -151,9 +151,9 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         note: 'Six questions are enough to begin with. More reports help only when someone is going to act on them.',
       }),
       howWeStart([
-        { title: 'Look at What You Have', text: 'Bills, spreadsheets, stock lists and your website or Google figures.' },
-        { title: 'Pick the Few That Matter', text: 'We agree the questions you want answered every day, week and month.' },
-        { title: 'Build the Screen', text: 'One dashboard first, then alerts and reports as you need them.' },
+        { title: 'Look at What You Have', text: 'Bills, spreadsheets, stock lists and your website or Google figures.', art: 'documents' },
+        { title: 'Pick the Few That Matter', text: 'We agree the questions you want answered every day, week and month.', art: 'onlyParts' },
+        { title: 'Build the Screen', text: 'One dashboard first, then alerts and reports as you need them.', art: 'dashboards' },
       ]),
       projectsLikeThis([
         { title: 'Multi-Speciality Clinic, Thiruvananthapuram', text: 'The directors see the day’s revenue, how each department is doing and what is still to be collected, from the same software the staff use.', icon: 7, art: 'directorsFigures', href: '/work/doctorverse' },
@@ -210,9 +210,9 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         note: 'Search results build over several months. Profiles, listings and reviews usually show progress first.',
       }),
       howWeStart([
-        { title: 'Free Digital Audit', text: 'We check how you appear today on Google, maps, AI answers and your website.' },
-        { title: 'Agree the Plan', text: 'Channels, content, dates and budget for the month, in writing.' },
-        { title: 'Run, Report, Adjust', text: 'You get a plain report each month and we change what isn’t working.' },
+        { title: 'Free Digital Audit', text: 'We check how you appear today on Google, maps, AI answers and your website.', art: 'audit' },
+        { title: 'Agree the Plan', text: 'Channels, content, dates and budget for the month, in writing.', art: 'signedReport' },
+        { title: 'Run, Report, Adjust', text: 'You get a plain report each month and we change what isn’t working.', art: 'growthReport' },
       ]),
       projectsLikeThis([
         { title: 'Multi-Speciality Clinic, Kazhakkoottam', text: 'Website, Google profiles, monthly search work and social media for the clinic and its 24-hour pharmacy.', icon: 7, art: 'clinicMarketing', href: '/work/doctorverse' },
@@ -271,9 +271,9 @@ export const STAGE_SERVICE_PAGES: Record<string, PageData> = {
         note: 'One or two active accounts do more for a new business than five quiet ones.',
       }),
       howWeStart([
-        { title: 'Learn Your Business', text: 'Your customers, your busy season and the questions people ask you.' },
-        { title: 'Agree the First Month', text: 'A calendar with posts, reels and shoot days you can approve.' },
-        { title: 'Post and Improve', text: 'More of what people respond to, less of what they skip.' },
+        { title: 'Learn Your Business', text: 'Your customers, your busy season and the questions people ask you.', art: 'guestEnquiries' },
+        { title: 'Agree the First Month', text: 'A calendar with posts, reels and shoot days you can approve.', art: 'bookingConfirmed' },
+        { title: 'Post and Improve', text: 'More of what people respond to, less of what they skip.', art: 'movers' },
       ]),
       projectsLikeThis([
         { title: 'Architecture Studio, Kollam District', text: 'A monthly plan of videos and posts across Instagram, Facebook and YouTube.', icon: 10, art: 'studioCalendar' },
