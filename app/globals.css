@@ -3264,7 +3264,7 @@ html body #why.why-block .wd-stat .wd-art{left:auto;right:20px;top:16px;width:12
 #services.sv-block .sv-cards{--sv-gap:1.1068cqi;--sv-w:calc((100cqi - 4 * var(--sv-gap)) / 5);container-type:inline-size;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:1.1068%;width:99.51%;margin:4px 0 0 .14%;padding:0;list-style:none}
 #services.sv-block .sv-card{--sv-ease:cubic-bezier(.22,.61,.36,1);position:relative;isolation:isolate;container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;min-width:0;min-height:calc(var(--sv-w) * 373 / 272);margin:0;padding:0;border:0;border-radius:25px;background:#fff;color:#000;box-shadow:inset 0 0 0 1px #e3e9ed,0 8px 20px rgba(20,46,64,.09);transition:transform .35s var(--sv-ease),box-shadow .35s var(--sv-ease),border-color .35s var(--sv-ease),color .35s var(--sv-ease)}
 #services.sv-block .sv-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(rgba(28,102,124,.44),rgba(28,102,124,.44)),linear-gradient(90deg,var(--sv-blue),var(--sv-green));opacity:0;transition:opacity .35s var(--sv-ease)}
-#services.sv-block .sv-icon{grid-area:1/1;display:block;width:80.9cqi;max-width:none;height:43.75cqi;margin:5.9cqi 8cqi 0 11.1cqi;object-fit:contain;object-position:50% 50%;transform:translateY(36.85cqi) scale(1.362);pointer-events:none;transition:transform .45s var(--sv-ease),object-position .45s var(--sv-ease)}
+#services.sv-block .sv-icon{grid-area:1/1;display:block;justify-self:start;width:auto;max-width:80.9cqi;height:43.75cqi;margin:5.9cqi 0 0 11.1cqi;object-fit:contain;transform:translate(calc(40.45cqi - 50%),36.85cqi) scale(1.362);pointer-events:none;will-change:transform;transition:transform .45s var(--sv-ease)}
 #services.sv-block .sv-name{grid-area:2/1/5/2;align-self:end;display:flex;align-items:center;width:auto!important;max-width:none!important;min-height:24.52cqi;margin:0 5.7cqi 5.7cqi!important;padding:2.2cqi 4cqi 2.2cqi 6.17cqi;border-radius:4.78cqi;background:linear-gradient(97deg,#0b4d79,#0c3c60);box-shadow:0 5px 12px rgba(12,61,97,.28);font-family:inherit!important;font-size:clamp(13px,6.62cqi,18px)!important;font-weight:500!important;line-height:1.235!important;letter-spacing:0!important;color:#fff!important;transition:opacity .3s var(--sv-ease),transform .35s var(--sv-ease)}
 #services.sv-block .sv-chip{position:absolute;top:4.9cqi;right:4.9cqi;display:grid;place-items:center;width:14.7cqi;height:14.7cqi;min-width:30px;min-height:30px;border-radius:50%;background:#fff;color:#142e40;box-shadow:0 4px 10px rgba(16,46,67,.14);transition:opacity .3s var(--sv-ease)}
 #services.sv-block .sv-chip svg{width:4.41cqi;height:4.41cqi;min-width:9px;min-height:9px}
@@ -3277,10 +3277,10 @@ html body #why.why-block .wd-stat .wd-art{left:auto;right:20px;top:16px;width:12
 #services.sv-block .sv-go svg{width:8.82cqi;height:8.82cqi;min-width:18px;min-height:18px}
 #services.sv-block .sv-card:is(:focus-within,.is-open){border-color:transparent;color:#fff}
 #services.sv-block .sv-card:is(:focus-within,.is-open)::before{opacity:1}
-#services.sv-block .sv-card:is(:focus-within,.is-open) .sv-icon{object-position:0 0;transform:none}
+#services.sv-block .sv-card:is(:focus-within,.is-open) .sv-icon{transform:translate(0,0) scale(1)}
 #services.sv-block .sv-card:is(:focus-within,.is-open) :is(.sv-name,.sv-chip){opacity:0}
 #services.sv-block .sv-card:is(:focus-within,.is-open) :is(.sv-desc,.sv-go){opacity:1;transform:none}
-@media(hover:hover){#services.sv-block .sv-card:hover{border-color:transparent;color:#fff}#services.sv-block .sv-card:hover::before{opacity:1}#services.sv-block .sv-card:hover .sv-icon{object-position:0 0;transform:none}#services.sv-block .sv-card:hover :is(.sv-name,.sv-chip){opacity:0}#services.sv-block .sv-card:hover :is(.sv-desc,.sv-go){opacity:1;transform:none}#services.sv-block .sv-card:hover .sv-go{transform:translateX(4px)}}
+@media(hover:hover){#services.sv-block .sv-card:hover{border-color:transparent;color:#fff}#services.sv-block .sv-card:hover::before{opacity:1}#services.sv-block .sv-card:hover .sv-icon{transform:translate(0,0) scale(1)}#services.sv-block .sv-card:hover :is(.sv-name,.sv-chip){opacity:0}#services.sv-block .sv-card:hover :is(.sv-desc,.sv-go){opacity:1;transform:none}#services.sv-block .sv-card:hover .sv-go{transform:translateX(4px)}}
 @media(max-width:1100px){
 #services.sv-block .sv-cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;--sv-w:calc((100cqi - 90px) / 3 + 18px)}
 #services.sv-block .sv-card{grid-column:span 2}
@@ -3377,7 +3377,7 @@ html body #why.why-block .wd-stat .wd-art{left:auto;right:20px;top:16px;width:12
 @media(prefers-reduced-motion:reduce){#testimonials.ts-block :is(.ts-card,.ts-nav,.ts-dot){transition:none}}
 
 /* Products: Figma "Docking Station_v1", section y6980–8490 (flattened card screenshot plus live buttons). */
-#products.pr-block{--pr-blue:#0dafdf;--pr-green:#94ca4c;--section-start-gap:clamp(80px,8.91vw,169.7px);--section-end-gap:clamp(64px,6.56vw,125px);position:relative;overflow:hidden;margin:0;padding:var(--section-start-gap) 0 var(--section-end-gap);border-radius:0;background:radial-gradient(circle at 0% 15.5%,rgba(13,175,223,.2),rgba(13,175,223,0) clamp(220px,19.15vw,360px)),radial-gradient(circle at 100% 81%,rgba(148,202,76,.16),rgba(148,202,76,0) clamp(220px,19.15vw,360px)),#f5f7f8;color:#000;font-family:var(--body)}
+#products.pr-block{--pr-name-size:clamp(32px,2.1vw,40px);--pr-space:16px;--pr-blue:#0dafdf;--pr-green:#94ca4c;--section-start-gap:clamp(80px,8.91vw,169.7px);--section-end-gap:clamp(64px,6.56vw,125px);position:relative;overflow:hidden;margin:0;padding:var(--section-start-gap) 0 var(--section-end-gap);border-radius:0;background:radial-gradient(circle at 0% 15.5%,rgba(13,175,223,.2),rgba(13,175,223,0) clamp(220px,19.15vw,360px)),radial-gradient(circle at 100% 81%,rgba(148,202,76,.16),rgba(148,202,76,0) clamp(220px,19.15vw,360px)),#f5f7f8;color:#000;font-family:var(--body)}
 #products.pr-block .pr-inner{max-width:1478px;margin:0 auto;padding-inline:24px}
 #products.pr-block .pr-head{text-align:center}
 #products.pr-block .pr-eyebrow{margin:0 0 clamp(16px,1.2vw,22.8px);font-size:clamp(14px,.945vw,18px);font-weight:700;line-height:1.2;letter-spacing:0;text-transform:uppercase;color:#1c667c}
@@ -3387,14 +3387,14 @@ html body #why.why-block .wd-stat .wd-art{left:auto;right:20px;top:16px;width:12
 #products.pr-block .pr-card{position:relative;display:grid;grid-template-columns:minmax(0,727.5fr) minmax(0,577fr);align-items:start;margin:0;padding:51.7px 52.8px 50.6px 52px;overflow:hidden;border-radius:28px}
 #products.pr-block .pr-nexus{background:linear-gradient(90deg,rgba(4,18,38,.9) 0%,rgba(4,22,44,.78) 50%,rgba(4,22,44,.62) 100%),var(--ds-wave-dark) center/cover no-repeat,#04172e;color:#fff}
 #products.pr-block .pr-pharma{padding:50.7px 51.8px 49.6px 51px;border:1px solid #e3e9ed;background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.82) 50%,rgba(255,255,255,.62) 100%),var(--bg-ph) 85% 50%/cover no-repeat,#fff;color:#102f4c}
-#products.pr-block .pr-copy{min-width:0;padding-right:32px}
+#products.pr-block .pr-copy{min-width:0;padding-right:32px;align-self:center}
 #products.pr-block .pr-tag{max-width:none;margin:0;font-size:clamp(16px,.997vw,19px);font-weight:500;line-height:1.2;letter-spacing:0;color:#d4ecf6}
 #products.pr-block .pr-pharma .pr-tag{color:#0088c2}
-#products.pr-block .pr-name{margin:57.3px 0 0;font-family:inherit!important;font-size:clamp(48px,4.3vw,82px)!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;color:inherit}
-#products.pr-block .pr-text{max-width:445px;margin:44px 0 0;font-size:clamp(17px,1.05vw,20px);font-weight:400;line-height:1.705;color:#fff}
+#products.pr-block .pr-name{margin:var(--pr-space) 0 0;font-family:inherit!important;font-size:var(--pr-name-size)!important;font-weight:500!important;line-height:1.1!important;letter-spacing:0!important;color:inherit}
+#products.pr-block .pr-text{max-width:445px;margin:calc(var(--pr-space) - .25em) 0 0;font-size:clamp(17px,1.05vw,20px);font-weight:400;line-height:1.705;color:#fff}
 #products.pr-block .pr-pharma .pr-text{color:#3f5261}
 #products.pr-block .pr-text strong{font-weight:600;color:inherit}
-#products.pr-block .pr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:56px 0 0;padding:0;list-style:none}
+#products.pr-block .pr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
 #products.pr-block .pr-chips li{display:inline-flex;align-items:center;min-height:34px;margin:0;padding:0 17px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.1);font-size:14px;font-weight:500;line-height:1.2;color:#e0edf4}
 #products.pr-block .pr-pharma .pr-chips li{border-color:#d9e6ec;background:#fff;color:#193344}
 #products.pr-block .pr-side{min-width:0}
@@ -3421,9 +3421,6 @@ html body #why.why-block .wd-stat .wd-art{left:auto;right:20px;top:16px;width:12
 @media(max-width:1280px){
 #products.pr-block .pr-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:40px}
 #products.pr-block .pr-pharma{padding:39px}
-#products.pr-block .pr-name{margin-top:40px}
-#products.pr-block .pr-text{margin-top:28px}
-#products.pr-block .pr-chips{margin-top:36px}
 }
 @media(max-width:960px){
 #products.pr-block .pr-card{grid-template-columns:minmax(0,1fr);row-gap:32px;padding:32px}
@@ -3434,9 +3431,7 @@ html body #why.why-block .wd-stat .wd-art{left:auto;right:20px;top:16px;width:12
 @media(max-width:640px){
 #products.pr-block .pr-card{padding:26px 20px 24px;border-radius:22px}
 #products.pr-block .pr-pharma{padding:25px 19px 23px}
-#products.pr-block .pr-name{margin-top:24px;font-size:44px!important}
-#products.pr-block .pr-text{margin-top:18px;font-size:17px;line-height:1.65}
-#products.pr-block .pr-chips{margin-top:24px}
+#products.pr-block .pr-text{font-size:17px;line-height:1.65}
 #products.pr-block .pr-photo{aspect-ratio:4/3}
 #products.pr-block .pr-caption{left:14px;bottom:14px;max-width:calc(100% - 28px)}
 #products.pr-block .pr-orb{top:14px;left:14px;width:44px;height:44px}
@@ -3446,10 +3441,7 @@ html body #why.why-block .wd-stat .wd-art{left:auto;right:20px;top:16px;width:12
 @media(prefers-reduced-motion:reduce){#products.pr-block :is(.pr-photo img,.pr-arrow,.pr-btn){transition:none}#products.pr-block :is(.pr-card:hover .pr-photo img,.pr-more:hover .pr-arrow,.pr-explore:hover .pr-arrow){transform:none}}
 /* Store Management System: same card as PharmaSense, with a plain glow instead of the pharmacy background */
 #products.pr-block .pr-store{background:radial-gradient(circle at 100% 0,rgba(13,175,223,.16),transparent 44%),radial-gradient(circle at 92% 100%,rgba(148,202,76,.16),transparent 34%),#fff}
-#products.pr-block .pr-store .pr-name{max-width:10.5em;margin-top:clamp(28px,1.9vw,36px);font-size:clamp(40px,3.15vw,60px)!important;line-height:1.1!important}
-#products.pr-block .pr-store .pr-text{margin-top:clamp(18px,1.55vw,30px)}
-#products.pr-block .pr-store .pr-chips{margin-top:clamp(24px,2.1vw,40px)}
-@media(max-width:640px){#products.pr-block .pr-store .pr-name{margin-top:24px;font-size:clamp(28px,8.5vw,36px)!important}}
+#products.pr-block .pr-store .pr-name{max-width:10.5em}
 
 /* How we work: Figma "Docking Station_v1", section y8490–9233 ("image 11" flattened pills plus live heading). */
 #process.hw-block{--section-start-gap:clamp(80px,9.85vw,187.6px);--section-end-gap:clamp(64px,8.03vw,153px);position:relative;overflow:hidden;margin:0;padding:var(--section-start-gap) 0 var(--section-end-gap);border-radius:0;background:radial-gradient(circle at 100% 34%,rgba(13,175,223,.15),rgba(13,175,223,0) clamp(240px,21vw,400px)),radial-gradient(circle at 0% 72%,rgba(148,202,76,.14),rgba(148,202,76,0) clamp(220px,19vw,360px)),#fff;color:#000;font-family:var(--body)}
@@ -3687,7 +3679,7 @@ footer.ft-block .ft-links a:hover svg{transform:translateX(3px)}
 /* the wave runs edge to edge and sits on the line above the legal bar */
 footer.ft-block .ft-bottom{position:relative}
 footer.ft-block .ft-wave{position:absolute;bottom:100%;left:50%;z-index:-1;width:100vw;height:7.5vw;transform:translateX(-50%);pointer-events:none}
-footer.ft-block .ft-wave svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+footer.ft-block .ft-wave svg:not(.ft-wave-arrow){position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
 footer.ft-block .ft-wave svg:first-child{filter:blur(5px);opacity:.6}
 footer.ft-block .ft-legal{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;border-top:1px solid var(--ft-line);font-size:15px;font-weight:400;line-height:24px;color:var(--ft-text)}
 footer.ft-block .ft-legal-links{display:flex;align-items:center;gap:40px;min-height:43px;padding-left:40px;border-left:1px solid var(--ft-line)}
@@ -3740,6 +3732,106 @@ footer.ft-block .ft-legal-links{gap:28px;padding:0;border:0}
 }
 @media(prefers-reduced-motion:reduce){footer.ft-block :is(a,.ft-links svg){transition:none}footer.ft-block .ft-links a:hover svg{transform:none}}
 
+/* Footer icon motion: every loop starts and ends on the resting icon, and is paused unless the footer is on screen
+   (ft-play, FooterMotion.tsx). Only transform and opacity move. The link arrows loop on the path, so the hover shift on the svg stays free. */
+@media(prefers-reduced-motion:no-preference){
+footer.ft-block .ft-note-icon{position:relative}
+footer.ft-block .ft-note-icon::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;box-shadow:0 0 18px rgba(34,177,232,.6),inset 0 0 12px rgba(34,177,232,.35);opacity:0;pointer-events:none}
+footer.ft-block :is(.ft-heading,.ft-note-icon,.ft-links) svg{overflow:visible}
+footer.ft-block :is(.fi-tile,.fi-day){transform-box:fill-box;transform-origin:center}
+footer.ft-block :where(.fi-layer-top,.fi-layer-low,.fi-cube,.fi-cube-edge,.fi-tile,.fi-person,.fi-person-back,.fi-day,.ft-links path,.ft-note-icon svg),footer.ft-block .ft-note-icon::after{animation:2.6s ease-in-out var(--fi-wait,0s) infinite paused}
+footer.ft-block.ft-play :is(.fi-layer-top,.fi-layer-low,.fi-cube,.fi-cube-edge,.fi-tile,.fi-person,.fi-person-back,.fi-day,.ft-links path,.ft-note-icon svg),footer.ft-block.ft-play .ft-note-icon::after{animation-play-state:running}
+footer.ft-block.ft-play :is(.ft-heading svg,.ft-note-icon svg,.ft-links svg){will-change:transform}
+footer.ft-block .fi-layer-top{animation-name:fi-rise}
+footer.ft-block .fi-layer-low{animation-name:fi-sink}
+footer.ft-block .fi-cube{animation-name:fi-float}
+footer.ft-block .fi-cube-edge{animation-name:fi-dim}
+footer.ft-block .fi-tile{animation-name:fi-tile}
+footer.ft-block .fi-person{animation-name:fi-lean}
+footer.ft-block .fi-person-back{animation-name:fi-join}
+footer.ft-block .ft-note-icon svg{animation-name:fi-float-soft}
+footer.ft-block .ft-note-icon::after{animation-name:fi-glow}
+footer.ft-block .fi-day{animation-name:fi-day}
+footer.ft-block .ft-links path{animation-name:fi-nudge}
+footer.ft-block .ft-col:nth-child(2){--fi-wait:.18s}
+footer.ft-block .ft-col:nth-child(3){--fi-wait:.36s}
+footer.ft-block .ft-col:nth-child(4){--fi-wait:.55s}
+footer.ft-block .fi-tile:nth-child(2){animation-delay:calc(var(--fi-wait,0s) + .09s)}
+footer.ft-block .fi-tile:nth-child(4){animation-delay:calc(var(--fi-wait,0s) + .19s)}
+footer.ft-block .fi-tile:nth-child(3){animation-delay:calc(var(--fi-wait,0s) + .28s)}
+footer.ft-block .fi-day:nth-of-type(4){animation-delay:.08s}
+footer.ft-block .fi-day:nth-of-type(5){animation-delay:.16s}
+footer.ft-block .fi-day:nth-of-type(6){animation-delay:.23s}
+footer.ft-block .fi-day:nth-of-type(7){animation-delay:.31s}
+footer.ft-block .fi-day:nth-of-type(8){animation-delay:.39s}
+footer.ft-block .ft-links li:nth-child(1) path{animation-delay:calc(var(--fi-wait,0s) + .26s)}
+footer.ft-block .ft-links li:nth-child(2) path{animation-delay:calc(var(--fi-wait,0s) + .33s)}
+footer.ft-block .ft-links li:nth-child(3) path{animation-delay:calc(var(--fi-wait,0s) + .41s)}
+footer.ft-block .ft-links li:nth-child(4) path{animation-delay:calc(var(--fi-wait,0s) + .48s)}
+footer.ft-block .ft-links li:nth-child(5) path{animation-delay:calc(var(--fi-wait,0s) + .55s)}
+}
+/* Footer wave arrow: the arrowhead rides the still wave, timed like the arrow over the Services cards. The stops of fw-ride are points
+   on the wave path in Footer.tsx (even steps along the line). --fw-h is the wave height; --fw-turn steepens the tilt where phones squeeze the wave. */
+footer.ft-block .ft-wave-arrow{display:none}
+@media(prefers-reduced-motion:no-preference){
+footer.ft-block .ft-wave{--fw-h:7.5vw;--fw-turn:1;--fw-size:max(12px,1.46vw)}
+footer.ft-block .ft-wave-arrow{position:absolute;top:calc(var(--fw-size)*-.405);left:0;display:block;width:var(--fw-size);height:calc(var(--fw-size)*.81);transform-origin:0 50%;opacity:0;animation:fw-ride 7s linear infinite paused,fw-fade 7s linear infinite paused}
+footer.ft-block.ft-play .ft-wave-arrow{animation-play-state:running;will-change:transform,opacity}
+}
+@media(max-width:720px){footer.ft-block .ft-wave{--fw-h:67px;--fw-turn:1.45}}
+@media(max-width:480px){footer.ft-block .ft-wave{--fw-turn:2.15}}
+@keyframes fw-fade{0%{opacity:0}6%,94%{opacity:1}100%{opacity:0}}
+@keyframes fw-ride{
+0%,6%{transform:translate(0.000vw,calc(var(--fw-h)*0.6852)) rotate(calc(-5.7deg*var(--fw-turn)))}
+8%{transform:translate(2.625vw,calc(var(--fw-h)*0.6492)) rotate(calc(-5.9deg*var(--fw-turn)))}
+10%{transform:translate(5.250vw,calc(var(--fw-h)*0.6131)) rotate(calc(-5.8deg*var(--fw-turn)))}
+12%{transform:translate(7.833vw,calc(var(--fw-h)*0.5800)) rotate(calc(-5.2deg*var(--fw-turn)))}
+14%{transform:translate(10.458vw,calc(var(--fw-h)*0.5502)) rotate(calc(-4.6deg*var(--fw-turn)))}
+16%{transform:translate(13.083vw,calc(var(--fw-h)*0.5232)) rotate(calc(-4.2deg*var(--fw-turn)))}
+18%{transform:translate(15.708vw,calc(var(--fw-h)*0.4989)) rotate(calc(-3.7deg*var(--fw-turn)))}
+20%{transform:translate(18.333vw,calc(var(--fw-h)*0.4768)) rotate(calc(-3.6deg*var(--fw-turn)))}
+22%{transform:translate(20.958vw,calc(var(--fw-h)*0.4562)) rotate(calc(-3.1deg*var(--fw-turn)))}
+24%{transform:translate(23.583vw,calc(var(--fw-h)*0.4404)) rotate(calc(-2.0deg*var(--fw-turn)))}
+26%{transform:translate(26.208vw,calc(var(--fw-h)*0.4325)) rotate(calc(-0.8deg*var(--fw-turn)))}
+28%{transform:translate(28.875vw,calc(var(--fw-h)*0.4309)) rotate(calc(0.3deg*var(--fw-turn)))}
+30%{transform:translate(31.500vw,calc(var(--fw-h)*0.4361)) rotate(calc(1.5deg*var(--fw-turn)))}
+32%{transform:translate(34.125vw,calc(var(--fw-h)*0.4493)) rotate(calc(2.8deg*var(--fw-turn)))}
+34%{transform:translate(36.750vw,calc(var(--fw-h)*0.4702)) rotate(calc(4.0deg*var(--fw-turn)))}
+36%{transform:translate(39.375vw,calc(var(--fw-h)*0.4981)) rotate(calc(5.1deg*var(--fw-turn)))}
+38%{transform:translate(42.000vw,calc(var(--fw-h)*0.5325)) rotate(calc(6.2deg*var(--fw-turn)))}
+40%{transform:translate(44.583vw,calc(var(--fw-h)*0.5750)) rotate(calc(7.7deg*var(--fw-turn)))}
+42%{transform:translate(47.208vw,calc(var(--fw-h)*0.6241)) rotate(calc(8.1deg*var(--fw-turn)))}
+44%{transform:translate(49.792vw,calc(var(--fw-h)*0.6722)) rotate(calc(7.6deg*var(--fw-turn)))}
+46%{transform:translate(52.417vw,calc(var(--fw-h)*0.7206)) rotate(calc(8.1deg*var(--fw-turn)))}
+48%{transform:translate(55.000vw,calc(var(--fw-h)*0.7693)) rotate(calc(7.8deg*var(--fw-turn)))}
+50%{transform:translate(57.625vw,calc(var(--fw-h)*0.8137)) rotate(calc(6.5deg*var(--fw-turn)))}
+52%{transform:translate(60.250vw,calc(var(--fw-h)*0.8510)) rotate(calc(5.9deg*var(--fw-turn)))}
+54%{transform:translate(62.833vw,calc(var(--fw-h)*0.8840)) rotate(calc(4.8deg*var(--fw-turn)))}
+56%{transform:translate(65.458vw,calc(var(--fw-h)*0.9071)) rotate(calc(2.5deg*var(--fw-turn)))}
+58%{transform:translate(68.125vw,calc(var(--fw-h)*0.9138)) rotate(calc(0.0deg*var(--fw-turn)))}
+60%{transform:translate(70.750vw,calc(var(--fw-h)*0.9072)) rotate(calc(-2.3deg*var(--fw-turn)))}
+62%{transform:translate(73.375vw,calc(var(--fw-h)*0.8847)) rotate(calc(-5.2deg*var(--fw-turn)))}
+64%{transform:translate(75.958vw,calc(var(--fw-h)*0.8432)) rotate(calc(-8.7deg*var(--fw-turn)))}
+66%{transform:translate(78.542vw,calc(var(--fw-h)*0.7807)) rotate(calc(-11.7deg*var(--fw-turn)))}
+68%{transform:translate(81.125vw,calc(var(--fw-h)*0.7030)) rotate(calc(-13.6deg*var(--fw-turn)))}
+70%{transform:translate(83.670vw,calc(var(--fw-h)*0.6180)) rotate(calc(-14.8deg*var(--fw-turn)))}
+72%{transform:translate(86.190vw,calc(var(--fw-h)*0.5205)) rotate(calc(-17.2deg*var(--fw-turn)))}
+74%{transform:translate(88.719vw,calc(var(--fw-h)*0.4127)) rotate(calc(-18.0deg*var(--fw-turn)))}
+76%{transform:translate(91.209vw,calc(var(--fw-h)*0.3057)) rotate(calc(-17.3deg*var(--fw-turn)))}
+78%,100%{transform:translate(93.726vw,calc(var(--fw-h)*0.2019)) rotate(calc(-16.6deg*var(--fw-turn)))}
+}
+@keyframes fi-rise{0%,60%,100%{transform:none}30%{transform:translateY(-2.4px)}}
+@keyframes fi-sink{0%,60%,100%{transform:none}30%{transform:translateY(2.4px)}}
+@keyframes fi-float{0%,100%{transform:none}50%{transform:translateY(-2.4px)}}
+@keyframes fi-float-soft{0%,100%{transform:none}50%{transform:translateY(-2px)}}
+@keyframes fi-dim{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes fi-tile{0%,32%,100%{transform:none;opacity:1}16%{transform:scale(.68);opacity:.45}}
+@keyframes fi-lean{0%,60%,100%{transform:none}30%{transform:translateX(-1.2px)}}
+@keyframes fi-join{0%,60%,100%{transform:none;opacity:1}30%{transform:translateX(1.8px);opacity:.5}}
+@keyframes fi-glow{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes fi-day{0%,30%,100%{opacity:1}15%{opacity:.15}}
+@keyframes fi-nudge{0%,26%,100%{transform:none}13%{transform:translateX(5px)}}
+
 /* Header: Figma "Docking Station_v1", 0–113px. Full-width bar: logo 171×95 at x61, nav (Inter 16, 1px tracking, uppercase)
    starting at x550 with ~70.6px between items, "Free Digital Audit" 260×53 ending 39px from the right edge.
    Desktop only (the mobile drawer from 1199px down keeps its own layout). */
@@ -3773,7 +3865,7 @@ html body header.site-header a.header-cta:focus-visible{outline:3px solid #0b6f8
 html body header.site-header{--nav-gap:min(70.6px,max(26px,calc((100vw - 1200px) * .062 + 26px)));--nav-start:calc(clamp(24px,3.18vw,61px) + clamp(124px,8.9vw,171px) + min(318px,max(20px,calc(100vw - 1587px))));--mm-left:calc(var(--nav-start) - 1.9px)}
 html body header.site-header .nav-item>.mega{top:calc(100% - 1px)!important;left:var(--mm-left)!important;right:auto!important;width:min(1111px,calc(100vw - var(--mm-left) - 32px));max-height:calc(100dvh - 120px);margin:0;padding:0!important;overflow:hidden auto;border:0!important;border-top:1px solid transparent!important;border-radius:0!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#0dafdf,#94ca4c) border-box!important;box-shadow:0 4px 22px rgba(0,0,0,.08)!important}
 html body header.site-header .nav-item>.mega::before{content:"";position:absolute;inset:0;z-index:0;background:url("./assets/hero-banner-waves.webp") center/100% 100% no-repeat;opacity:.13;pointer-events:none}
-html body header.site-header .mega>.mega-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,286fr) minmax(0,655fr);column-gap:clamp(24px,2.4vw,46px);align-items:start;width:auto;max-width:none!important;min-height:307px;margin:0!important;padding:51.7px clamp(28px,3.28vw,63px) 40px clamp(32px,3.39vw,65px)!important}
+html body header.site-header .mega>.mega-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,286fr) minmax(0,655fr);column-gap:clamp(24px,2.4vw,46px);align-items:start;width:auto;max-width:none!important;min-height:0;margin:0!important;padding:51.7px clamp(28px,3.28vw,63px) 40px clamp(32px,3.39vw,65px)!important}
 /* decorative circles behind the intro (Figma ellipses 19 and 20, 22% opacity) */
 html body header.site-header .mega-intro{position:relative;margin-top:20.2px}
 html body header.site-header .mega-intro::before,html body header.site-header .mega-intro::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
@@ -3782,12 +3874,11 @@ html body header.site-header .mega-intro::after{top:-30px;left:-39px;width:78px;
 html body header.site-header .mega-intro .eyebrow{display:block;margin:0;padding:0;border:0;background:none;font-size:clamp(22px,1.36vw,26px)!important;font-weight:700!important;line-height:1.1!important;letter-spacing:.5px!important;text-transform:uppercase;color:#0dafdf!important}
 html body header.site-header .mega-intro h3{margin:12px 0 0;font-family:var(--body)!important;font-size:16px!important;font-weight:600!important;line-height:1!important;letter-spacing:0!important;text-transform:uppercase;color:#000!important}
 html body header.site-header .mega-intro p{max-width:290px;margin:12px 0 0;font-size:clamp(17px,1.05vw,20px)!important;font-weight:400;line-height:1.45!important;color:#000!important}
-html body header.site-header .mega>.mega-grid>.mega-links{display:grid;grid-template-columns:minmax(0,262fr) minmax(0,325fr);grid-template-rows:repeat(2,62px);grid-auto-flow:column;grid-auto-rows:62px;column-gap:clamp(28px,3.55vw,68px);row-gap:0;align-self:start}
-html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(5)){grid-template-rows:repeat(3,62px)}
-html body header.site-header .mega-links>a{position:relative;display:block;align-content:center;min-height:0;height:62px;margin:0;padding:0 0 0 13.8px!important;border:0!important;border-radius:0!important;background:none!important;font-size:clamp(16px,.95vw,18px)!important;font-weight:400!important;line-height:1.2!important;letter-spacing:0;color:#000!important;text-decoration:none;transition:color .2s ease}
+html body header.site-header .mega>.mega-grid>.mega-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--mm-rows,7),46px);grid-auto-flow:column;grid-auto-rows:46px;column-gap:clamp(24px,2.4vw,46px);row-gap:0;align-self:start}
+html body header.site-header .mega-links>a{position:relative;display:block;align-content:center;min-height:0;height:46px;margin:0;padding:0 0 0 13.8px!important;border:0!important;border-radius:0!important;background:none!important;font-size:16px!important;font-weight:400!important;line-height:1.2!important;letter-spacing:0;color:#000!important;text-decoration:none;transition:color .2s ease}
 html body header.site-header .mega-links>a::before{content:"";position:absolute;left:0;top:calc(50% - 4.3px);width:6px;height:6px;border-radius:50%;background:linear-gradient(180deg,#0dafdf,#94ca4c);transition:transform .2s ease}
 html body header.site-header .mega-links>a::after{content:"";position:absolute;left:4px;right:0;bottom:-.5px;height:1px;background:rgba(0,0,0,.14)}
-html body header.site-header .mega-links:not(:has(>a:nth-child(5)))>a:nth-child(2n)::after,html body header.site-header .mega-links:has(>a:nth-child(5))>a:nth-child(3n)::after{content:none}
+html body header.site-header .mega-links>a.mega-col-end::after{content:none}
 html body header.site-header .mega-links>a:hover{color:#0b7ea3!important}
 html body header.site-header .mega-links>a:hover::before{transform:scale(1.5)}
 html body header.site-header .mega-links>a:focus-visible{outline:2px solid #0dafdf;outline-offset:2px;border-radius:4px!important}
@@ -4063,16 +4154,23 @@ html body main .ds-cta-chat{font-weight:600;color:#00678a;text-decoration:underl
 html body:has(.wa-float) .back-top{right:256px;bottom:28px}
 @media(max-width:720px){.wa-float{right:16px;bottom:16px;width:52px;padding:0;justify-content:center}.wa-float span{display:none}html body:has(.wa-float) .back-top{right:80px;bottom:20px}}
 @media print{.wa-float{display:none}}
+/* Every mega menu shares the Services panel: 46px rows, 16px links, height set by its own links. Header.tsx sets --mm-rows from the
+   number of links, so the two columns stay balanced when a page is added or hidden, and marks each column's last link.
+   Products has the longest names, so its columns size to the text and each name stays on one line. */
 @media(min-width:1200px){
-html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(7)){grid-template-rows:repeat(4,62px)}
-html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(9)){grid-template-rows:repeat(5,62px)}
-html body header.site-header .mega-links:has(>a:nth-child(7))>a:nth-child(3n)::after{content:""}
-html body header.site-header .mega-links:has(>a:nth-child(7)):not(:has(>a:nth-child(9)))>a:nth-child(4n)::after,html body header.site-header .mega-links:has(>a:nth-child(9))>a:nth-child(5n)::after{content:none}
-/* long lists (Services): two even columns with every name on one line */
-html body header.site-header .mega>.mega-grid>.mega-links:has(>a:nth-child(10)){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,46px);grid-auto-rows:46px;column-gap:clamp(24px,2.4vw,46px)}
-html body header.site-header .mega-links:has(>a:nth-child(10))>a{height:46px;font-size:16px!important}
-html body header.site-header .mega-links:has(>a:nth-child(10))>a:nth-child(n)::after{content:""}
-html body header.site-header .mega-links:has(>a:nth-child(10))>a:is(:nth-child(7n),:last-child)::after{content:none}
+html body header.site-header #menu-products>.mega-grid{grid-template-columns:minmax(170px,1fr) minmax(0,max-content)}
+html body header.site-header #menu-products>.mega-grid>.mega-links{grid-template-columns:repeat(2,minmax(0,max-content));column-gap:24px}
+}
+/* Heading bubbles drift in small circles while their menu is open: one 8s loop at an even speed, slightly out of step, each
+   growing slightly as the other shrinks. The loop has no turning points, so it never stops or jumps. Paused, not
+   removed, when closed: the menu always opens on the frame it closed on. */
+@media(min-width:1200px) and (prefers-reduced-motion:no-preference){
+html body header.site-header .mega-intro::before,html body header.site-header .mega-intro::after{animation:mm-orbit 8s linear infinite,mm-breathe 8s cubic-bezier(.37,0,.63,1) infinite;animation-play-state:paused}
+html body header.site-header .mega-intro::before{--mm-c:4px;--mm-a:-45deg;--mm-r:10px;--mm-s:1.08}
+html body header.site-header .mega-intro::after{--mm-c:8px;--mm-a:25deg;--mm-r:7px;--mm-s:1.05;animation-delay:0s,-4s}
+html body header.site-header .nav-item.open .mega-intro::before,html body header.site-header .nav-item.open .mega-intro::after{animation-play-state:running}
+@keyframes mm-orbit{from{transform:translateX(var(--mm-c)) rotate(var(--mm-a)) translateX(var(--mm-r))}to{transform:translateX(var(--mm-c)) rotate(calc(var(--mm-a) + 360deg)) translateX(var(--mm-r))}}
+@keyframes mm-breathe{0%,100%{scale:1}50%{scale:var(--mm-s)}}
 }
 body:has(.wa-float) footer.ft-block .ft-inner{padding-bottom:76px}
 html body main:not([data-page="index"]) #faq.fq-block .fq-inner{width:min(1430px,calc(100% - 2 * clamp(20px,5vw,80px)));max-width:none;padding-inline:0}
@@ -4281,7 +4379,7 @@ html body main:not([data-page="index"])>section:is(.ss-grey,.sp-cta:not(.ss-whit
 body:not(#x#x#x) :is(.hb-title,.sp-hero-title){font-size:30px!important}
 body:not(#x#x#x) :is(.closing h2,.sp-title,.wd-title,.sv-title,.in-title,.pr-title,.hw-title,.au-title,.fq-title,.wb-title,.ss-form-title,.ss-article h2){font-size:clamp(24px,7.2vw,27px)!important}
 body:not(#x#x#x) .wd-num{font-size:28px!important}
-body:not(#x#x#x) .pr-card .pr-name{font-size:clamp(24px,8vw,28px)!important}
+body:not(#x#x#x) #products.pr-block{--pr-name-size:clamp(24px,8vw,28px);--pr-space:12px}
 body:not(#x#x#x) :is(.in-name,.hw-name){font-size:21px!important}
 body:not(#x#x#x) :is(.in-tab-name,.fq-card-title,.sp-step h3,.ss-product-name){font-size:18px!important}
 body:not(#x#x#x) :is(.wd-reason h3,.wd-label,.au-block .form-card h3,.au-rtitle,.sp-card-body h3,.ss-feature-body h3,.ss-work-body h3,.ss-gallery-tile figcaption,.ss-contact-main,.ss-contact-main a){font-size:17px!important}
@@ -4825,3 +4923,41 @@ html body main .cr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr
 html body main .cr-grid .ss-feature-body{align-items:flex-start;gap:14px;margin-top:0;background:none}
 html body main .cr-grid .ss-feature-body h2.sp-title{font-size:clamp(22px,1.95vw,34px)!important}
 @media(max-width:900px){html body main .cr-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Home page type scale: one set of text sizes for the home page, plus the shared "Let's talk" band, footer, mobile menu
+   button and request popup. The number on each line matches the approved font audit list of 31 Dec 2026.
+   :not(#x#x#x#x) only adds weight, so these win over the section rules and the phone scale above. */
+body:not(#x#x#x#x) main[data-page=index] :is(.hb-eyebrow,.wd-eyebrow,.sv-eyebrow,.in-eyebrow,.wb-eyebrow,.pr-eyebrow,.hw-eyebrow,.au-eyebrow,.fq-eyebrow){font-size:clamp(14px,1.111vw,18px)} /* 1 */
+body:not(#x#x#x#x) main[data-page=index] :is(.wb-title,.nb-title){font-size:clamp(30px,2.62vw,50px)!important} /* 2, 3 */
+body:not(#x#x#x#x) :is(main[data-page=index] :is(.wd-about p,.nb-text,.au-lead),.closing .closing-banner p){font-size:clamp(17px,1.05vw,20px)!important;line-height:1.7!important} /* 4 */
+body:not(#x#x#x#x) main[data-page=index] :is(.wd-reason h3,.in-name){font-weight:500!important} /* 5 */
+body:not(#x#x#x#x) main[data-page=index] .sv-desc{font-size:clamp(13px,6.1cqi,16px);font-weight:400} /* 6 */
+body:not(#x#x#x#x) main[data-page=index] :is(.wd-reason p,.in-text,.in-solutions p,.pr-tile-text){font-size:clamp(16px,.945vw,18px)!important;line-height:1.6!important} /* 8 */
+body:not(#x#x#x#x) main[data-page=index] .hw-text{font-size:clamp(15px,.84vw,16px);font-weight:400} /* 9 */
+body:not(#x#x#x#x) :is(main[data-page=index] :is(.nb-btn,.au-btn,.au-btn .inner,.pr-tile .pr-more,.pr-tile .pr-more>span),.closing .actions :is(.flat-btn,.btn-light .inner),footer.ft-block .ft-btn,.site-header .nav-mobile-cta .btn,#email-review .actions .btn .inner){font-size:16px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:1px!important;text-transform:uppercase!important} /* 10, 11, 13, 14, 19 */
+body:not(#x#x#x#x) main[data-page=index] .fq-item summary{font-size:clamp(17px,1.05vw,20px)!important} /* 15 */
+body:not(#x#x#x#x) main[data-page=index] .fq-item p{font-size:clamp(16px,.945vw,18px)!important;line-height:1.6!important} /* 15 */
+body:not(#x#x#x#x) main[data-page=index] :is(.fq-call-title,.fq-call-num){font-size:clamp(17px,1.05vw,20px)} /* 15: the small "Prefer to talk?" row matches the questions beside it */
+@container (min-height:190px){body:not(#x#x#x#x) main[data-page=index] .fq-call-title{font-size:clamp(20px,1.26vw,24px)}body:not(#x#x#x#x) main[data-page=index] .fq-call-num{font-size:clamp(19px,1.15vw,22px)}} /* 16 */
+body:not(#x#x#x#x) .closing .closing-banner h2{font-size:clamp(30px,2.62vw,50px)!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important;text-transform:uppercase} /* 17 */
+body:not(#x#x#x#x) .closing .contact-row :is(.contact-value,.contact-value-text){letter-spacing:0!important} /* 17 */
+body:not(#x#x#x#x) footer.ft-block .ft-tagline{font-size:clamp(30px,2.62vw,44px);font-weight:600;line-height:1.2;letter-spacing:0} /* 18 */
+body:not(#x#x#x#x) footer.ft-block :is(.ft-note p,.ft-links a){font-size:16px} /* 18 */
+body:not(#x#x#x#x) #email-review h2{font-size:32px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important} /* 19 */
+@media(min-width:1101px) and (max-width:1399px){body:not(#x#x#x#x) main[data-page=index] .hw-text{font-size:14px}} /* 9: the round shapes are smallest here */
+@media(min-width:1400px){body:not(#x#x#x#x) main[data-page=index] :is(.hw-s1,.hw-s4) .hw-text{max-width:13.8em}} /* 9: wider lines, so nothing is tight in the round shapes */
+@media(max-width:640px){
+body:not(#x#x#x#x) :is(main[data-page=index] :is(.wb-title,.nb-title),.closing .closing-banner h2,footer.ft-block .ft-tagline){font-size:clamp(24px,7.2vw,27px)!important} /* 3, 17, 18 */
+body:not(#x#x#x#x) :is(main[data-page=index] :is(.wd-about p,.nb-text,.au-lead),.closing .closing-banner p){font-size:16px!important} /* 4 */
+body:not(#x#x#x#x) main[data-page=index] .sv-name{font-size:14px!important} /* 7 */
+body:not(#x#x#x#x) main[data-page=index] :is(.wd-reason p,.in-text,.in-solutions p,.pr-tile-text,.fq-item p){font-size:15px!important} /* 8, 15 */
+body:not(#x#x#x#x) :is(main[data-page=index] :is(.nb-btn,.au-btn,.au-btn .inner,.in-btn,.pr-tile .pr-more,.pr-tile .pr-more>span),.closing .actions :is(.flat-btn,.btn-light .inner),footer.ft-block .ft-btn,.site-header .nav-mobile-cta .btn,#email-review .actions .btn .inner){font-size:15px!important} /* 10 to 14, 19 */
+body:not(#x#x#x#x) main[data-page=index] .fq-item summary{font-size:16px!important} /* 15 */
+body:not(#x#x#x#x) #email-review h2{font-size:22px!important} /* 19 */
+}
+@media(max-width:360px){
+body:not(#x#x#x#x) main[data-page=index] .sv-name{font-size:13px!important} /* 7: long names fill the label at 14 */
+body:not(#x#x#x#x#x) .closing .actions .btn-light .inner{font-size:14px!important;letter-spacing:0!important;white-space:nowrap!important} /* 13: keeps the number on one line */
+body:not(#x#x#x#x) main[data-page=index] .nb-btn{padding-inline:12px!important} /* 10: keeps the button on one line */
+body:not(#x#x#x#x) .closing .contact-row :is(.contact-value,.contact-value-text){letter-spacing:-.025em!important} /* 17: original spacing on the smallest phones */
+}

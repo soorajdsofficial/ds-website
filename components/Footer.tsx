@@ -2,20 +2,22 @@ import React from 'react';
 import Link from 'next/link';
 import CopyrightYear from './CopyrightYear';
 import FooterGroup, { type FooterLink } from './FooterGroup';
+import FooterMotion from './FooterMotion';
 import { talkCurve, talkRings } from '@/lib/v2Artwork';
 import { socialLinksHtml } from '@/lib/socialLinks';
 import { imagePath } from '@/lib/htmlPaths';
 import { FOOTER_LINE } from '@/lib/company';
 
 // The footer shows a short list per group with short names. The menu (lib/navigation.ts) has every page.
+// The fi-* classes mark the parts of each icon that move (globals.css, "Footer icon motion").
 const GROUPS: { title: string; icon: React.ReactNode; links: FooterLink[] }[] = [
   {
     title: 'Services',
     icon: (
       <>
-        <path d="m12 2.5 9.5 4.75L12 12 2.5 7.25z" />
+        <path className="fi-layer-top" d="m12 2.5 9.5 4.75L12 12 2.5 7.25z" />
         <path d="m2.5 12 9.5 4.75L21.5 12" />
-        <path d="m2.5 16.75 9.5 4.75 9.5-4.75" />
+        <path className="fi-layer-low" d="m2.5 16.75 9.5 4.75 9.5-4.75" />
       </>
     ),
     links: [
@@ -30,8 +32,10 @@ const GROUPS: { title: string; icon: React.ReactNode; links: FooterLink[] }[] = 
     title: 'Products',
     icon: (
       <>
-        <path d="m12 2 9 5v10l-9 5-9-5V7z" />
-        <path d="m3.3 7.2 8.7 4.9 8.7-4.9M12 22V12" />
+        <g className="fi-cube">
+          <path d="m12 2 9 5v10l-9 5-9-5V7z" />
+          <path className="fi-cube-edge" d="m3.3 7.2 8.7 4.9 8.7-4.9M12 22V12" />
+        </g>
       </>
     ),
     links: [
@@ -45,10 +49,10 @@ const GROUPS: { title: string; icon: React.ReactNode; links: FooterLink[] }[] = 
     title: 'Industries',
     icon: (
       <>
-        <rect x="3" y="3" width="7" height="7" rx="1.2" />
-        <rect x="14" y="3" width="7" height="7" rx="1.2" />
-        <rect x="3" y="14" width="7" height="7" rx="1.2" />
-        <rect x="14" y="14" width="7" height="7" rx="1.2" />
+        <rect className="fi-tile" x="3" y="3" width="7" height="7" rx="1.2" />
+        <rect className="fi-tile" x="14" y="3" width="7" height="7" rx="1.2" />
+        <rect className="fi-tile" x="3" y="14" width="7" height="7" rx="1.2" />
+        <rect className="fi-tile" x="14" y="14" width="7" height="7" rx="1.2" />
       </>
     ),
     links: [
@@ -62,8 +66,11 @@ const GROUPS: { title: string; icon: React.ReactNode; links: FooterLink[] }[] = 
     title: 'Company',
     icon: (
       <>
-        <circle cx="9" cy="7" r="4" />
-        <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87" />
+        <g className="fi-person">
+          <circle cx="9" cy="7" r="4" />
+          <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" />
+        </g>
+        <path className="fi-person-back" d="M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87" />
       </>
     ),
     links: [
@@ -187,6 +194,7 @@ export default function Footer() {
       </section>
 
       <footer className="ft-block">
+        <FooterMotion />
         <div className="ft-inner">
           <div className="ft-top">
             <Link className="ft-logo" href="/" aria-label="Docking Station home">
@@ -219,7 +227,9 @@ export default function Footer() {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="3" y="4" width="18" height="17" rx="2" />
                   <path d="M8 2v4m8-4v4M3 9.5h18" />
-                  <path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01M16 17h.01" />
+                  {['M8 13.5h.01', 'M12 13.5h.01', 'M16 13.5h.01', 'M8 17h.01', 'M12 17h.01', 'M16 17h.01'].map((day) => (
+                    <path key={day} className="fi-day" d={day} />
+                  ))}
                 </svg>
               </span>
               <p>{FOOTER_LINE}</p>
@@ -234,6 +244,9 @@ export default function Footer() {
             <div className="ft-wave" aria-hidden="true">
               <Wave id="ft-wave-glow" width={9} />
               <Wave id="ft-wave-line" width={2} />
+              <svg className="ft-wave-arrow" viewBox="0 -8.5 21 17">
+                <path d="M20.15 .69 .38-8.04-.15 7.88Z" fill="#8cc63e" />
+              </svg>
             </div>
             <div className="ft-legal">
               <span>© <CopyrightYear initialYear={new Date().getFullYear()} /> Docking Station Technologies Private Limited.</span>

@@ -183,6 +183,8 @@ function SiteHeader({ group, sections }: { group?: string; sections: NavSection[
           </div>
           {sections.map(({ id, label, tagline, all, links }) => {
             const menu = `menu-${id}`;
+            // Two balanced columns: the first takes the extra link. Links that end a column have no divider.
+            const rows = Math.ceil((links.length + 1) / 2);
             return (
               <div key={id} className={`nav-item${openMenu === menu ? ' open' : ''}`} {...submenuHover(menu)}>
                 <button
@@ -200,10 +202,10 @@ function SiteHeader({ group, sections }: { group?: string; sections: NavSection[
                       <span className="eyebrow">{label}</span>
                       <h3>{tagline}</h3>
                     </div>
-                    <div className="mega-links">
+                    <div className="mega-links" style={{ '--mm-rows': rows } as React.CSSProperties}>
                       <Link href={`/${id}`}>{all}</Link>
-                      {links.map(({ path, label: name }) => (
-                        <Link key={path} href={`/${path}`}>{name}</Link>
+                      {links.map(({ path, label: name }, index) => (
+                        <Link key={path} href={`/${path}`} className={index + 2 === rows || index === links.length - 1 ? 'mega-col-end' : undefined}>{name}</Link>
                       ))}
                     </div>
                   </div>
