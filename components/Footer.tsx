@@ -1,18 +1,102 @@
 import React from 'react';
 import Link from 'next/link';
 import CopyrightYear from './CopyrightYear';
+import FooterGroup, { type FooterLink } from './FooterGroup';
 import { talkCurve, talkRings } from '@/lib/v2Artwork';
 import { socialLinksHtml } from '@/lib/socialLinks';
 import { imagePath } from '@/lib/htmlPaths';
 import { FOOTER_LINE } from '@/lib/company';
-import { NAV_SECTIONS } from '@/lib/navigation';
 
-function SectionLinks({ id }: { id: string }) {
-  return NAV_SECTIONS.find((section) => section.id === id)?.links.map(({ path, label }) => (
-    <li key={path}>
-      <Link href={`/${path}`}>{label}</Link>
-    </li>
-  ));
+// The footer shows a short list per group with short names. The menu (lib/navigation.ts) has every page.
+const GROUPS: { title: string; icon: React.ReactNode; links: FooterLink[] }[] = [
+  {
+    title: 'Services',
+    icon: (
+      <>
+        <path d="m12 2.5 9.5 4.75L12 12 2.5 7.25z" />
+        <path d="m2.5 12 9.5 4.75L21.5 12" />
+        <path d="m2.5 16.75 9.5 4.75 9.5-4.75" />
+      </>
+    ),
+    links: [
+      { path: 'services/websites-portals', label: 'Websites' },
+      { path: 'services/business-software', label: 'Software' },
+      { path: 'services/mobile-apps', label: 'Mobile Apps' },
+      { path: 'services/digital-marketing', label: 'Digital Marketing' },
+      { path: 'services/brand-video-content', label: 'Brand & Video' },
+    ],
+  },
+  {
+    title: 'Products',
+    icon: (
+      <>
+        <path d="m12 2 9 5v10l-9 5-9-5V7z" />
+        <path d="m3.3 7.2 8.7 4.9 8.7-4.9M12 22V12" />
+      </>
+    ),
+    links: [
+      { path: 'products/nexus', label: 'Nexus' },
+      { path: 'products/hospital-management', label: 'Hospital' },
+      { path: 'products/pharmasense', label: 'PharmaSense' },
+      { path: 'products/billing-software', label: 'Billing' },
+    ],
+  },
+  {
+    title: 'Industries',
+    icon: (
+      <>
+        <rect x="3" y="3" width="7" height="7" rx="1.2" />
+        <rect x="14" y="3" width="7" height="7" rx="1.2" />
+        <rect x="3" y="14" width="7" height="7" rx="1.2" />
+        <rect x="14" y="14" width="7" height="7" rx="1.2" />
+      </>
+    ),
+    links: [
+      { path: 'industries/healthcare', label: 'Healthcare' },
+      { path: 'industries/retail', label: 'Retail' },
+      { path: 'industries/hospitality', label: 'Hospitality' },
+      { path: 'industries/professional-services', label: 'Professional Services' },
+    ],
+  },
+  {
+    title: 'Company',
+    icon: (
+      <>
+        <circle cx="9" cy="7" r="4" />
+        <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87" />
+      </>
+    ),
+    links: [
+      { path: 'work', label: 'Our Work' },
+      { path: 'about', label: 'About' },
+      { path: 'careers', label: 'Careers' },
+      { path: 'contact', label: 'Contact' },
+    ],
+  },
+];
+
+const arrow = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 12h16m-7-7 7 7-7 7" />
+  </svg>
+);
+
+/** The glowing line above the legal bar. Drawn twice: a blurred copy for the glow, then the line itself. */
+function Wave({ id, width }: { id: string; width: number }) {
+  return (
+    <svg viewBox="0 0 1440 108" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
+          <stop offset="0" stopColor="#1499d0" stopOpacity="0" />
+          <stop offset=".17" stopColor="#1499d0" />
+          <stop offset=".54" stopColor="#18a6a5" />
+          <stop offset=".83" stopColor="#8cc63e" />
+          <stop offset="1" stopColor="#74aa3c" />
+        </linearGradient>
+      </defs>
+      <path d="M0 74C40 70 80 65.5 120 62C160 58.5 200 55.5 240 53C280 50.5 320 47.8 360 47C400 46.2 440 46.3 480 48C520 49.7 560 52.8 600 57C640 61.2 680 67.7 720 73C760 78.3 800 84.8 840 89C880 93.2 920 97.8 960 98.5C1000 99.2 1040 98.1 1080 93C1120 87.9 1160 78.2 1200 68C1240 57.8 1290 40 1320 31C1345 23.5 1385 8 1440 8" stroke={`url(#${id})`} strokeWidth={width} vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
 }
 
 export default function Footer() {
@@ -110,68 +194,54 @@ export default function Footer() {
                 src={imagePath('logo-mark-small.webp')}
                 alt="Docking Station Technologies"
                 loading="lazy"
-                width={1180}
-                height={866}
+                width={360}
+                height={264}
                 decoding="async"
               />
             </Link>
-            <div className="ft-intro">
+            <div className="ft-main">
               <p className="ft-tagline">
-                Software, websites and <br />
-                digital growth for businesses.
+                Software, websites and <br />digital growth <span>for businesses.</span>
               </p>
-              <p className="ft-company">{FOOTER_LINE}</p>
+              <div className="ft-actions">
+                <Link className="ft-btn ft-btn-demo" href="/contact?interest=nexus#contact-form" scroll={false}>
+                  Book a Demo
+                  {arrow}
+                </Link>
+                <Link className="ft-btn ft-btn-audit" href="/audit#audit-form" scroll={false}>
+                  Free Digital Audit
+                  {arrow}
+                </Link>
+              </div>
+            </div>
+            <div className="ft-note">
+              <span className="ft-note-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="4" width="18" height="17" rx="2" />
+                  <path d="M8 2v4m8-4v4M3 9.5h18" />
+                  <path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01M16 17h.01" />
+                </svg>
+              </span>
+              <p>{FOOTER_LINE}</p>
             </div>
           </div>
-          <div className="ft-grid">
-            <nav className="ft-col" aria-label="Services">
-              <h3 className="ft-heading">Services</h3>
-              <ul className="ft-links">
-                <SectionLinks id="services" />
-              </ul>
-            </nav>
-            <nav className="ft-col" aria-label="Industries">
-              <h3 className="ft-heading">Industries</h3>
-              <ul className="ft-links">
-                <SectionLinks id="industries" />
-              </ul>
-            </nav>
-            <nav className="ft-col" aria-label="Company">
-              <h3 className="ft-heading">Company</h3>
-              <ul className="ft-links">
-                <li>
-                  <Link href="/work">Our Work</Link>
-                </li>
-                <li>
-                  <Link href="/about">About Us</Link>
-                </li>
-                <li>
-                  <Link href="/careers">Careers</Link>
-                </li>
-                <li>
-                  <Link href="/contact">Contact</Link>
-                </li>
-                <li>
-                  <Link href="/audit#audit-form" scroll={false}>Free Digital Audit</Link>
-                </li>
-              </ul>
-            </nav>
-            <nav className="ft-col" aria-label="Products">
-              <h3 className="ft-heading">Products</h3>
-              <ul className="ft-links">
-                <SectionLinks id="products" />
-                <li>
-                  <Link href="/contact?interest=nexus#contact-form" scroll={false}>Book a Demo</Link>
-                </li>
-              </ul>
-              <div className="ft-social" dangerouslySetInnerHTML={{ __html: socialLinksHtml }} />
-            </nav>
+          <div className="ft-cols">
+            {GROUPS.map((group) => (
+              <FooterGroup key={group.title} {...group} />
+            ))}
           </div>
-          <div className="ft-legal">
-            <span>© <CopyrightYear initialYear={new Date().getFullYear()} /> Docking Station Technologies Private Limited. All rights reserved.</span>
-            <div className="ft-legal-links">
-              <Link href="/privacy">Privacy Information</Link>
-              <Link href="/terms">Website Terms</Link>
+          <div className="ft-bottom">
+            <div className="ft-wave" aria-hidden="true">
+              <Wave id="ft-wave-glow" width={9} />
+              <Wave id="ft-wave-line" width={2} />
+            </div>
+            <div className="ft-legal">
+              <span>© <CopyrightYear initialYear={new Date().getFullYear()} /> Docking Station Technologies Private Limited.</span>
+              <div className="ft-legal-links">
+                <Link href="/privacy">Privacy</Link>
+                <Link href="/terms">Terms</Link>
+                <div className="ft-social" dangerouslySetInnerHTML={{ __html: socialLinksHtml }} />
+              </div>
             </div>
           </div>
         </div>
